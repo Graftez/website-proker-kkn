@@ -1,0 +1,217 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import tanamanList from '../../data/tanaman.json';
+
+export function getStaticPaths() {
+  return tanamanList.map((item) => ({
+    params: { slug: item.slug },
+    props: { item }
+  }));
+}
+
+const { item } = Astro.props;
+const lokasiAktif = (item.lokasi_tanam || []).filter((l) => l.aktif !== false);
+const lokasiUtama = lokasiAktif[0] || item.lokasi_tanam?.[0] || null;
+
+const tanamanLain = tanamanList
+  .filter((t) => t.slug !== item.slug && t.kategori === item.kategori)
+  .slice(0, 3);
+
+const semuaLokasiJson = JSON.stringify(
+  (item.lokasi_tanam || []).map((l) => ({
+    kode: l.kode_label,
+    area: l.nama_area,
+    aktif: l.aktif !== false
+  }))
+);
+---
+
+<BaseLayout title={`${item.nama_lokal} (${item.nama_ilmiah})`} description={item.manfaat_utama} ogImage={item.foto_utama}>
+  <!-- Halaman Rujukan Scan QR: Bersih, Huruf Jelas & Nyaman Dibaca Segala Usia (Termasuk Lansia) -->
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
+    <!-- Navigasi Ringkas -->
+    <nav class="text-sm font-medium text-slate-500 flex items-center gap-2">
+      <a href="/" class="hover:text-primary">Beranda</a>
+      <span>/</span>
+      <a href="/tanaman" class="hover:text-primary">Katalog Tanaman</a>
+      <span>/</span>
+      <span class="text-slate-800 font-semibold">{item.nama_lokal}</span>
+    </nav>
+
+    <!-- Sambutan Halus Bila Dibuka dari Scan QR -->
+    <div id="qr-welcome-banner" class="hidden rounded-2xl p-4 bg-primary-soft border border-emerald-200 text-slate-800">
+      <div class="flex items-start gap-3">
+        <span class="text-xl" aria-hidden="true">🌿</span>
+        <div class="text-sm sm:text-base">
+          <div id="qr-welcome-title" class="font-heading font-bold text-primary-dark">
+            Informasi Tanaman Padukuhan Tegalsari
+          </div>
+          <p id="qr-welcome-desc" class="text-slate-600 mt-0.5">
+            Selamat membaca keterangan manfaat dan pemanfaatan tanaman ini.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- KARTU UTAMA: INFO INTI JELAS TANPA HARUS SCROLL JAUH -->
+    <section class="bg-white rounded-3xl p-5 sm:p-8 border border-stone-200 shadow-card">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-5">
+          <div class="relative rounded-2xl overflow-hidden border border-stone-200 bg-stone-50">
+            <img
+              src={item.foto_utama}
+              alt={`${item.nama_lokal} (${item.nama_ilmiah})`}
+              class="w-full h-48 sm:h-60 object-cover"
+            />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-primary-dark text-xs font-bold shadow-sm">
+              {item.kategori}
+            </span>
+          </div>
+        </div>
+
+        <div class="md:col-span-7 space-y-3.5">
+          <div>
+            <h1 class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 leading-tight">
+              {item.nama_lokal}
+            </h1>
+            <p class="text-base sm:text-lg italic font-medium text-primary mt-0.5">
+              {item.nama_ilmiah}
+            </p>
+            <p class="text-sm text-slate-500 mt-1">
+              Famili: <strong>{item.famili}</strong>
+              {item.nama_lain?.length > 0 && <> · Nama lain: {item.nama_lain.join(', ')}</>}
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-primary-soft/80 border border-emerald-200">
+            <div class="text-xs font-bold uppercase text-primary-dark tracking-wide">Manfaat / Keunggulan Utama</div>
+            <p class="text-base font-medium text-slate-800 mt-1 leading-relaxed">
+              {item.manfaat_utama}
+            </p>
+          </div>
+
+          {lokasiUtama?.nama_area && (
+            <div class="text-sm text-slate-600">
+              📍 Area Tanam: <strong class="text-slate-800">{lokasiUtama.nama_area}</strong>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- DISCLAIMER MEDIS TENANG NAMUN JELAS UNTUK TANAMAN OBAT -->
+    {item.kategori === 'TOGA' && (
+      <div class="rounded-2xl p-4 sm:p-5 bg-stone-100 border border-stone-300 text-sm sm:text-base text-slate-700 flex items-start gap-3">
+        <span class="text-lg shrink-0" aria-hidden="true">⚕️</span>
+        <p>
+          <strong>Catatan Edukasi Kesehatan:</strong> <em>“Informasi ini bersifat edukatif dan bukan pengganti pemeriksaan maupun nasihat tenaga medis.”</em>
+        </p>
+      </div>
+    )}
+
+    <!-- URAIAN LENGKAP DENGAN HURUF NYAMAN DIBACA -->
+    <section class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6">
+      <div class="space-y-2">
+        <h2 class="font-heading font-bold text-xl text-slate-900">Mengenal Tanaman Ini</h2>
+        <p class="text-base text-slate-700 leading-relaxed">{item.deskripsi}</p>
+      </div>
+
+      {item.bagian_dimanfaatkan?.length > 0 && (
+        <div class="space-y-2">
+          <h3 class="font-heading font-bold text-base text-slate-900">Bagian yang Dimanfaatkan</h3>
+          <div class="flex flex-wrap gap-2">
+            {item.bagian_dimanfaatkan.map((b) => (
+              <span class="px-3.5 py-1.5 rounded-xl bg-primary-soft text-primary-dark text-sm font-semibold">{b}</span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div class="space-y-2">
+        <h3 class="font-heading font-bold text-base text-slate-900">Penjelasan Manfaat</h3>
+        <p class="text-base text-slate-700 leading-relaxed">{item.manfaat}</p>
+      </div>
+
+      {item.cara_pengolahan && (
+        <div class="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-1.5">
+          <h3 class="font-heading font-bold text-base text-primary-dark">
+            🍵 {item.kategori === 'TOGA' ? 'Cara Pengolahan Sederhana' : 'Cara Perawatan / Pemanfaatan'}
+          </h3>
+          <p class="text-base text-slate-700 leading-relaxed">{item.cara_pengolahan}</p>
+        </div>
+      )}
+
+      {item.info_musim && (
+        <p class="text-sm text-slate-600">
+          🌱 <strong>Waktu Panen / Mekar:</strong> {item.info_musim}
+        </p>
+      )}
+    </section>
+
+    <!-- PERINGATAN / KONTRAINDIKASI (Lembut tapi jelas terbaca) -->
+    {item.peringatan && (
+      <section class="bg-amber-50/70 rounded-3xl p-6 border border-amber-200 space-y-2">
+        <h2 class="font-heading font-bold text-lg text-amber-950 flex items-center gap-2">
+          <span aria-hidden="true">⚠️</span>
+          <span>Hal yang Perlu Diperhatikan</span>
+        </h2>
+        <p class="text-base text-slate-800 leading-relaxed">{item.peringatan}</p>
+      </section>
+    )}
+
+    <!-- SUMBER RUJUKAN ILMIAH -->
+    {item.sumber_rujukan?.length > 0 && (
+      <section class="bg-white rounded-3xl p-6 border border-stone-200 space-y-2.5">
+        <h2 class="font-heading font-bold text-base text-slate-900">📚 Sumber Rujukan</h2>
+        <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-600">
+          {item.sumber_rujukan.map((r) => <li>{r}</li>)}
+        </ul>
+      </section>
+    )}
+
+    <!-- Tautan ke Peta WebGIS & Tanaman Sejenis -->
+    <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+      <a href="/tanaman" class="btn-outline text-sm">← Lihat Koleksi Tanaman Lainnya</a>
+      <a href="/peta" class="btn-primary text-sm">🗺️ Buka Peta Interaktif WebGIS</a>
+    </div>
+
+    {tanamanLain.length > 0 && (
+      <section class="pt-6 border-t border-stone-200 space-y-4">
+        <h2 class="font-heading font-bold text-xl text-slate-900">Tanaman Sejenis</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {tanamanLain.map((ts) => (
+            <a href={`/tanaman/${ts.slug}`} class="bg-white rounded-2xl p-4 border border-stone-200 hover:border-primary transition flex items-center gap-3">
+              <img src={ts.foto_utama} alt={ts.nama_lokal} class="w-14 h-14 rounded-xl object-cover shrink-0" loading="lazy" />
+              <div class="min-w-0">
+                <div class="font-heading font-bold text-sm text-slate-900 truncate">{ts.nama_lokal}</div>
+                <div class="text-xs italic text-slate-500 truncate">{ts.nama_ilmiah}</div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+
+  <script is:inline define:vars={{ semuaLokasiJson }}>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var src = params.get('src');
+      var kode = (params.get('kode') || '').toUpperCase();
+      if (src === 'qr' || kode) {
+        var banner = document.getElementById('qr-welcome-banner');
+        var titleEl = document.getElementById('qr-welcome-title');
+        var descEl = document.getElementById('qr-welcome-desc');
+        var list = [];
+        try { list = JSON.parse(semuaLokasiJson); } catch (e) {}
+        var found = list.find(function (x) { return x.kode === kode; });
+        if (banner) {
+          banner.classList.remove('hidden');
+          if (found && found.area) {
+            titleEl.textContent = 'Selamat datang! Anda memindai tanaman di ' + found.area;
+          }
+        }
+      }
+    })();
+  </script>
+</BaseLayout>

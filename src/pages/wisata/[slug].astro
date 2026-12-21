@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import wisataList from '../../data/wisata.json';
+import { waLink } from '../../utils/helpers.js';
+
+export function getStaticPaths() {
+  return wisataList.map((item) => ({
+    params: { slug: item.slug },
+    props: { item }
+  }));
+}
+
+const { item } = Astro.props;
+const wisataLain = wisataList.filter((w) => w.slug !== item.slug).slice(0, 3);
+const paragraf = String(item.deskripsi || '').split('\n\n').filter(Boolean);
+
+// Pesan otomatis sesuai kriteria penerimaan FR-W04
+const pesanWa = `Halo, saya tertarik dengan wisata ${item.nama} di Tegalsari. Boleh minta info lebih lanjut?`;
+const urlWa = waLink(item.whatsapp_pengelola, pesanWa);
+
+const schemaData = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristAttraction',
+  name: item.nama,
+  description: item.ringkasan,
+  address: 'Padukuhan Tegalsari, Purwosari'
+};
+---
+
+<BaseLayout title={item.nama} description={item.ringkasan} ogImage={item.foto_sampul} schemaData={schemaData}>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
+    <!-- Breadcrumb -->
+    <nav class="text-sm font-semibold text-gray-600 flex items-center gap-2">
+      <a href="/" class="hover:text-primary-dark">Beranda</a>
+      <span>/</span>
+      <a href="/wisata" class="hover:text-primary-dark">Wisata</a>
+      <span>/</span>
+      <span class="text-gray-950 font-bold">{item.nama}</span>
+    </nav>
+
+    <!-- Header & Foto Utama -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-7 space-y-4">
+        <div class="rounded-3xl overflow-hidden border-4 border-white shadow-xl ring-2 ring-stone-200 bg-white">
+          <img id="main-wisata-img" src={item.foto_sampul} alt={item.nama} class="w-full h-72 sm:h-96 object-cover" />
+        </div>
+        {item.galeri?.length > 1 && (
+          <div class="flex gap-3 overflow-x-auto pb-1">
+            {item.galeri.map((g, i) => (
+              <button
+                type="button"
+                data-src={g}
+                class="thumb-btn shrink-0 w-24 h-16 rounded-xl overflow-hidden border border-stone-300 hover:border-primary focus:border-primary"
+              >
+                <img src={g} alt={`${item.nama} foto ${i + 1}`} class="w-full h-full object-cover" />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <!-- Kartu Ringkas Info & Tombol WhatsApp (FR-W03, FR-W04) -->
+      <div class="lg:col-span-5">
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-stone-200 shadow-card space-y-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-primary-soft text-primary-dark text-xs font-extrabold">
+              Kategori: {item.kategori}
+            </span>
+            <span class="px-3 py-1 rounded-full bg-primary-soft text-primary-deep text-xs font-bold">
+              Padukuhan {item.padukuhan || 'Tegalsari'}
+            </span>
+          </div>
+
+          <h1 class="font-heading font-extrabold text-2xl sm:text-3xl text-gray-950 leading-tight">
+            {item.nama}
+          </h1>
+
+          <div class="space-y-3 text-sm border-y border-stone-100 py-4">
+            <div>
+              <div class="font-extrabold text-gray-900">🕒 Jam Operasional</div>
+              <div class="text-gray-700">{item.jam_operasional}</div>
+            </div>
+            <div>
+              <div class="font-extrabold text-gray-900">🎟️ Tiket / Biaya</div>
+              <div class="text-gray-700">{item.harga}</div>
+            </div>
+            {item.waktu_terbaik && (
+              <div>
+                <div class="font-extrabold text-gray-900">🌤️ Waktu Terbaik Berkunjung</div>
+                <div class="text-gray-700">{item.waktu_terbaik}</div>
+              </div>
+            )}
+            {item.nama_pengelola && (
+              <div>
+                <div class="font-extrabold text-gray-900">👥 Pengelola</div>
+                <div class="text-gray-700">{item.nama_pengelola}</div>
+              </div>
+            )}
+          </div>
+
+          <div class="space-y-2.5">
+            <a href={urlWa} target="_blank" rel="noopener noreferrer" class="btn-wa w-full text-base">
+              <span>💬 Hubungi Pengelola via WhatsApp</span>
+            </a>
+            <div class="grid grid-cols-2 gap-2">
+              {item.link_maps && (
+                <a href={item.link_maps} target="_blank" rel="noopener noreferrer" class="btn-outline text-xs !px-3">
+                  📍 Petunjuk Arah
+                </a>
+              )}
+              <a href="/peta" class="btn-outline text-xs !px-3">
+                🗺️ Lihat di Peta Desa
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deskripsi, Fasilitas, & Tips Berkunjung -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-4">
+        <h2 class="font-heading font-extrabold text-xl sm:text-2xl text-gray-950">Tentang Wisata Ini</h2>
+        <div class="space-y-4 text-gray-700 leading-relaxed">
+          {paragraf.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 space-y-6">
+        {item.fasilitas?.length > 0 && (
+          <div class="bg-white rounded-3xl p-6 border border-stone-200 shadow-sm">
+            <h2 class="font-heading font-extrabold text-lg text-gray-950 mb-3">Fasilitas Tersedia</h2>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm font-semibold text-gray-800">
+              {item.fasilitas.map((f) => (
+                <li class="flex items-center gap-2 bg-stone-50 px-3 py-2 rounded-xl border border-stone-200">
+                  <span class="text-secondary-dark font-bold">✓</span>
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {item.tips && (
+          <div class="bg-stone-50 rounded-3xl p-6 border border-stone-200">
+            <h2 class="font-heading font-extrabold text-lg text-gray-950 mb-2">💡 Tips Berkunjung</h2>
+            <p class="text-sm text-gray-800 leading-relaxed">{item.tips}</p>
+          </div>
+        )}
+      </div>
+    </div>
+
+    <!-- Rekomendasi Wisata Lain (FR-W05) -->
+    {wisataLain.length > 0 && (
+      <section class="pt-6 border-t border-stone-200">
+        <h2 class="font-heading font-extrabold text-2xl text-gray-950 mb-5">Wisata Lain di Tegalsari</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {wisataLain.map((w) => (
+            <a href={`/wisata/${w.slug}`} class="bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-primary shadow-sm transition block">
+              <img src={w.foto_sampul} alt={w.nama} class="w-full h-40 object-cover" loading="lazy" />
+              <div class="p-4">
+                <span class="text-xs font-extrabold text-primary-dark">{w.kategori}</span>
+                <h3 class="font-heading font-bold text-base text-gray-950 mt-0.5">{w.nama}</h3>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+
+  <script is:inline>
+    (function () {
+      var mainImg = document.getElementById('main-wisata-img');
+      document.querySelectorAll('.thumb-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var src = btn.getAttribute('data-src');
+          if (mainImg && src) mainImg.setAttribute('src', src);
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

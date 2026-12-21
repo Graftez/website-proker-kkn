@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import tanamanList from '../../data/tanaman.json';
+
+const kategoriSet = ['Semua', ...Array.from(new Set(tanamanList.map((t) => t.kategori).filter(Boolean)))];
+---
+
+<BaseLayout title="Katalog Tanaman Lokal" description="Laman rujukan informasi Tanaman Obat Keluarga (TOGA), anggrek, dan tanaman kebun warga Padukuhan Tegalsari.">
+  <section class="bg-gradient-to-b from-emerald-50/80 to-white border-b border-stone-200 py-10 sm:py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-primary-soft text-primary-dark text-xs font-bold uppercase">
+          Rujukan Edukasi Flora
+        </span>
+        <h1 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2">
+          Katalog TOGA, Anggrek, &amp; Tanaman Kebun
+        </h1>
+        <p class="text-slate-600 mt-2 max-w-2xl text-base leading-relaxed">
+          Kumpulan informasi nama ilmiah, manfaat, cara pengolahan yang aman, serta sumber rujukan resmi tanaman yang tumbuh di Padukuhan Tegalsari.
+        </p>
+      </div>
+      <div class="shrink-0">
+        <a href="/peta" class="btn-outline text-sm">🗺️ Buka Peta WebGIS Pohon &amp; Wilayah</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <!-- Filter Kategori & Pencarian -->
+    <div class="bg-white p-4 sm:p-5 rounded-2xl border border-stone-200 shadow-sm flex flex-col md:flex-row gap-4 md:items-center md:justify-between">
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter Kategori Tanaman">
+        {kategoriSet.map((kat, idx) => (
+          <button
+            type="button"
+            data-kat={kat}
+            class={`tanaman-kat-btn min-h-[44px] px-4 py-2 rounded-xl text-sm font-semibold border transition ${
+              idx === 0
+                ? 'bg-primary text-white border-primary'
+                : 'bg-white text-slate-700 border-stone-300 hover:bg-stone-100'
+            }`}
+          >
+            {kat}
+          </button>
+        ))}
+      </div>
+
+      <div class="relative w-full md:w-80">
+        <input
+          id="cari-tanaman"
+          type="search"
+          placeholder="Cari nama tanaman atau nama ilmiah..."
+          aria-label="Cari tanaman"
+          class="w-full min-h-[46px] pl-10 pr-4 py-2.5 rounded-xl border border-stone-300 focus:border-primary text-sm"
+        />
+        <span class="absolute left-3.5 top-3 text-slate-400" aria-hidden="true">🔍</span>
+      </div>
+    </div>
+
+    <!-- Grid Kartu Tanaman -->
+    <div id="tanaman-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {tanamanList.map((t) => {
+        const aktifLokasi = (t.lokasi_tanam || []).filter((l) => l.aktif !== false);
+        const kodeList = aktifLokasi.map((l) => l.kode_label).join(', ');
+        const searchIndex = `${t.nama_lokal} ${(t.nama_lain || []).join(' ')} ${t.nama_ilmiah} ${t.famili} ${kodeList}`.toLowerCase();
+        return (
+          <article
+            data-kategori={t.kategori}
+            data-search={searchIndex}
+            class="tanaman-card bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-card hover:shadow-md transition flex flex-col"
+          >
+            <a href={`/tanaman/${t.slug}`} class="block relative">
+              <img src={t.foto_utama} alt={t.nama_lokal} class="w-full h-48 object-cover" loading="lazy" />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-primary-dark text-xs font-bold shadow-sm">
+                {t.kategori}
+              </span>
+            </a>
+
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <h2 class="font-heading font-bold text-xl text-slate-900">
+                  <a href={`/tanaman/${t.slug}`} class="hover:text-primary">{t.nama_lokal}</a>
+                </h2>
+                <p class="text-sm italic text-slate-500 font-medium">{t.nama_ilmiah}</p>
+                <p class="text-xs font-medium text-slate-500 mt-0.5">Famili: {t.famili}</p>
+                <p class="text-sm text-slate-600 mt-3 line-clamp-2 leading-relaxed">{t.manfaat_utama}</p>
+              </div>
+
+              <div class="pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
+                <span class="text-xs font-medium text-slate-500 truncate">
+                  📍 {aktifLokasi[0]?.nama_area || 'Padukuhan Tegalsari'}
+                </span>
+                <a href={`/tanaman/${t.slug}`} class="text-sm font-bold text-primary hover:underline shrink-0">
+                  Baca Detail →
+                </a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <div id="tanaman-empty" class="hidden bg-white rounded-2xl p-10 text-center border border-stone-200">
+      <p class="font-semibold text-slate-600">Tidak ditemukan tanaman yang cocok dengan pencarian Anda.</p>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var activeKat = 'Semua';
+      var query = '';
+      var btns = document.querySelectorAll('.tanaman-kat-btn');
+      var input = document.getElementById('cari-tanaman');
+      var cards = document.querySelectorAll('.tanaman-card');
+      var empty = document.getElementById('tanaman-empty');
+
+      function applyFilter() {
+        var visible = 0;
+        cards.forEach(function (c) {
+          var matchKat = activeKat === 'Semua' || c.getAttribute('data-kategori') === activeKat;
+          var matchQ = !query || (c.getAttribute('data-search') || '').indexOf(query) !== -1;
+          if (matchKat && matchQ) {
+            c.classList.remove('hidden');
+            visible++;
+          } else {
+            c.classList.add('hidden');
+          }
+        });
+        if (empty) {
+          if (visible === 0) empty.classList.remove('hidden');
+          else empty.classList.add('hidden');
+        }
+      }
+
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeKat = btn.getAttribute('data-kat') || 'Semua';
+          btns.forEach(function (b) {
+            b.className = 'tanaman-kat-btn min-h-[44px] px-4 py-2 rounded-xl text-sm font-semibold border transition bg-white text-slate-700 border-stone-300 hover:bg-stone-100';
+          });
+          btn.className = 'tanaman-kat-btn min-h-[44px] px-4 py-2 rounded-xl text-sm font-semibold border transition bg-primary text-white border-primary';
+          applyFilter();
+        });
+      });
+
+      if (input) {
+        input.addEventListener('input', function () {
+          query = input.value.trim().toLowerCase();
+          applyFilter();
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

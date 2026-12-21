@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <pattern id="grass" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect width="40" height="40" fill="#ECFDF5"/>
+      <circle cx="10" cy="12" r="1.5" fill="#A7F3D0"/>
+      <circle cx="28" cy="28" r="1.5" fill="#A7F3D0"/>
+    </pattern>
+    <pattern id="soil" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="#FEF3C7"/>
+      <line x1="0" y1="12" x2="24" y2="12" stroke="#FDE68A" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <!-- Latar Area Kebun -->
+  <rect width="1200" height="800" rx="24" fill="url(#grass)"/>
+  <rect x="18" y="18" width="1164" height="764" rx="18" stroke="#16A34A" stroke-width="4" stroke-dasharray="12 8"/>
+
+  <!-- Header Pita Judul Denah -->
+  <rect x="40" y="34" width="500" height="62" rx="14" fill="#FFFFFF" stroke="#F97316" stroke-width="3"/>
+  <rect x="40" y="34" width="16" height="62" rx="6" fill="#F97316"/>
+  <text x="72" y="62" font-family="sans-serif" font-size="20" font-weight="800" fill="#1F2937">DENAH KEBUN TOGA &amp; ANGGREK TEGALSARI</text>
+  <text x="72" y="83" font-family="sans-serif" font-size="13" font-weight="600" fill="#4B5563">Klik penanda tanaman untuk melihat khasiat, kode QR, &amp; detail</text>
+
+  <!-- Kompas Utara -->
+  <g transform="translate(1115, 70)">
+    <circle cx="0" cy="0" r="32" fill="#FFFFFF" stroke="#F97316" stroke-width="3"/>
+    <polygon points="0,-22 8,4 0,-2 -8,4" fill="#EA580C"/>
+    <polygon points="0,20 7,-2 0,2 -7,-2" fill="#CBD5E1"/>
+    <text x="0" y="-25" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="800" fill="#9A3412">U</text>
+  </g>
+
+  <!-- Jalur Setapak Utama Paving -->
+  <path d="M 600 760 L 600 180 M 200 450 L 1020 450 M 600 250 L 920 250" stroke="#E5E7EB" stroke-width="46" stroke-linecap="round"/>
+  <path d="M 600 760 L 600 180 M 200 450 L 1020 450 M 600 250 L 920 250" stroke="#CBD5E1" stroke-width="4" stroke-dasharray="10 10" stroke-linecap="round"/>
+
+  <!-- Gerbang Masuk Utama (Bawah Tengah) -->
+  <g transform="translate(500, 712)">
+    <rect x="0" y="0" width="200" height="54" rx="12" fill="#F97316" stroke="#9A3412" stroke-width="3"/>
+    <rect x="10" y="8" width="180" height="8" rx="4" fill="#FACC15"/>
+    <text x="100" y="38" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="800" fill="#111827">GERBANG MASUK &amp; INFO QR</text>
+  </g>
+
+  <!-- BEDENG A: Rimpang & Empon-empon (Kiri Atas) -->
+  <g transform="translate(70, 130)">
+    <rect x="0" y="0" width="460" height="260" rx="20" fill="url(#soil)" stroke="#D97706" stroke-width="3.5"/>
+    <rect x="18" y="16" width="250" height="36" rx="8" fill="#F97316"/>
+    <text x="30" y="39" font-family="sans-serif" font-size="15" font-weight="800" fill="#111827">BEDENG A · Rimpang Obat</text>
+    <!-- Petak-petak tanaman -->
+    <rect x="24" y="70" width="130" height="164" rx="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+    <rect x="166" y="70" width="130" height="164" rx="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+    <rect x="308" y="70" width="128" height="164" rx="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+    <text x="89" y="220" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#166534">Petak A1</text>
+    <text x="231" y="220" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#166534">Petak A2</text>
+    <text x="372" y="220" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#166534">Petak A3</text>
+  </g>
+
+  <!-- BEDENG B: Daun & Herba Berkhasiat (Kiri Bawah) -->
+  <g transform="translate(70, 500)">
+    <rect x="0" y="0" width="460" height="195" rx="20" fill="url(#soil)" stroke="#16A34A" stroke-width="3.5"/>
+    <rect x="18" y="16" width="270" height="36" rx="8" fill="#16A34A"/>
+    <text x="30" y="39" font-family="sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">BEDENG B · Herba &amp; Daun</text>
+    <rect x="24" y="66" width="196" height="110" rx="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+    <rect x="240" y="66" width="196" height="110" rx="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+    <text x="122" y="162" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#166534">Petak B1</text>
+    <text x="338" y="162" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#166534">Petak B2</text>
+  </g>
+
+  <!-- Gazebo Edukasi (Tengah) -->
+  <g transform="translate(535, 385)">
+    <rect x="0" y="0" width="130" height="130" rx="24" fill="#FFFBEB" stroke="#B45309" stroke-width="4"/>
+    <rect x="14" y="14" width="102" height="102" rx="16" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+    <text x="65" y="60" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" fill="#78350F">GAZEBO</text>
+    <text x="65" y="80" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#92400E">Edukasi Jamu</text>
+  </g>
+
+  <!-- RUMAH TEDUH ANGGREK (Kanan Atas) -->
+  <g transform="translate(670, 125)">
+    <rect x="0" y="0" width="460" height="165" rx="20" fill="#FDF4FF" stroke="#9333EA" stroke-width="3.5"/>
+    <rect x="18" y="16" width="290" height="36" rx="8" fill="#9333EA"/>
+    <text x="30" y="39" font-family="sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">RUMAH TEDUH · Koleksi Anggrek</text>
+    <rect x="24" y="66" width="196" height="80" rx="12" fill="#FAE8FF" stroke="#A855F7" stroke-width="2"/>
+    <rect x="240" y="66" width="196" height="80" rx="12" fill="#FAE8FF" stroke="#A855F7" stroke-width="2"/>
+    <text x="122" y="134" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#6B21A8">Rak Anggrek 1</text>
+    <text x="338" y="134" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#6B21A8">Rak Anggrek 2</text>
+  </g>
+
+  <!-- BEDENG C: Aromatik & Perdu (Kanan Tengah) -->
+  <g transform="translate(670, 315)">
+    <rect x="0" y="0" width="460" height="110" rx="18" fill="url(#soil)" stroke="#0D9488" stroke-width="3.5"/>
+    <rect x="18" y="14" width="275" height="32" rx="8" fill="#0D9488"/>
+    <text x="30" y="35" font-family="sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">BEDENG C · Tanaman Aromatik</text>
+    <rect x="315" y="18" width="125" height="74" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+  </g>
+
+  <!-- AREA KEBUN SALAK WARGA (Kanan Bawah) -->
+  <g transform="translate(670, 500)">
+    <rect x="0" y="0" width="460" height="195" rx="20" fill="#FEFCE8" stroke="#CA8A04" stroke-width="3.5"/>
+    <rect x="18" y="16" width="310" height="36" rx="8" fill="#FACC15" stroke="#CA8A04" stroke-width="1.5"/>
+    <text x="30" y="39" font-family="sans-serif" font-size="15" font-weight="800" fill="#111827">ZONA AGRO · Rumpun Salak Warga</text>
+    <circle cx="120" cy="122" r="42" fill="#DCFCE7" stroke="#15803D" stroke-width="2.5"/>
+    <circle cx="250" cy="122" r="42" fill="#DCFCE7" stroke="#15803D" stroke-width="2.5"/>
+    <circle cx="375" cy="122" r="36" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5"/>
+    <text x="375" y="126" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#0369A1">Kompos &amp; Air</text>
+  </g>
+</svg>

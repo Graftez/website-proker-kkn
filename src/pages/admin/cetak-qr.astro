@@ -1,0 +1,337 @@
+---
+import '../../styles/global.css';
+import tanamanStatic from '../../data/tanaman.json';
+import pengaturanStatic from '../../data/pengaturan.json';
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Studio Cetak Label QR Tanaman (A4) | {pengaturanStatic.nama_situs}</title>
+    <link rel="icon" type="image/svg+xml" href="/images/logo-tegalsari.svg" />
+    <style>
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+      .a4-preview-sheet {
+        width: 210mm;
+        min-height: 297mm;
+        background: #FFFFFF;
+        margin: 0 auto;
+        padding: 8mm;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+      }
+      /* Ukuran 10 x 7 cm (2 kolom x 3-4 baris di A4) - SRS §4.6 */
+      .grid-10x7 {
+        display: grid;
+        grid-template-columns: repeat(2, 92mm);
+        gap: 5mm;
+        justify-content: center;
+      }
+      .card-10x7 {
+        width: 92mm;
+        height: 65mm;
+      }
+      /* Ukuran 8 x 5 cm untuk pot/anggrek (2 kolom x 5 baris di A4) - SRS §4.6 */
+      .grid-8x5 {
+        display: grid;
+        grid-template-columns: repeat(2, 82mm);
+        gap: 4mm;
+        justify-content: center;
+      }
+      .card-8x5 {
+        width: 82mm;
+        height: 50mm;
+      }
+      .qr-label-card {
+        border: 1.5px dashed #9CA3AF;
+        padding: 2mm;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        background: #FFFFFF;
+      }
+      .qr-label-inner {
+        width: 100%;
+        height: 100%;
+        border: 2px solid #111827;
+        border-radius: 8px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: #FFFFFF;
+        color: #111827;
+      }
+      @media print {
+        body {
+          background: #FFFFFF !important;
+        }
+        .a4-preview-sheet {
+          box-shadow: none !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          width: 100% !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-stone-100 text-gray-900 min-h-screen">
+    <!-- Toolbar Kontrol (Tidak Ikut Tercetak di Kertas!) -->
+    <header class="no-print bg-white border-b-4 border-primary sticky top-0 z-30 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 py-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <a href="/admin" class="px-3.5 py-2 rounded-xl bg-orange-100 hover:bg-primary text-gray-950 font-extrabold text-sm transition">
+              ← Kembali ke Panel Admin
+            </a>
+            <div>
+              <h1 class="font-heading font-extrabold text-lg sm:text-xl text-gray-950">
+                🖨️ Studio Cetak Label QR Tanaman (Siap Cetak A4)
+              </h1>
+              <p class="text-xs text-gray-600">
+                Sesuai spesifikasi SRS §4.6: QR kontras tinggi, Error Correction H (30%), Quiet Zone 4 modul, lengkap kode &amp; URL teks cadangan.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-print-a4" type="button" class="btn-primary text-sm">
+              🖨️ Cetak Lembar A4 / Simpan PDF
+            </button>
+            <a href="/tanaman" class="btn-outline text-sm">Lihat Katalog Publik</a>
+          </div>
+        </div>
+
+        <!-- Peringatan Penting Domain Permanen (SRS CON-07 & Breakdown §4.11) -->
+        <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-3.5 text-xs text-gray-900 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <strong>⚠️ Penting Sebelum Cetak Fisik Massal:</strong> Pastikan nama domain resmi padukuhan di sebelah kanan sudah dibeli (disarankan 3–5 tahun) karena QR yang sudah dicetak di akrilik/stiker tidak bisa diedit. Gunakan laminasi <em>doff</em> (bukan <em>glossy</em>) agar tidak memantulkan sinar matahari.
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <label for="input-domain" class="font-extrabold">Domain QR:</label>
+            <input
+              id="input-domain"
+              type="text"
+              value={pengaturanStatic.domain_qr || 'https://tegalsari.my.id'}
+              class="px-3 py-1.5 rounded-xl border-2 border-orange-300 font-mono text-xs bg-white w-56"
+            />
+          </div>
+        </div>
+
+        <!-- Pengaturan Ukuran & Pemilihan Label -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+          <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+            <label class="font-extrabold text-gray-800">Ukuran Label:</label>
+            <select id="select-ukuran" class="px-3 py-2 rounded-xl border-2 border-orange-200 font-bold bg-white">
+              <option value="10x7">10 × 7 cm (Bedeng / Tanaman Besar · 6–8 per A4)</option>
+              <option value="8x5">8 × 5 cm (Pot / Rak Anggrek · 10 per A4)</option>
+            </select>
+
+            <button id="btn-check-all" type="button" class="px-3 py-2 rounded-xl bg-orange-100 hover:bg-orange-200 font-bold text-xs">
+              ✓ Pilih Semua
+            </button>
+            <button id="btn-uncheck-all" type="button" class="px-3 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 font-bold text-xs">
+              Kosongkan
+            </button>
+          </div>
+
+          <div id="count-selected" class="text-xs font-extrabold text-primary-dark"></div>
+        </div>
+
+        <!-- Daftar Checkbox Tanaman -->
+        <div id="checkbox-list" class="flex flex-wrap gap-2 max-h-32 overflow-y-auto pt-1 pb-1"></div>
+      </div>
+    </header>
+
+    <!-- Area Lembar Kertas A4 -->
+    <main class="py-6 px-2 overflow-x-auto">
+      <div class="a4-preview-sheet">
+        <div id="labels-container" class="grid-10x7"></div>
+      </div>
+    </main>
+
+    <script id="initial-tanaman-json" type="application/json" set:html={JSON.stringify(tanamanStatic)}></script>
+
+    <script>
+      import QRCode from 'qrcode';
+
+      const initialJson = document.getElementById('initial-tanaman-json')?.textContent || '[]';
+      let tanamanData: any[] = JSON.parse(initialJson);
+
+      const domainInput = document.getElementById('input-domain') as HTMLInputElement;
+      const sizeSelect = document.getElementById('select-ukuran') as HTMLSelectElement;
+      const checkboxList = document.getElementById('checkbox-list') as HTMLElement;
+      const container = document.getElementById('labels-container') as HTMLElement;
+      const countEl = document.getElementById('count-selected') as HTMLElement;
+
+      const selectedCodes = new Set<string>();
+
+      async function loadLatestLocalData() {
+        try {
+          const res = await fetch('/__admin_api/data?collection=tanaman');
+          if (res.ok) {
+            const json = await res.json();
+            if (json.ok && Array.isArray(json.data)) {
+              tanamanData = json.data;
+            }
+          }
+        } catch {
+          // Gunakan data statis saat mode build produksi
+        }
+      }
+
+      function extractEntries() {
+        const list: any[] = [];
+        for (const t of tanamanData) {
+          for (const lok of t.lokasi_tanam || []) {
+            if (lok.aktif === false) continue;
+            list.push({
+              kode: lok.kode_label,
+              area: lok.nama_area,
+              nama_lokal: t.nama_lokal,
+              nama_ilmiah: t.nama_ilmiah,
+              kategori: t.kategori
+            });
+          }
+        }
+        return list;
+      }
+
+      async function renderLabels() {
+        const entries = extractEntries();
+        const domainRaw = (domainInput.value || 'https://tegalsari.my.id').trim().replace(/\/$/, '');
+        const cleanHost = domainRaw.replace(/^https?:\/\//, '');
+        const size = sizeSelect.value;
+
+        container.className = size === '8x5' ? 'grid-8x5' : 'grid-10x7';
+        container.innerHTML = '';
+
+        const chosen = entries.filter((e) => selectedCodes.has(e.kode));
+        if (countEl) {
+          countEl.textContent = `${chosen.length} label dipilih untuk dicetak`;
+        }
+
+        for (const item of chosen) {
+          const fullUrl = `${domainRaw.startsWith('http') ? domainRaw : 'https://' + domainRaw}/t/${item.kode}`;
+          const textUrl = `${cleanHost}/t/${item.kode}`;
+          const qrSvg = await QRCode.toString(fullUrl, {
+            type: 'svg',
+            errorCorrectionLevel: 'H',
+            margin: 4,
+            color: { dark: '#000000', light: '#FFFFFF' }
+          });
+
+          const headerTitle =
+            item.kategori === 'Anggrek'
+              ? 'KOLEKSI ANGGREK TEGALSARI'
+              : item.kategori === 'Salak'
+              ? 'AGROWISATA KEBUN TEGALSARI'
+              : 'KEBUN TOGA TEGALSARI';
+
+          const card = document.createElement('div');
+          card.className = `qr-label-card ${size === '8x5' ? 'card-8x5' : 'card-10x7'}`;
+
+          const isSmall = size === '8x5';
+          card.innerHTML = `
+            <div class="qr-label-inner">
+              <!-- Header Pita Oranye-Kuning (Bingkai terang saja, bukan QR - NFR-QR04) -->
+              <div style="background:#F97316;border-bottom:3px solid #FACC15;padding:${isSmall ? '4px 8px' : '6px 10px'};display:flex;align-items:center;justify-content:space-between;">
+                <span style="font-weight:900;font-size:${isSmall ? '9px' : '11px'};color:#111827;letter-spacing:0.04em;">${headerTitle}</span>
+                <span style="background:#111827;color:#FACC15;font-family:monospace;font-weight:800;font-size:${isSmall ? '9px' : '11px'};padding:1px 6px;border-radius:4px;">${item.kode}</span>
+              </div>
+
+              <!-- Isi Tengah: QR Gelap di Atas Putih + Nama Tanaman -->
+              <div style="display:flex;align-items:center;gap:${isSmall ? '8px' : '12px'};padding:${isSmall ? '5px 8px' : '8px 10px'};flex:1;">
+                <div style="width:${isSmall ? '34mm' : '40mm'};height:${isSmall ? '34mm' : '40mm'};flex-shrink:0;background:#FFFFFF;border:1.5px solid #111827;border-radius:6px;padding:1px;display:flex;align-items:center;justify-content:center;">
+                  ${qrSvg}
+                </div>
+                <div style="min-width:0;flex:1;display:flex;flex-direction:column;justify-content:space-between;height:100%;">
+                  <div>
+                    <div style="font-weight:900;font-size:${isSmall ? '13px' : '16px'};line-height:1.15;color:#000000;text-transform:uppercase;">
+                      ${item.nama_lokal}
+                    </div>
+                    <div style="font-style:italic;font-weight:600;font-size:${isSmall ? '10px' : '12px'};color:#1F2937;margin-top:2px;">
+                      ${item.nama_ilmiah}
+                    </div>
+                  </div>
+                  <div style="font-size:${isSmall ? '8.5px' : '10px'};color:#374151;line-height:1.25;margin-top:4px;">
+                    📱 Pindai QR untuk info lengkap manfaat &amp; cara olah
+                  </div>
+                  <div style="margin-top:4px;padding-top:3px;border-top:1px solid #D1D5DB;font-family:monospace;font-weight:700;font-size:${isSmall ? '8px' : '9.5px'};color:#000000;word-break:break-all;">
+                    ${textUrl}
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          container.appendChild(card);
+        }
+
+        // Pastikan semua SVG QR menyesuaikan kotak mm-nya
+        container.querySelectorAll('svg').forEach((svg) => {
+          svg.setAttribute('width', '100%');
+          svg.setAttribute('height', '100%');
+        });
+      }
+
+      function renderCheckboxes() {
+        const entries = extractEntries();
+        const params = new URLSearchParams(window.location.search);
+        const pilihParam = (params.get('pilih') || '').toUpperCase();
+
+        if (selectedCodes.size === 0) {
+          entries.forEach((e) => {
+            if (!pilihParam || e.kode === pilihParam) {
+              selectedCodes.add(e.kode);
+            }
+          });
+        }
+
+        checkboxList.innerHTML = '';
+        entries.forEach((e) => {
+          const lbl = document.createElement('label');
+          lbl.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-orange-200 bg-amber-50/60 text-xs font-bold cursor-pointer hover:bg-orange-100';
+          const chk = document.createElement('input');
+          chk.type = 'checkbox';
+          chk.checked = selectedCodes.has(e.kode);
+          chk.className = 'accent-orange-600 w-4 h-4';
+          chk.addEventListener('change', () => {
+            if (chk.checked) selectedCodes.add(e.kode);
+            else selectedCodes.delete(e.kode);
+            renderLabels();
+          });
+          const span = document.createElement('span');
+          span.textContent = `${e.kode} · ${e.nama_lokal}`;
+          lbl.appendChild(chk);
+          lbl.appendChild(span);
+          checkboxList.appendChild(lbl);
+        });
+      }
+
+      document.getElementById('btn-check-all')?.addEventListener('click', () => {
+        extractEntries().forEach((e) => selectedCodes.add(e.kode));
+        renderCheckboxes();
+        renderLabels();
+      });
+
+      document.getElementById('btn-uncheck-all')?.addEventListener('click', () => {
+        selectedCodes.clear();
+        renderCheckboxes();
+        renderLabels();
+      });
+
+      domainInput?.addEventListener('input', () => renderLabels());
+      sizeSelect?.addEventListener('change', () => renderLabels());
+      document.getElementById('btn-print-a4')?.addEventListener('click', () => window.print());
+
+      (async () => {
+        await loadLatestLocalData();
+        renderCheckboxes();
+        await renderLabels();
+      })();
+    </script>
+  </body>
+</html>

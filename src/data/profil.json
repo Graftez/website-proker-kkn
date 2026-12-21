@@ -1,0 +1,52 @@
+{
+  "padukuhan": "Tegalsari",
+  "sejarah": "Nama Tegalsari berasal dari kata 'tegal' (ladang/kebun di perbukitan) dan 'sari' (inti keindahan atau kemakmuran). Sejak puluhan tahun silam, warga Padukuhan Tegalsari merawat lereng tanahnya secara lestari dengan tanaman perkebunan rakyat, rimpang obat keluarga, pepohonan pelindung mata air, serta tanaman hias anggrek yang tumbuh subur di udara lembap perbukitan Purwosari.\n\nMelalui gotong royong warga bersama Karang Taruna, Kelompok Wanita Tani, Pokdarwis, dan kolaborasi program KKN, Tegalsari terus menata diri menjadi kawasan wisata edukasi berbasis alam dan masyarakat yang ramah bagi pelajar, peneliti, maupun keluarga.",
+  "geografis": "Padukuhan Tegalsari berada di wilayah Kalurahan Purwosari dengan kontur perbukitan hijau yang sejuk (ketinggian sekitar 450–650 mdpl). Udara pagi yang segar, pepohonan rindang yang menjadi habitat puluhan spesies burung liar, serta tanah gembur menjadikannya sangat ideal untuk budidaya TOGA, bunga anggrek, salak, pisang, kopi, dan teh rakyat.",
+  "batas_wilayah": {
+    "utara": "Perbukitan & Kebun Rakyat Purwosari Utara",
+    "selatan": "Jalur Utama Kalurahan Purwosari",
+    "timur": "Lembah & Aliran Sungai Kecil Tegalsari",
+    "barat": "Kawasan Hutan Rakyat Lereng Perbukitan"
+  },
+  "data_wilayah": {
+    "luas_wilayah": "± 68 Hektare",
+    "jumlah_penduduk": 462,
+    "jumlah_kk": 145,
+    "jumlah_rt": 4,
+    "ketinggian": "450 – 650 mdpl"
+  },
+  "visi": "Terwujudnya Padukuhan Tegalsari yang asri, mandiri, berbudaya gotong royong, dan unggul dalam wisata edukasi tanaman serta kelestarian alam.",
+  "misi": [
+    "Merawat keanekaragaman Tanaman Obat Keluarga (TOGA), anggrek, dan kebun hasil bumi warga secara berkelanjutan.",
+    "Mengembangkan wisata edukasi dan homestay berbasis warga yang ramah, jujur, serta menjaga kelestarian burung liar.",
+    "Mendokumentasikan pengetahuan lokal dan potensi wilayah secara digital agar mudah diakses generasi muda dan pengunjung."
+  ],
+  "potensi": [
+    {
+      "judul": "Kebun Edukasi TOGA & Anggrek",
+      "kategori": "Edukasi & Konservasi",
+      "deskripsi": "Puluhan jenis tanaman obat keluarga dan koleksi anggrek terawat di pekarangan serta kebun percontohan lengkap dengan label QR edukatif."
+    },
+    {
+      "judul": "Habitat Burung Liar (Birdwatching)",
+      "kategori": "Wisata Alam",
+      "deskripsi": "Kanopi pohon rindang dan kebun campuran menjadi rumah alami beragam burung kicau dan burung endemik Jawa yang aktif setiap pagi."
+    },
+    {
+      "judul": "Hasil Bumi Perkebunan Rakyat",
+      "kategori": "Pertanian & Kebun",
+      "deskripsi": "Tanah subur menghasilkan buah salak manis, beragam jenis pisang, pucuk daun teh, kopi perbukitan, serta rimpang segar."
+    },
+    {
+      "judul": "Budaya Gotong Royong & Homestay",
+      "kategori": "Sosial Budaya",
+      "deskripsi": "Suasana pedesaan yang tenang dengan rumah warga yang bersih dan hangat menerima tamu studi lapangan maupun wisatawan keluarga."
+    }
+  ],
+  "pengurus": [
+    { "jabatan": "Kepala Dukuh Tegalsari", "nama": "Bapak Dukuh Tegalsari (Contoh - Edit di Admin)" },
+    { "jabatan": "Koordinator Pokdarwis / Wisata", "nama": "Pengurus Pokdarwis Tegalsari" },
+    { "jabatan": "Koordinator Kebun TOGA & KWT", "nama": "Pengurus KWT Tegalsari" },
+    { "jabatan": "Admin Website & Karang Taruna", "nama": "Tim Pengelola Muda Tegalsari" }
+  ]
+}

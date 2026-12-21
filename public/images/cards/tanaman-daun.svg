@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <rect width="800" height="520" fill="#ECFDF5"/>
+  <circle cx="400" cy="260" r="190" fill="#DCFCE7"/>
+  <!-- Daun Herba Berkhasiat & Bunga Kumis Kucing -->
+  <path d="M400 410 V170" stroke="#15803D" stroke-width="12" stroke-linecap="round"/>
+  <path d="M400 340 C320 340 270 295 260 250 C315 245 375 280 400 340 Z" fill="#16A34A"/>
+  <path d="M400 315 C480 315 530 270 540 225 C485 220 425 255 400 315 Z" fill="#22C55E"/>
+  <path d="M400 255 C335 255 295 215 285 180 C335 175 380 205 400 255 Z" fill="#15803D"/>
+  <path d="M400 235 C465 235 505 195 515 160 C465 155 420 185 400 235 Z" fill="#16A34A"/>
+  <!-- Kumis Bunga Putih -->
+  <path d="M400 165 L350 125 M400 155 L345 148 M400 165 L450 125 M400 155 L455 148 M400 150 L400 105" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="400" cy="160" r="14" fill="#A855F7"/>
+</svg>

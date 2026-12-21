@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import beritaRaw from '../../data/berita.json';
+import { formatTanggal } from '../../utils/helpers.js';
+
+// Berita dengan draf = true tidak ditampilkan ke publik (DR-04)
+const beritaPublik = [...beritaRaw]
+  .filter((b) => !b.draf)
+  .sort((a, b) => new Date(b.tanggal).getTime() - new Date(a.tanggal).getTime());
+
+const kategoriSet = ['Semua', ...Array.from(new Set(beritaPublik.map((b) => b.kategori).filter(Boolean)))];
+---
+
+<BaseLayout title="Berita Kegiatan Warga" description="Kabar kegiatan masyarakat, pertanian, pelestarian alam, dan pengumuman Padukuhan Tegalsari, Purwosari.">
+  <section class="bg-gradient-to-r from-emerald-50/80 via-stone-50 to-white border-b border-stone-200 py-10 sm:py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <span class="inline-block px-3 py-1 rounded-full bg-primary-soft text-primary-dark text-xs font-extrabold uppercase border border-emerald-200">
+        Kabar Padukuhan
+      </span>
+      <h1 class="font-heading font-extrabold text-3xl sm:text-4xl text-gray-950 mt-2">
+        Berita &amp; Kegiatan Masyarakat Tegalsari
+      </h1>
+      <p class="text-gray-700 mt-2 max-w-3xl text-base sm:text-lg">
+        Ikuti kabar terbaru gotong royong warga, musim panen hasil bumi, kegiatan wisata edukasi, dan pengumuman padukuhan.
+      </p>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <!-- Filter Kategori Berita (FR-B04) -->
+    <div class="flex flex-wrap gap-2">
+      {kategoriSet.map((kat, idx) => (
+        <button
+          type="button"
+          data-b-kat={kat}
+          class={`berita-filter-btn min-h-[44px] px-4 py-2 rounded-xl text-sm font-extrabold border-2 transition ${
+            idx === 0
+              ? 'bg-primary text-white border-primary'
+              : 'bg-white text-gray-800 border-stone-200 hover:bg-stone-50'
+          }`}
+        >
+          {kat}
+        </button>
+      ))}
+    </div>
+
+    <!-- Grid Berita + Paginasi 9 per halaman (FR-B01) -->
+    <div id="berita-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {beritaPublik.map((b) => (
+        <article
+          data-kategori={b.kategori}
+          class="berita-card bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-card hover:shadow-warm transition flex flex-col"
+        >
+          <a href={`/berita/${b.slug}`} class="block relative">
+            <img src={b.foto_sampul} alt={b.judul} class="w-full h-48 object-cover" loading="lazy" />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-primary-soft text-primary-dark text-xs font-extrabold shadow">
+              {b.kategori}
+            </span>
+          </a>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="text-xs font-bold text-gray-500">
+                📅 {formatTanggal(b.tanggal)} · Oleh {b.penulis}
+              </div>
+              <h2 class="font-heading font-extrabold text-xl text-gray-950 mt-1.5 leading-snug">
+                <a href={`/berita/${b.slug}`} class="hover:text-primary-dark">{b.judul}</a>
+              </h2>
+              <p class="text-sm text-gray-700 mt-2 line-clamp-3">{b.ringkasan}</p>
+            </div>
+            <a href={`/berita/${b.slug}`} class="text-sm font-extrabold text-primary-dark hover:underline">
+              Baca Selengkapnya →
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Kontrol Paginasi bila > 9 berita -->
+    <div id="berita-pagination" class="flex justify-center gap-2 pt-2"></div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var PER_PAGE = 9;
+      var currentKat = 'Semua';
+      var currentPage = 1;
+      var btns = document.querySelectorAll('.berita-filter-btn');
+      var allCards = Array.from(document.querySelectorAll('.berita-card'));
+      var pagEl = document.getElementById('berita-pagination');
+
+      function render() {
+        var filtered = allCards.filter(function (c) {
+          return currentKat === 'Semua' || c.getAttribute('data-kategori') === currentKat;
+        });
+        var totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+        if (currentPage > totalPages) currentPage = 1;
+
+        allCards.forEach(function (c) { c.classList.add('hidden'); });
+        var start = (currentPage - 1) * PER_PAGE;
+        filtered.slice(start, start + PER_PAGE).forEach(function (c) {
+          c.classList.remove('hidden');
+        });
+
+        if (pagEl) {
+          pagEl.innerHTML = '';
+          if (totalPages > 1) {
+            for (var p = 1; p <= totalPages; p++) {
+              (function (pageNum) {
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.textContent = String(pageNum);
+                b.className = pageNum === currentPage
+                  ? 'w-11 h-11 rounded-xl font-extrabold bg-primary text-white border-2 border-primary'
+                  : 'w-11 h-11 rounded-xl font-bold bg-white text-gray-800 border border-stone-200';
+                b.addEventListener('click', function () {
+                  currentPage = pageNum;
+                  render();
+                });
+                pagEl.appendChild(b);
+              })(p);
+            }
+          }
+        }
+      }
+
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentKat = btn.getAttribute('data-b-kat') || 'Semua';
+          currentPage = 1;
+          btns.forEach(function (b) {
+            b.className = 'berita-filter-btn min-h-[44px] px-4 py-2 rounded-xl text-sm font-extrabold border-2 transition bg-white text-gray-800 border-stone-200 hover:bg-stone-50';
+          });
+          btn.className = 'berita-filter-btn min-h-[44px] px-4 py-2 rounded-xl text-sm font-extrabold border-2 transition bg-primary text-white border-primary';
+          render();
+        });
+      });
+
+      render();
+    })();
+  </script>
+</BaseLayout>

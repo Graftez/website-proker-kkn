@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import hasilBumiList from '../data/hasil_bumi.json';
+import { waLink } from '../utils/helpers.js';
+
+const items = hasilBumiList.filter((h) => h.aktif !== false);
+const kategoriSet = ['Semua', ...Array.from(new Set(items.map((h) => h.kategori).filter(Boolean)))];
+---
+
+<BaseLayout title="Hasil Bumi & Potensi Lokal" description="Promosi tanaman lokal (TOGA & anggrek), hasil bumi kebun warga (salak, pisang, kopi, teh), dan suguhan rumahan Padukuhan Tegalsari.">
+  <section class="bg-gradient-to-r from-emerald-50/80 via-stone-50 to-white border-b border-stone-200 py-10 sm:py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <span class="inline-block px-3 py-1 rounded-full bg-primary-soft text-primary-dark text-xs font-extrabold uppercase border border-emerald-200">
+        Potensi Alam &amp; Kebun Warga
+      </span>
+      <h1 class="font-heading font-extrabold text-3xl sm:text-4xl text-gray-950 mt-2">
+        Tanaman Lokal, Hasil Bumi, &amp; Suguhan Warga Tegalsari
+      </h1>
+      <p class="text-gray-700 mt-2 max-w-3xl text-base sm:text-lg">
+        Mengenal beragam tanaman yang tumbuh subur di tanah perbukitan Padukuhan Tegalsari — mulai dari tanaman obat keluarga, bunga anggrek, buah salak dan pisang kebun, kopi-teh rakyat, hingga suguhan rumahan warga saat Anda berkunjung.
+      </p>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <!-- Catatan Jujur Skala Komunitas -->
+    <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 sm:p-5 flex items-start gap-3 text-sm text-gray-800">
+      <span class="text-xl shrink-0" aria-hidden="true">🧺</span>
+      <div>
+        <strong>Informasi Ketersediaan:</strong> Hasil bumi dan tanaman di bawah ini merupakan hasil kebun keluarga warga Padukuhan Tegalsari (mengikuti musim panen alami, bukan toko kemasan pabrik massal). Silakan tanyakan ketersediaan panen melalui WhatsApp sebelum atau saat berkunjung ke lokasi.
+      </div>
+    </div>
+
+    <!-- Filter Kategori -->
+    <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter Kategori Hasil Bumi">
+      {kategoriSet.map((kat, idx) => (
+        <button
+          type="button"
+          data-hb-kat={kat}
+          class={`hb-filter-btn min-h-[44px] px-4 py-2 rounded-xl text-sm font-extrabold border-2 transition ${
+            idx === 0
+              ? 'bg-primary text-white border-primary'
+              : 'bg-white text-gray-800 border-stone-200 hover:bg-stone-50'
+          }`}
+        >
+          {kat}
+        </button>
+      ))}
+    </div>
+
+    <!-- Grid Kartu Hasil Bumi -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {items.map((item) => {
+        const urlWa = waLink(
+          item.whatsapp_kontak,
+          `Halo ${item.nama_kontak || 'Pengelola Tegalsari'}, saya melihat halaman Hasil Bumi & Potensi Tegalsari dan ingin menanyakan informasi/ketersediaan *${item.nama}*.`
+        );
+        return (
+          <article
+            data-kategori={item.kategori}
+            class="hb-card bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-card hover:shadow-warm transition flex flex-col"
+          >
+            <div class="relative">
+              <img src={item.foto} alt={item.nama} class="w-full h-48 object-cover" loading="lazy" />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-primary-soft text-primary-dark text-xs font-extrabold shadow">
+                {item.kategori}
+              </span>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div class="space-y-2">
+                <h2 class="font-heading font-extrabold text-xl text-gray-950">{item.nama}</h2>
+                <div class="text-xs font-bold text-green-800 bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200">
+                  🌱 Musim / Waktu: {item.musim_panen}
+                </div>
+                <p class="text-sm text-gray-700 leading-relaxed pt-1">{item.deskripsi}</p>
+                <p class="text-xs font-semibold text-gray-500">
+                  📌 Status: {item.status_ketersediaan}
+                </p>
+              </div>
+
+              <div class="pt-3 border-t border-stone-100 space-y-2">
+                <a href={urlWa} target="_blank" rel="noopener noreferrer" class="btn-wa w-full text-sm">
+                  💬 Tanya Ketersediaan via WhatsApp
+                </a>
+                {item.tautan_tanaman && (
+                  <a href={item.tautan_tanaman} class="btn-outline w-full text-xs !py-2">
+                    🌿 Lihat Informasi Botani Tanaman
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var btns = document.querySelectorAll('.hb-filter-btn');
+      var cards = document.querySelectorAll('.hb-card');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-hb-kat');
+          btns.forEach(function (b) {
+            b.className = 'hb-filter-btn min-h-[44px] px-4 py-2 rounded-xl text-sm font-extrabold border-2 transition bg-white text-gray-800 border-stone-200 hover:bg-stone-50';
+          });
+          btn.className = 'hb-filter-btn min-h-[44px] px-4 py-2 rounded-xl text-sm font-extrabold border-2 transition bg-primary text-white border-primary';
+          cards.forEach(function (c) {
+            if (target === 'Semua' || c.getAttribute('data-kategori') === target) {
+              c.classList.remove('hidden');
+            } else {
+              c.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

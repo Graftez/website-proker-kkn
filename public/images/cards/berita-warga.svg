@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <rect width="800" height="520" fill="#EDF4F0"/>
+  <path d="M0 390 C260 350 540 360 800 395 V520 H0 Z" fill="#16A34A"/>
+  <!-- Balai Warga & Kegiatan Gotong Royong KKN -->
+  <polygon points="180,210 400,120 620,210" fill="#1B4332"/>
+  <rect x="220" y="210" width="360" height="175" rx="8" fill="#FFFFFF"/>
+  <!-- Warga & Mahasiswa Berompi Oranye -->
+  <circle cx="310" cy="300" r="22" fill="#78350F"/>
+  <rect x="286" y="325" width="48" height="60" rx="10" fill="#2D6A4F"/>
+  <rect x="286" y="346" width="48" height="8" fill="#D8F3DC"/>
+  <circle cx="400" cy="295" r="22" fill="#78350F"/>
+  <rect x="376" y="320" width="48" height="65" rx="10" fill="#15803D"/>
+  <circle cx="490" cy="300" r="22" fill="#78350F"/>
+  <rect x="466" y="325" width="48" height="60" rx="10" fill="#2D6A4F"/>
+  <rect x="466" y="346" width="48" height="8" fill="#D8F3DC"/>
+</svg>

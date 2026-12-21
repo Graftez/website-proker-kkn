@@ -1,0 +1,59 @@
+[
+  {
+    "id": "beranda",
+    "label": "Beranda",
+    "tautan": "/",
+    "urutan": 1,
+    "aktif": true,
+    "submenu": []
+  },
+  {
+    "id": "profil",
+    "label": "Profil",
+    "tautan": "/profil",
+    "urutan": 2,
+    "aktif": true,
+    "submenu": []
+  },
+  {
+    "id": "jelajah",
+    "label": "Jelajah",
+    "tautan": "/wisata",
+    "urutan": 3,
+    "aktif": true,
+    "submenu": [
+      { "label": "Wisata Unggulan", "tautan": "/wisata", "aktif": true },
+      { "label": "Peta Interaktif (WebGIS)", "tautan": "/peta", "aktif": true },
+      { "label": "Katalog Tanaman", "tautan": "/tanaman", "aktif": true },
+      { "label": "Hasil Bumi & Potensi", "tautan": "/hasil-bumi", "aktif": true }
+    ]
+  },
+  {
+    "id": "homestay",
+    "label": "Homestay",
+    "tautan": "/homestay",
+    "urutan": 4,
+    "aktif": true,
+    "submenu": []
+  },
+  {
+    "id": "kabar",
+    "label": "Kabar",
+    "tautan": "/berita",
+    "urutan": 5,
+    "aktif": true,
+    "submenu": [
+      { "label": "Berita Kegiatan", "tautan": "/berita", "aktif": true },
+      { "label": "Galeri Foto", "tautan": "/galeri", "aktif": true },
+      { "label": "Program & Arsip", "tautan": "/program", "aktif": true }
+    ]
+  },
+  {
+    "id": "publikasi",
+    "label": "Publikasi",
+    "tautan": "/publikasi",
+    "urutan": 6,
+    "aktif": true,
+    "submenu": []
+  }
+]

@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Palet Baru: Teduh, Alami, Sejuk di Mata, & Ramah Lansia */
+  --color-primary: #1F6343;       /* Hijau Daun Teduh (kontras teks putih 7.3:1 - WCAG AAA) */
+  --color-primary-dark: #164A31;  /* Hijau Hutan Tua (kontras 10.1:1) */
+  --color-primary-deep: #123C28;  /* Hijau Gelap Tegas */
+  --color-primary-soft: #EAF3EE;  /* Latar Sage Lembut */
+  --color-secondary: #2D6A4F;     /* Hijau Kebun */
+  --color-secondary-dark: #1B4332;/* Hijau Tua */
+  --color-secondary-soft: #E6F2EC;/* Latar Hijau Sejuk */
+  --color-accent: #E7F0EA;        /* Lencana Sage Teduh (menggantikan kuning stabilo) */
+  --color-accent-soft: #F3F6F4;   /* Latar Netral Sejuk */
+  --color-bg: #F7F9F7;            /* Putih Gading Sejuk - tidak menyilaukan mata */
+  --color-text: #1E293B;          /* Abu Gelap Lembut - nyaman dibaca lama */
+  --color-muted: #475569;         /* Teks Sekunder Jelas */
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16.5px; /* Sedikit lebih lega agar ramah pembaca lansia */
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  overflow-x: hidden;
+  min-height: 100vh;
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  letter-spacing: -0.01em;
+  color: #0F172A;
+}
+
+/* Indikator fokus jelas untuk aksesibilitas */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* Tombol nyaman disentuh (min 46px) dengan kontras tenang */
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl font-semibold text-white transition-all duration-200 shadow-sm;
+  background-color: var(--color-primary);
+}
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.btn-dark-orange {
+  @apply inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl font-semibold text-white transition-all duration-200 shadow-sm;
+  background-color: var(--color-primary-dark);
+}
+.btn-dark-orange:hover {
+  background-color: var(--color-primary-deep);
+}
+
+.btn-wa {
+  @apply inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl font-semibold text-white transition-all duration-200 shadow-sm;
+  background-color: #1F6E4A;
+}
+.btn-wa:hover {
+  background-color: #165337;
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl font-semibold bg-white transition-all duration-200 border;
+  border-color: #CBD5CE;
+  color: var(--color-primary-dark);
+}
+.btn-outline:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+}
+
+/* Animasi masuk halus & tenang */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 450ms ease-out, transform 450ms ease-out;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+noscript .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #FFFFFF !important; color: #000000 !important; }
+}

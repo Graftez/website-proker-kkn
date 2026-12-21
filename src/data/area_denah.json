@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "kebun-toga-utama",
+    "nama": "Kebun Edukasi TOGA & Rumah Teduh Anggrek Tegalsari",
+    "deskripsi": "Denah tata letak relatif bedeng tanaman obat keluarga, rumah teduh anggrek, gazebo edukasi, dan zona agro salak.",
+    "gambar_denah": "/images/denah-toga.svg",
+    "lebar_rasio": 1200,
+    "tinggi_rasio": 800,
+    "koordinat_gps": { "lat": -7.7421, "lng": 110.1622 },
+    "zona": [
+      { "kode": "bedeng-a", "nama": "Bedeng A – Rimpang & Empon-empon", "warna": "#F97316" },
+      { "kode": "bedeng-b", "nama": "Bedeng B – Herba & Daun Berkhasiat", "warna": "#16A34A" },
+      { "kode": "bedeng-c", "nama": "Bedeng C – Tanaman Aromatik & Perdu", "warna": "#0D9488" },
+      { "kode": "rumah-anggrek", "nama": "Rumah Teduh – Koleksi Anggrek", "warna": "#9333EA" },
+      { "kode": "zona-salak", "nama": "Zona Agro – Rumpun Salak Warga", "warna": "#CA8A04" }
+    ]
+  }
+]

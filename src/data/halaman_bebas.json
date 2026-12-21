@@ -1,0 +1,47 @@
+[
+  {
+    "slug": "panduan-kunjungan-edukasi-sekolah",
+    "judul": "Panduan Kunjungan Studi Lapangan & Edukasi Sekolah",
+    "subjudul": "Contoh Halaman Bebas yang dibuat tanpa koding langsung dari Panel Admin (FR-PG01)",
+    "aktif": true,
+    "tampil_di_menu": false,
+    "induk_menu": "jelajah",
+    "blok_konten": [
+      {
+        "tipe": "teks",
+        "judul": "Belajar Langsung di Alam Padukuhan Tegalsari",
+        "isi": "Padukuhan Tegalsari menerima kunjungan edukasi dari sekolah (SD, SMP, SMA), mahasiswa, maupun komunitas yang ingin belajar langsung mengenai Tanaman Obat Keluarga (TOGA), pelestarian anggrek, pengamatan burung liar, dan perkebunan warga."
+      },
+      {
+        "tipe": "kutipan",
+        "isi": "Setiap bedeng tanaman telah dilengkapi QR Code edukatif sehingga siswa dapat belajar mandiri menggunakan ponsel didampingi guru dan warga pengelola.",
+        "sumber": "Pokdarwis & KWT Padukuhan Tegalsari"
+      },
+      {
+        "tipe": "gambar",
+        "url": "/images/denah-toga.svg",
+        "keterangan": "Denah area belajar terbuka Kebun TOGA & Rumah Teduh Anggrek Tegalsari"
+      },
+      {
+        "tipe": "unduhan",
+        "judul": "Dokumen Pendukung Kunjungan",
+        "item": [
+          {
+            "nama": "Guidebook Wisata & Jelajah Edukasi Tegalsari (PDF)",
+            "url": "/uploads/publikasi/guidebook-wisata-tegalsari-2026.pdf"
+          },
+          {
+            "nama": "Leaflet Saku Mengenal TOGA Tegalsari (PDF)",
+            "url": "/uploads/publikasi/leaflet-toga-tegalsari-2026.pdf"
+          }
+        ]
+      },
+      {
+        "tipe": "tombol",
+        "label": "Jadwalkan Kunjungan Rombongan via WhatsApp",
+        "url": "https://wa.me/6281234567890?text=Halo%20Pengelola%20Tegalsari%2C%20kami%20ingin%20menanyakan%20jadwal%20kunjungan%20edukasi%20rombongan.",
+        "gaya": "wa"
+      }
+    ]
+  }
+]

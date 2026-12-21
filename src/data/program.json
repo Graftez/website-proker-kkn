@@ -1,0 +1,24 @@
+[
+  {
+    "slug": "tagging-qr-dan-denah-kebun-toga-2026",
+    "nama": "Inventarisasi, Denah Digital, & QR Tagging Tanaman 2026",
+    "tahun": 2026,
+    "status": "Berjalan",
+    "sampul": "/images/cards/wisata-toga.svg",
+    "ringkasan": "Pendataan nama ilmiah dan khasiat terverifikasi tanaman TOGA, anggrek, serta salak warga yang dihubungkan ke papan QR Code tahan cuaca dan denah interaktif.",
+    "deskripsi": "Program kerja kolaborasi Tim KKN bersama Kelompok Wanita Tani dan Pokdarwis Padukuhan Tegalsari untuk membangun sistem edukasi mandiri di kebun. Setiap jenis tanaman diberi kode unik permanen (/t/KODE) dan posisi pada denah kebun digital.",
+    "tautan_berita": ["pemasangan-label-qr-kebun-toga-tegalsari"],
+    "tautan_publikasi": ["katalog-ringkas-toga-tegalsari"]
+  },
+  {
+    "slug": "penerbitan-guidebook-dan-photomagazine-wisata",
+    "nama": "Penyusunan Guidebook Wisata & Photomagazine Padukuhan Tegalsari",
+    "tahun": 2026,
+    "status": "Selesai",
+    "sampul": "/images/cards/publikasi-cover.svg",
+    "ringkasan": "Pendokumentasian visual dan panduan kunjungan wisata alam, birdwatching, anggrek, hasil bumi, serta homestay warga dalam bentuk buku digital interaktif.",
+    "deskripsi": "Publikasi ini disusun sebagai media promosi yang dapat dibaca langsung secara daring melalui fitur Flipbook maupun diunduh dalam bentuk PDF ringan oleh calon wisatawan, sekolah, dan mitra.",
+    "tautan_berita": ["pengamatan-burung-pagi-bersama-komunitas"],
+    "tautan_publikasi": ["photomagazine-pesona-tegalsari-2026", "guidebook-wisata-tegalsari-2026"]
+  }
+]

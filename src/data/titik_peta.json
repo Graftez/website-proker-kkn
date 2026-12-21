@@ -1,0 +1,83 @@
+[
+  {
+    "id": "peta-1",
+    "nama": "Taman Edukasi TOGA Tegalsari",
+    "jenis": "Wisata & Kebun",
+    "keterangan": "Pusat koleksi tanaman obat keluarga berlabel QR & Gazebo Edukasi.",
+    "lat": -7.7421,
+    "lng": 110.1622,
+    "tautan": "/wisata/taman-edukasi-toga-tegalsari"
+  },
+  {
+    "id": "peta-2",
+    "nama": "Titik Awal Jalur Birdwatching",
+    "jenis": "Wisata & Kebun",
+    "keterangan": "Jalur pengamatan burung liar perbukitan Tegalsari (terbaik pukul 06.00–08.30 WIB).",
+    "lat": -7.7408,
+    "lng": 110.1609,
+    "tautan": "/wisata/jalur-birdwatching-bukit-tegalsari"
+  },
+  {
+    "id": "peta-3",
+    "nama": "Rumah Teduh Koleksi Anggrek",
+    "jenis": "Area Tanaman",
+    "keterangan": "Konservasi anggrek bulan, anggrek merpati, dan tanaman hias lokal.",
+    "lat": -7.7423,
+    "lng": 110.1628,
+    "tautan": "/wisata/kampung-konservasi-anggrek-tegalsari"
+  },
+  {
+    "id": "peta-4",
+    "nama": "Kebun Agrowisata Petik Salak",
+    "jenis": "Area Tanaman",
+    "keterangan": "Kebun salak milik kelompok tani warga Tegalsari.",
+    "lat": -7.7434,
+    "lng": 110.1636,
+    "tautan": "/wisata/agrowisata-petik-salak-kebun-warga"
+  },
+  {
+    "id": "peta-5",
+    "nama": "Homestay Joglo Asri Pak Suryo",
+    "jenis": "Homestay",
+    "keterangan": "Homestay 3 kamar dekat kebun TOGA.",
+    "lat": -7.7426,
+    "lng": 110.1620,
+    "tautan": "/homestay/homestay-joglo-asri-pak-suryo"
+  },
+  {
+    "id": "peta-6",
+    "nama": "Homestay Teras Anggrek Bu Ratna",
+    "jenis": "Homestay",
+    "keterangan": "Homestay 2 kamar dengan pekarangan koleksi anggrek.",
+    "lat": -7.7422,
+    "lng": 110.1631,
+    "tautan": "/homestay/homestay-kebun-anggrek-bu-ratna"
+  },
+  {
+    "id": "peta-7",
+    "nama": "Homestay Bukit Pagi Pak Darma",
+    "jenis": "Homestay",
+    "keterangan": "Homestay dekat jalur birdwatching.",
+    "lat": -7.7412,
+    "lng": 110.1614,
+    "tautan": "/homestay/homestay-lereng-menoreh-pak-darma"
+  },
+  {
+    "id": "peta-8",
+    "nama": "Balai Padukuhan & Pusat Informasi Tegalsari",
+    "jenis": "Fasilitas Umum",
+    "keterangan": "Titik kumpul rombongan, parkir tamu, dan pusat informasi warga.",
+    "lat": -7.7428,
+    "lng": 110.1625,
+    "tautan": "/profil"
+  },
+  {
+    "id": "peta-9",
+    "nama": "Masjid Padukuhan Tegalsari",
+    "jenis": "Fasilitas Umum",
+    "keterangan": "Tempat ibadah dilengkapi air wudu bersih dan toilet.",
+    "lat": -7.7430,
+    "lng": 110.1621,
+    "tautan": ""
+  }
+]

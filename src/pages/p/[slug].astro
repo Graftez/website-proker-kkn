@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import halamanBebasList from '../../data/halaman_bebas.json';
+
+export function getStaticPaths() {
+  return halamanBebasList
+    .filter((h) => h.aktif !== false)
+    .map((item) => ({
+      params: { slug: item.slug },
+      props: { item }
+    }));
+}
+
+const { item } = Astro.props;
+---
+
+<BaseLayout title={item.judul} description={item.subjudul || item.judul}>
+  <section class="bg-gradient-to-r from-emerald-50/80 via-stone-50 to-white border-b border-stone-200 py-10 sm:py-14">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <span class="inline-block px-3 py-1 rounded-full bg-primary-soft text-primary-dark text-xs font-extrabold uppercase border border-emerald-200">
+        Informasi Padukuhan
+      </span>
+      <h1 class="font-heading font-extrabold text-3xl sm:text-4xl text-gray-950 mt-2">{item.judul}</h1>
+      {item.subjudul && <p class="text-gray-700 mt-2 text-base sm:text-lg">{item.subjudul}</p>}
+    </div>
+  </section>
+
+  <!-- Perender Blok Konten Halaman Bebas (FR-PG01) -->
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+    {(item.blok_konten || []).map((blok) => {
+      if (blok.tipe === 'teks') {
+        const pars = String(blok.isi || '').split('\n\n').filter(Boolean);
+        return (
+          <section class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-3">
+            {blok.judul && <h2 class="font-heading font-extrabold text-2xl text-gray-950">{blok.judul}</h2>}
+            <div class="space-y-3 text-gray-700 leading-relaxed">
+              {pars.map((p) => <p>{p}</p>)}
+            </div>
+          </section>
+        );
+      }
+
+      if (blok.tipe === 'kutipan') {
+        return (
+          <blockquote class="bg-stone-50 rounded-3xl p-6 sm:p-8 border-l-8 border-primary space-y-2">
+            <p class="font-heading font-bold text-lg text-gray-900 italic">“{blok.isi}”</p>
+            {blok.sumber && <footer class="text-sm font-extrabold text-primary-dark">— {blok.sumber}</footer>}
+          </blockquote>
+        );
+      }
+
+      if (blok.tipe === 'gambar') {
+        return (
+          <figure class="bg-white rounded-3xl p-4 border border-stone-200 shadow-sm">
+            <img src={blok.url} alt={blok.keterangan || item.judul} class="w-full rounded-2xl object-cover" loading="lazy" />
+            {blok.keterangan && <figcaption class="text-xs font-semibold text-gray-600 text-center mt-2.5">{blok.keterangan}</figcaption>}
+          </figure>
+        );
+      }
+
+      if (blok.tipe === 'galeri') {
+        return (
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            {(blok.foto || []).map((url) => (
+              <img src={url} alt={item.judul} class="w-full h-48 object-cover rounded-2xl border border-stone-200 bg-white" loading="lazy" />
+            ))}
+          </div>
+        );
+      }
+
+      if (blok.tipe === 'video' && blok.embed_url) {
+        return (
+          <div class="bg-white rounded-3xl p-4 border border-stone-200">
+            <div class="aspect-video rounded-2xl overflow-hidden">
+              <iframe width="100%" height="100%" src={blok.embed_url} title={blok.judul || item.judul} loading="lazy" allowfullscreen></iframe>
+            </div>
+          </div>
+        );
+      }
+
+      if (blok.tipe === 'peta' && blok.embed_url) {
+        return (
+          <div class="bg-white rounded-3xl p-4 border border-stone-200 h-80">
+            <iframe width="100%" height="100%" src={blok.embed_url} title="Peta Lokasi" class="rounded-2xl" loading="lazy"></iframe>
+          </div>
+        );
+      }
+
+      if (blok.tipe === 'unduhan') {
+        return (
+          <section class="bg-white rounded-3xl p-6 border border-stone-200 space-y-3">
+            {blok.judul && <h2 class="font-heading font-extrabold text-xl text-gray-950">{blok.judul}</h2>}
+            <div class="space-y-2">
+              {(blok.item || []).map((doc) => (
+                <a href={doc.url} download class="flex items-center justify-between p-3.5 rounded-2xl bg-stone-50 hover:bg-primary-soft border border-stone-200 font-bold text-sm text-gray-900 transition">
+                  <span>📄 {doc.nama}</span>
+                  <span class="text-primary-dark font-extrabold">Unduh ↓</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        );
+      }
+
+      if (blok.tipe === 'tombol') {
+        const cls = blok.gaya === 'wa' ? 'btn-wa' : 'btn-primary';
+        return (
+          <div class="text-center py-2">
+            <a href={blok.url} target="_blank" rel="noopener noreferrer" class={`${cls} text-base`}>
+              {blok.label}
+            </a>
+          </div>
+        );
+      }
+
+      return null;
+    })}
+  </div>
+</BaseLayout>

@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import beritaRaw from '../../data/berita.json';
+import { formatTanggal } from '../../utils/helpers.js';
+
+export function getStaticPaths() {
+  return beritaRaw
+    .filter((b) => !b.draf)
+    .map((item) => ({
+      params: { slug: item.slug },
+      props: { item }
+    }));
+}
+
+const { item } = Astro.props;
+const paragraf = String(item.isi || '').split('\n\n').filter(Boolean);
+const beritaTerkait = beritaRaw
+  .filter((b) => !b.draf && b.slug !== item.slug)
+  .slice(0, 3);
+
+const schemaData = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: item.judul,
+  datePublished: item.tanggal,
+  author: { '@type': 'Person', name: item.penulis }
+};
+---
+
+<BaseLayout title={item.judul} description={item.ringkasan} ogImage={item.foto_sampul} schemaData={schemaData}>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+    <nav class="text-sm font-semibold text-gray-600 flex items-center gap-2">
+      <a href="/" class="hover:text-primary-dark">Beranda</a>
+      <span>/</span>
+      <a href="/berita" class="hover:text-primary-dark">Berita</a>
+      <span>/</span>
+      <span class="text-gray-950 font-bold truncate">{item.judul}</span>
+    </nav>
+
+    <header class="space-y-4">
+      <div class="flex flex-wrap items-center gap-2.5 text-xs font-extrabold">
+        <span class="px-3 py-1 rounded-full bg-primary-soft text-primary-dark">{item.kategori}</span>
+        <span class="text-gray-600">📅 {formatTanggal(item.tanggal)}</span>
+        <span class="text-gray-600">· ✍️ {item.penulis}</span>
+      </div>
+      <h1 class="font-heading font-extrabold text-2xl sm:text-4xl text-gray-950 leading-tight">
+        {item.judul}
+      </h1>
+    </header>
+
+    <div class="rounded-3xl overflow-hidden border-4 border-white shadow-xl ring-2 ring-stone-200 bg-white">
+      <img src={item.foto_sampul} alt={item.judul} class="w-full h-64 sm:h-96 object-cover" />
+    </div>
+
+    <div class="bg-white rounded-3xl p-6 sm:p-10 border border-stone-200 shadow-sm space-y-5 text-base sm:text-lg text-gray-800 leading-relaxed">
+      {paragraf.map((p) => <p>{p}</p>)}
+    </div>
+
+    <!-- Tombol Bagikan ke WhatsApp, Facebook, & Salin Tautan (FR-B03) -->
+    <div class="bg-stone-50 rounded-2xl p-5 border border-stone-200 flex flex-wrap items-center justify-between gap-4">
+      <span class="font-heading font-extrabold text-sm text-gray-950">Bagikan Kabar Ini:</span>
+      <div class="flex flex-wrap gap-2">
+        <button id="share-wa" type="button" data-title={item.judul} class="btn-wa text-xs !py-2 !px-4">
+          Bagikan ke WhatsApp
+        </button>
+        <button id="share-fb" type="button" class="btn-dark-orange text-xs !py-2 !px-4">
+          Facebook
+        </button>
+        <button id="share-copy" type="button" class="btn-outline text-xs !py-2 !px-4">
+          🔗 Salin Tautan
+        </button>
+      </div>
+    </div>
+
+    <!-- Berita Terkait (FR-B05) -->
+    {beritaTerkait.length > 0 && (
+      <section class="pt-6 border-t border-stone-200 space-y-4">
+        <h2 class="font-heading font-extrabold text-2xl text-gray-950">Berita Lainnya</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {beritaTerkait.map((bt) => (
+            <a href={`/berita/${bt.slug}`} class="bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-primary transition block">
+              <img src={bt.foto_sampul} alt={bt.judul} class="w-full h-36 object-cover" loading="lazy" />
+              <div class="p-4">
+                <div class="text-xs font-bold text-gray-500">{formatTanggal(bt.tanggal)}</div>
+                <h3 class="font-heading font-bold text-sm text-gray-950 mt-1 line-clamp-2">{bt.judul}</h3>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+
+  <script is:inline>
+    (function () {
+      var url = window.location.href;
+      var waBtn = document.getElementById('share-wa');
+      var fbBtn = document.getElementById('share-fb');
+      var cpBtn = document.getElementById('share-copy');
+
+      if (waBtn) {
+        waBtn.addEventListener('click', function () {
+          var title = waBtn.getAttribute('data-title') || document.title;
+          window.open('https://wa.me/?text=' + encodeURIComponent(title + ' — ' + url), '_blank', 'noopener');
+        });
+      }
+      if (fbBtn) {
+        fbBtn.addEventListener('click', function () {
+          window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url), '_blank', 'noopener');
+        });
+      }
+      if (cpBtn) {
+        cpBtn.addEventListener('click', function () {
+          navigator.clipboard.writeText(url).then(function () {
+            cpBtn.textContent = '✓ Tautan Tersalin!';
+            setTimeout(function () { cpBtn.textContent = '🔗 Salin Tautan'; }, 2000);
+          });
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

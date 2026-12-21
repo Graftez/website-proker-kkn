@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <rect width="800" height="520" fill="#F4F7F4"/>
+  <circle cx="660" cy="110" r="55" fill="#D8F3DC"/>
+  <path d="M0 385 C260 340 540 350 800 390 V520 H0 Z" fill="#16A34A"/>
+  <!-- Rumah Joglo Homestay -->
+  <polygon points="240,210 400,115 560,210" fill="#9A3412"/>
+  <polygon points="175,235 625,235 555,198 245,198" fill="#1B4332"/>
+  <rect x="230" y="235" width="340" height="165" rx="8" fill="#FFFBF5" stroke="#D8E8DD" stroke-width="4"/>
+  <rect x="366" y="295" width="68" height="105" rx="6" fill="#78350F"/>
+  <rect x="265" y="275" width="64" height="64" rx="6" fill="#E9F5EC" stroke="#D97706" stroke-width="4"/>
+  <rect x="471" y="275" width="64" height="64" rx="6" fill="#E9F5EC" stroke="#D97706" stroke-width="4"/>
+  <rect x="195" y="395" width="410" height="18" rx="6" fill="#D97706"/>
+</svg>

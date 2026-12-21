@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <rect width="800" height="520" fill="#FDF4FF"/>
+  <path d="M0 400 C250 350 550 360 800 410 V520 H0 Z" fill="#15803D"/>
+  <!-- Batang & Daun Anggrek -->
+  <path d="M240 460 C260 320 330 210 470 150" stroke="#16A34A" stroke-width="12" stroke-linecap="round"/>
+  <ellipse cx="250" cy="430" rx="85" ry="30" transform="rotate(-18 250 430)" fill="#22C55E"/>
+  <ellipse cx="330" cy="445" rx="85" ry="28" transform="rotate(15 330 445)" fill="#16A34A"/>
+  <!-- Kelopak Bunga Anggrek Bulan -->
+  <g transform="translate(380, 195)">
+    <ellipse cx="0" cy="-34" rx="28" ry="36" fill="#FFFFFF" stroke="#E9D5FF" stroke-width="3"/>
+    <ellipse cx="-38" cy="-4" rx="38" ry="28" fill="#FFFFFF" stroke="#E9D5FF" stroke-width="3"/>
+    <ellipse cx="38" cy="-4" rx="38" ry="28" fill="#FFFFFF" stroke="#E9D5FF" stroke-width="3"/>
+    <ellipse cx="-22" cy="34" rx="22" ry="28" fill="#FFFFFF" stroke="#E9D5FF" stroke-width="3"/>
+    <ellipse cx="22" cy="34" rx="22" ry="28" fill="#FFFFFF" stroke="#E9D5FF" stroke-width="3"/>
+    <circle cx="0" cy="8" r="18" fill="#D8F3DC"/>
+    <circle cx="0" cy="10" r="9" fill="#2D6A4F"/>
+  </g>
+  <g transform="translate(495, 145) scale(0.78)">
+    <ellipse cx="0" cy="-34" rx="28" ry="36" fill="#FFFFFF" stroke="#E9D5FF" stroke-width="3"/>
+    <ellipse cx="-38" cy="-4" rx="38" ry="28" fill="#FFFFFF" stroke="#E9D5FF" stroke-width="3"/>
+    <ellipse cx="38" cy="-4" rx="38" ry="28" fill="#FFFFFF" stroke="#E9D5FF" stroke-width="3"/>
+    <circle cx="0" cy="8" r="18" fill="#D8F3DC"/>
+    <circle cx="0" cy="10" r="9" fill="#2D6A4F"/>
+  </g>
+</svg>

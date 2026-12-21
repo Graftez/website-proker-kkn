@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <rect width="800" height="520" fill="#F3F7F4"/>
+  <circle cx="400" cy="260" r="190" fill="#EDF4F0"/>
+  <!-- Daun Rimpang -->
+  <path d="M400 280 C360 190 310 140 250 115 C315 120 370 165 400 250 Z" fill="#16A34A"/>
+  <path d="M400 280 C400 175 420 115 460 85 C438 145 420 205 412 280 Z" fill="#15803D"/>
+  <path d="M405 280 C445 195 500 150 560 130 C505 165 458 215 418 280 Z" fill="#22C55E"/>
+  <!-- Rimpang Jahe Merah / Temulawak -->
+  <ellipse cx="370" cy="335" rx="78" ry="44" fill="#1F6343"/>
+  <ellipse cx="445" cy="350" rx="68" ry="38" fill="#2D6A4F"/>
+  <circle cx="320" cy="315" r="28" fill="#1B4332"/>
+  <circle cx="495" cy="330" r="24" fill="#D8F3DC"/>
+</svg>

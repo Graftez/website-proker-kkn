@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import pengaturan from '../data/pengaturan.json';
+import profil from '../data/profil.json';
+
+const sejarahParagraf = String(profil.sejarah || '').split('\n\n').filter(Boolean);
+---
+
+<BaseLayout title="Profil Wilayah" description={`Sejarah, letak geografis, dan potensi ${pengaturan.nama_situs}, ${pengaturan.subjudul_wilayah}.`}>
+  <!-- Header Halaman -->
+  <section class="bg-gradient-to-r from-emerald-50/80 via-stone-50 to-white border-b border-stone-200 py-10 sm:py-14">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <span class="inline-block px-3 py-1 rounded-full bg-primary-soft text-primary-dark text-xs font-extrabold uppercase border border-emerald-200">
+        Profil Wilayah · {profil.padukuhan}
+      </span>
+      <h1 class="font-heading font-extrabold text-3xl sm:text-4xl text-gray-950 mt-2">
+        Mengenal {pengaturan.nama_situs}, {pengaturan.subjudul_wilayah}
+      </h1>
+      <p class="text-gray-700 mt-2 max-w-3xl text-base sm:text-lg">
+        Sejarah, kondisi alam, potensi masyarakat, dan semangat gotong royong warga menjaga kelestarian perbukitan Purwosari.
+      </p>
+    </div>
+  </section>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-12">
+    <!-- Data Singkat Wilayah (FR-P04) -->
+    <section class="grid grid-cols-2 sm:grid-cols-5 gap-4 reveal">
+      <div class="bg-white p-4 rounded-2xl border border-stone-200 text-center shadow-sm">
+        <div class="text-xs font-bold text-gray-500">Luas Wilayah</div>
+        <div class="font-heading font-extrabold text-lg text-primary-dark mt-1">{profil.data_wilayah.luas_wilayah}</div>
+      </div>
+      <div class="bg-white p-4 rounded-2xl border border-stone-200 text-center shadow-sm">
+        <div class="text-xs font-bold text-gray-500">Jumlah KK</div>
+        <div class="font-heading font-extrabold text-lg text-primary-dark mt-1">{profil.data_wilayah.jumlah_kk} KK</div>
+      </div>
+      <div class="bg-white p-4 rounded-2xl border border-stone-200 text-center shadow-sm">
+        <div class="text-xs font-bold text-gray-500">Penduduk</div>
+        <div class="font-heading font-extrabold text-lg text-primary-dark mt-1">± {profil.data_wilayah.jumlah_penduduk} Jiwa</div>
+      </div>
+      <div class="bg-white p-4 rounded-2xl border border-stone-200 text-center shadow-sm">
+        <div class="text-xs font-bold text-gray-500">Rukun Tetangga</div>
+        <div class="font-heading font-extrabold text-lg text-primary-dark mt-1">{profil.data_wilayah.jumlah_rt} RT</div>
+      </div>
+      <div class="col-span-2 sm:col-span-1 bg-white p-4 rounded-2xl border border-stone-200 text-center shadow-sm">
+        <div class="text-xs font-bold text-gray-500">Ketinggian</div>
+        <div class="font-heading font-extrabold text-lg text-secondary-dark mt-1">{profil.data_wilayah.ketinggian}</div>
+      </div>
+    </section>
+
+    <!-- Sejarah & Asal-Usul (FR-P01) -->
+    <section class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-card space-y-4 reveal">
+      <h2 class="font-heading font-extrabold text-2xl text-gray-950 flex items-center gap-2">
+        <span class="w-3 h-7 rounded-full bg-primary inline-block"></span>
+        <span>Sejarah &amp; Asal-Usul Wilayah</span>
+      </h2>
+      <div class="space-y-4 text-gray-700 leading-relaxed">
+        {sejarahParagraf.map((p) => <p>{p}</p>)}
+      </div>
+    </section>
+
+    <!-- Visi & Misi -->
+    {profil.visi && (
+      <section class="bg-gradient-to-br from-emerald-50/60 to-stone-50 rounded-3xl p-6 sm:p-8 border border-stone-200 space-y-5 reveal">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-primary-deep">Arah Bersama</span>
+          <h2 class="font-heading font-extrabold text-2xl text-gray-950 mt-1">Visi &amp; Misi Padukuhan</h2>
+          <p class="mt-3 text-lg font-semibold text-gray-900 bg-white p-4 rounded-2xl border border-stone-200">
+            “{profil.visi}”
+          </p>
+        </div>
+        {profil.misi?.length > 0 && (
+          <ul class="space-y-2.5">
+            {profil.misi.map((m, idx) => (
+              <li class="flex items-start gap-3 text-gray-800">
+                <span class="w-6 h-6 rounded-full bg-primary text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                  {idx + 1}
+                </span>
+                <span>{m}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    )}
+
+    <!-- Potensi Wilayah (FR-P03) -->
+    <section class="space-y-5 reveal">
+      <h2 class="font-heading font-extrabold text-2xl text-gray-950 flex items-center gap-2">
+        <span class="w-3 h-7 rounded-full bg-secondary inline-block"></span>
+        <span>Potensi Alam, Pertanian, &amp; Budaya</span>
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {(profil.potensi || []).map((pot) => (
+          <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+            <span class="inline-block px-3 py-0.5 rounded-full bg-primary-soft text-primary-dark text-xs font-extrabold">
+              {pot.kategori}
+            </span>
+            <h3 class="font-heading font-extrabold text-lg text-gray-950 mt-2">{pot.judul}</h3>
+            <p class="text-sm text-gray-700 mt-1.5 leading-relaxed">{pot.deskripsi}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Letak Geografis & Peta Lokasi (FR-P02) -->
+    <section class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-card space-y-5 reveal">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="font-heading font-extrabold text-2xl text-gray-950">Letak Geografis &amp; Peta Lokasi</h2>
+        <div class="flex gap-2">
+          <a href="/peta" class="btn-primary text-xs !py-2">Buka Peta Interaktif &amp; Denah TOGA</a>
+          <a href={pengaturan.link_maps} target="_blank" rel="noopener noreferrer" class="btn-outline text-xs !py-2">
+            Google Maps ↗
+          </a>
+        </div>
+      </div>
+      <p class="text-gray-700 leading-relaxed">{profil.geografis}</p>
+
+      {profil.batas_wilayah && (
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm bg-stone-50 p-4 rounded-2xl border border-stone-200">
+          <div><strong>Sebelah Utara:</strong> {profil.batas_wilayah.utara}</div>
+          <div><strong>Sebelah Selatan:</strong> {profil.batas_wilayah.selatan}</div>
+          <div><strong>Sebelah Timur:</strong> {profil.batas_wilayah.timur}</div>
+          <div><strong>Sebelah Barat:</strong> {profil.batas_wilayah.barat}</div>
+        </div>
+      )}
+
+      <div class="rounded-2xl overflow-hidden border border-stone-200 h-72 bg-emerald-50">
+        <iframe
+          title={`Peta Lokasi ${pengaturan.nama_situs}`}
+          width="100%"
+          height="100%"
+          loading="lazy"
+          src={`https://www.openstreetmap.org/export/embed.html?bbox=${pengaturan.koordinat_pusat.lng - 0.01}%2C${pengaturan.koordinat_pusat.lat - 0.007}%2C${pengaturan.koordinat_pusat.lng + 0.01}%2C${pengaturan.koordinat_pusat.lat + 0.007}&layer=mapnik&marker=${pengaturan.koordinat_pusat.lat}%2C${pengaturan.koordinat_pusat.lng}`}
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- Struktur Pengurus Padukuhan / Pokdarwis (FR-P05) -->
+    {profil.pengurus?.length > 0 && (
+      <section class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-5 reveal">
+        <h2 class="font-heading font-extrabold text-2xl text-gray-950">Pengurus Padukuhan &amp; Pengelola Wisata</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {profil.pengurus.map((org) => (
+            <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200">
+              <div class="text-xs font-extrabold text-primary-dark uppercase">{org.jabatan}</div>
+              <div class="font-heading font-bold text-base text-gray-950 mt-1">{org.nama}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</BaseLayout>

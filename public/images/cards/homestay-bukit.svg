@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <rect width="800" height="520" fill="#F1F6F2"/>
+  <path d="M0 300 C220 210 460 245 800 315 V520 H0 Z" fill="#86EFAC"/>
+  <path d="M0 390 C280 345 550 360 800 400 V520 H0 Z" fill="#16A34A"/>
+  <!-- Homestay Lereng Bukit -->
+  <polygon points="250,220 400,140 550,220" fill="#1B4332"/>
+  <rect x="270" y="220" width="260" height="165" rx="8" fill="#FFFBF5" stroke="#B7E4C7" stroke-width="4"/>
+  <rect x="372" y="288" width="56" height="97" rx="6" fill="#9A3412"/>
+  <rect x="296" y="258" width="54" height="54" rx="6" fill="#D8F3DC"/>
+  <rect x="450" y="258" width="54" height="54" rx="6" fill="#D8F3DC"/>
+</svg>

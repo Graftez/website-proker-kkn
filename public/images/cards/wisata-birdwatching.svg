@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <rect width="800" height="520" fill="#EDF4F0"/>
+  <circle cx="620" cy="150" r="88" fill="#D8F3DC"/>
+  <circle cx="620" cy="150" r="60" fill="#2D6A4F"/>
+  <path d="M0 320 C190 240 420 270 800 350 V520 H0 Z" fill="#86EFAC"/>
+  <path d="M0 390 C240 330 530 350 800 410 V520 H0 Z" fill="#16A34A"/>
+  <!-- Cabang Pohon & Burung Bertengger -->
+  <path d="M0 240 C160 230 280 255 430 220" stroke="#78350F" stroke-width="18" stroke-linecap="round"/>
+  <path d="M230 242 C275 215 310 190 345 175" stroke="#78350F" stroke-width="10" stroke-linecap="round"/>
+  <!-- Burung Berwarna Cerah -->
+  <ellipse cx="320" cy="195" rx="36" ry="24" fill="#2D6A4F"/>
+  <circle cx="348" cy="176" r="17" fill="#D8F3DC"/>
+  <polygon points="364,174 384,180 364,185" fill="#1F2937"/>
+  <circle cx="352" cy="173" r="3.5" fill="#1F2937"/>
+  <path d="M286 205 L242 232 L265 236 L296 212 Z" fill="#15803D"/>
+  <!-- Burung Terbang -->
+  <path d="M490 120 Q506 104 522 120 Q538 104 554 120" stroke="#9A3412" stroke-width="4" stroke-linecap="round"/>
+  <path d="M560 155 Q572 143 584 155 Q596 143 608 155" stroke="#9A3412" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

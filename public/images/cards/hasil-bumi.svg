@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <rect width="800" height="520" fill="#F4F7F4"/>
+  <path d="M0 400 C280 365 540 375 800 410 V520 H0 Z" fill="#D8E8DD"/>
+  <!-- Keranjang Bambu Hasil Bumi (Salak, Pisang, Kopi, Teh) -->
+  <path d="M210 295 H590 L550 420 H250 L210 295 Z" fill="#D97706" stroke="#92400E" stroke-width="6"/>
+  <!-- Sisir Pisang Kuning -->
+  <path d="M260 290 C250 230 295 185 355 195 C320 215 298 250 305 290 Z" fill="#D8F3DC" stroke="#CA8A04" stroke-width="4"/>
+  <path d="M292 292 C285 235 330 195 385 205 C352 225 330 255 335 292 Z" fill="#FDE047" stroke="#CA8A04" stroke-width="4"/>
+  <!-- Buah Salak -->
+  <ellipse cx="425" cy="272" rx="34" ry="42" fill="#92400E"/>
+  <ellipse cx="478" cy="278" rx="32" ry="38" fill="#78350F"/>
+  <!-- Pucuk Daun Teh & Biji Kopi -->
+  <path d="M510 285 C515 220 555 185 595 180 C585 230 555 270 510 285 Z" fill="#16A34A"/>
+  <circle cx="365" cy="278" r="18" fill="#DC2626"/>
+  <circle cx="390" cy="285" r="16" fill="#1F6343"/>
+</svg>

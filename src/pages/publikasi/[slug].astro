@@ -1,0 +1,264 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import publikasiList from '../../data/publikasi.json';
+
+export function getStaticPaths() {
+  return publikasiList.map((item) => ({
+    params: { slug: item.slug },
+    props: { item }
+  }));
+}
+
+const { item } = Astro.props;
+---
+
+<BaseLayout title={item.judul} description={item.ringkasan} ogImage={item.sampul}>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+    <nav class="text-sm font-semibold text-gray-600 flex items-center gap-2">
+      <a href="/" class="hover:text-primary-dark">Beranda</a>
+      <span>/</span>
+      <a href="/publikasi" class="hover:text-primary-dark">Publikasi</a>
+      <span>/</span>
+      <span class="text-gray-950 font-bold truncate">{item.judul}</span>
+    </nav>
+
+    <!-- Header Detail Publikasi & Unduh PDF (FR-D03, NFR-CT04) -->
+    <section class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-card grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+      <div class="md:col-span-3 flex justify-center">
+        <img src={item.sampul} alt={item.judul} class="h-52 w-auto rounded-2xl shadow-md border border-stone-200 object-cover" />
+      </div>
+      <div class="md:col-span-9 space-y-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-extrabold">
+          <span class="px-3 py-1 rounded-full bg-primary-soft text-primary-dark">{item.jenis}</span>
+          <span class="px-3 py-1 rounded-full bg-primary-soft text-primary-deep">Tahun {item.tahun}</span>
+          <span class="text-gray-500">{item.jumlah_halaman} Halaman · {item.ukuran_berkas}</span>
+        </div>
+        <h1 class="font-heading font-extrabold text-2xl sm:text-3xl text-gray-950">{item.judul}</h1>
+        <p class="text-sm sm:text-base text-gray-700 leading-relaxed">{item.ringkasan}</p>
+        <div class="text-xs text-gray-600 space-y-0.5">
+          <div><strong>Penyusun:</strong> {item.penyusun}</div>
+          {item.kredit_foto && <div><strong>Kredit Fotografer / Visual:</strong> {item.kredit_foto}</div>}
+        </div>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href={item.file_pdf} download class="btn-primary text-sm">
+            ⬇️ Unduh PDF ({item.ukuran_berkas})
+          </a>
+          <a href={item.file_pdf} target="_blank" rel="noopener noreferrer" class="btn-outline text-sm">
+            ↗ Buka PDF di Tab Baru
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEWER FLIPBOOK INTERAKTIF & PRATINJAU PDF (FR-D04, FR-D05, FR-D06) -->
+    <section id="reader-wrapper" class="bg-gray-900 rounded-3xl p-4 sm:p-6 border border-stone-300 text-white space-y-4">
+      <!-- Toolbar Kontrol Pembaca -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-gray-800">
+        <div class="flex items-center gap-2">
+          {item.flipbook && (
+            <button id="tab-flipbook" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-primary text-white">
+              📖 Mode Majalah Flipbook
+            </button>
+          )}
+          <button
+            id="tab-pdf"
+            type="button"
+            class={`px-3.5 py-2 rounded-xl text-xs font-extrabold ${
+              item.flipbook ? 'bg-gray-800 text-gray-200 hover:bg-gray-700' : 'bg-primary text-white'
+            }`}
+          >
+            📄 Pratinjau PDF Standar
+          </button>
+        </div>
+
+        {item.flipbook && (
+          <div id="flip-controls" class="flex flex-wrap items-center gap-2">
+            <button id="flip-prev" type="button" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-primary-soft hover:text-gray-950 text-xs font-bold">
+              ‹ Sebelumnya
+            </button>
+            <span id="flip-page-info" class="text-xs font-mono font-bold px-2 text-emerald-200">
+              Memuat halaman...
+            </span>
+            <button id="flip-next" type="button" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-primary-soft hover:text-gray-950 text-xs font-bold">
+              Berikutnya ›
+            </button>
+            <button id="flip-zoom-out" type="button" aria-label="Perkecil" class="px-2.5 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-xs font-bold">
+              −
+            </button>
+            <button id="flip-zoom-in" type="button" aria-label="Perbesar" class="px-2.5 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-xs font-bold">
+              +
+            </button>
+            <button id="flip-fullscreen" type="button" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-primary hover:text-white text-xs font-bold">
+              ⛶ Layar Penuh
+            </button>
+          </div>
+        )}
+      </div>
+
+      <!-- Area Flipbook (StPageFlip + PDF.js progressive render) -->
+      {item.flipbook && (
+        <div id="panel-flipbook" class="overflow-auto flex flex-col items-center justify-center min-h-[480px] sm:min-h-[600px] py-3">
+          <div id="flipbook-status" class="text-sm text-amber-300 font-semibold py-8">
+            ⏳ Menyiapkan halaman majalah interaktif...
+          </div>
+          <div id="flipbook-stage-outer" class="transition-transform duration-200 origin-top">
+            <div id="flipbook-stage" data-pdf={item.file_pdf} class="mx-auto"></div>
+          </div>
+          <p class="text-xs text-gray-400 mt-3 text-center">
+            Tip: Klik sudut halaman atau geser kiri/kanan pada layar HP untuk membalik halaman seperti buku nyata.
+          </p>
+        </div>
+      )}
+
+      <!-- Area Pratinjau PDF Bawaan Browser (FR-D05) -->
+      <div id="panel-pdf" class={item.flipbook ? 'hidden' : 'block'}>
+        <iframe
+          src={item.file_pdf}
+          title={`Pratinjau PDF ${item.judul}`}
+          class="w-full h-[560px] sm:h-[700px] rounded-2xl bg-white"
+        ></iframe>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    import { PageFlip } from 'page-flip';
+
+    const stage = document.getElementById('flipbook-stage');
+    const statusEl = document.getElementById('flipbook-status');
+    const infoEl = document.getElementById('flip-page-info');
+    const tabFlip = document.getElementById('tab-flipbook');
+    const tabPdf = document.getElementById('tab-pdf');
+    const panelFlip = document.getElementById('panel-flipbook');
+    const panelPdf = document.getElementById('panel-pdf');
+    const controlsEl = document.getElementById('flip-controls');
+    const stageOuter = document.getElementById('flipbook-stage-outer');
+
+    if (tabFlip && tabPdf && panelFlip && panelPdf) {
+      tabFlip.addEventListener('click', () => {
+        panelFlip.classList.remove('hidden');
+        panelPdf.classList.add('hidden');
+        if (controlsEl) controlsEl.classList.remove('hidden');
+        tabFlip.className = 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-primary text-white';
+        tabPdf.className = 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-gray-800 text-gray-200 hover:bg-gray-700';
+      });
+      tabPdf.addEventListener('click', () => {
+        panelPdf.classList.remove('hidden');
+        panelFlip.classList.add('hidden');
+        if (controlsEl) controlsEl.classList.add('hidden');
+        tabPdf.className = 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-primary text-white';
+        tabFlip.className = 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-gray-800 text-gray-200 hover:bg-gray-700';
+      });
+    }
+
+    async function initFlipbook() {
+      if (!stage) return;
+      const pdfUrl = stage.getAttribute('data-pdf');
+      if (!pdfUrl) return;
+
+      try {
+        // Muat PDF.js hanya di halaman flipbook (NFR-PF06)
+        const pdfjsLib = await import('pdfjs-dist');
+        pdfjsLib.GlobalWorkerOptions.workerSrc = '/vendor/pdf.worker.min.js';
+
+        const loadingTask = pdfjsLib.getDocument(pdfUrl);
+        const pdf = await loadingTask.promise;
+        const numPages = pdf.numPages;
+
+        const pageDivs: HTMLElement[] = [];
+        const rendered = new Set<number>();
+
+        for (let i = 1; i <= numPages; i++) {
+          const wrapper = document.createElement('div');
+          wrapper.className = 'bg-cream flex items-center justify-center overflow-hidden shadow-inner border border-stone-200';
+          wrapper.innerHTML = `<div class="text-xs text-gray-500 font-bold">Memuat hal. ${i}...</div>`;
+          stage.appendChild(wrapper);
+          pageDivs.push(wrapper);
+        }
+
+        // Render fungsi bertahap per halaman aktif ± 2 (FR-D06)
+        async function renderPage(pageNo: number) {
+          if (pageNo < 1 || pageNo > numPages || rendered.has(pageNo)) return;
+          rendered.add(pageNo);
+          const page = await pdf.getPage(pageNo);
+          const viewport = page.getViewport({ scale: 1.4 });
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          canvas.style.width = '100%';
+          canvas.style.height = '100%';
+          canvas.style.objectFit = 'contain';
+          if (ctx) {
+            await page.render({ canvasContext: ctx, viewport }).promise;
+          }
+          const holder = pageDivs[pageNo - 1];
+          if (holder) {
+            holder.innerHTML = '';
+            holder.appendChild(canvas);
+          }
+        }
+
+        // Render 3 halaman pertama terlebih dahulu agar halaman pertama tampil <= 3 detik
+        await Promise.all([renderPage(1), renderPage(2), renderPage(3)]);
+        if (statusEl) statusEl.classList.add('hidden');
+
+        const isDesktop = window.innerWidth >= 1024;
+        const pageFlip = new PageFlip(stage, {
+          width: isDesktop ? 420 : 330,
+          height: isDesktop ? 594 : 466,
+          size: 'fixed',
+          showCover: true,
+          usePortrait: !isDesktop,
+          maxShadowOpacity: 0.35,
+          mobileScrollSupport: false
+        });
+
+        pageFlip.loadFromHTML(stage.children as unknown as HTMLElement[]);
+
+        function updateInfo(idx: number) {
+          if (infoEl) {
+            infoEl.textContent = `Halaman ${idx + 1} / ${numPages}`;
+          }
+          // Lazy render halaman aktif ± 2 (FR-D06)
+          for (let p = idx - 1; p <= idx + 3; p++) {
+            renderPage(p);
+          }
+        }
+
+        updateInfo(0);
+        pageFlip.on('flip', (e: any) => {
+          updateInfo(Number(e.data || 0));
+        });
+
+        document.getElementById('flip-prev')?.addEventListener('click', () => pageFlip.flipPrev());
+        document.getElementById('flip-next')?.addEventListener('click', () => pageFlip.flipNext());
+
+        let zoom = 1;
+        document.getElementById('flip-zoom-in')?.addEventListener('click', () => {
+          zoom = Math.min(1.5, zoom + 0.15);
+          if (stageOuter) stageOuter.style.transform = `scale(${zoom})`;
+        });
+        document.getElementById('flip-zoom-out')?.addEventListener('click', () => {
+          zoom = Math.max(0.75, zoom - 0.15);
+          if (stageOuter) stageOuter.style.transform = `scale(${zoom})`;
+        });
+
+        document.getElementById('flip-fullscreen')?.addEventListener('click', () => {
+          const wrap = document.getElementById('reader-wrapper');
+          if (!wrap) return;
+          if (!document.fullscreenElement) wrap.requestFullscreen?.();
+          else document.exitFullscreen?.();
+        });
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = 'Menampilkan mode Pratinjau PDF standar.';
+        }
+        panelFlip?.classList.add('hidden');
+        panelPdf?.classList.remove('hidden');
+      }
+    }
+
+    initFlipbook();
+  </script>
+</BaseLayout>

@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "photomagazine-pesona-tegalsari-2026",
+    "judul": "Photomagazine: Pesona Pagi, Anggrek, & Kehidupan Tegalsari",
+    "jenis": "Photomagazine",
+    "tahun": 2026,
+    "penyusun": "Tim KKN & Warga Padukuhan Tegalsari",
+    "kredit_foto": "Tim Dokumentasi KKN & Pokdarwis Tegalsari",
+    "jumlah_halaman": 6,
+    "ukuran_berkas": "420 KB",
+    "sampul": "/images/cards/publikasi-cover.svg",
+    "file_pdf": "/uploads/publikasi/photomagazine-pesona-tegalsari-2026.pdf",
+    "flipbook": true,
+    "ringkasan": "Majalah foto visual yang merekam keindahan lanskap pagi, ragam bunga anggrek, aktivitas kebun TOGA, dan keramahan warga Tegalsari. Dapat dibaca langsung dengan mode lembar balik (Flipbook) interaktif!"
+  },
+  {
+    "slug": "guidebook-wisata-tegalsari-2026",
+    "judul": "Guidebook Wisata & Jelajah Edukasi Padukuhan Tegalsari",
+    "jenis": "Guidebook",
+    "tahun": 2026,
+    "penyusun": "Tim KKN bersama Pokdarwis Tegalsari",
+    "kredit_foto": "Tim Dokumentasi KKN Tegalsari",
+    "jumlah_halaman": 6,
+    "ukuran_berkas": "380 KB",
+    "sampul": "/images/cards/publikasi-cover.svg",
+    "file_pdf": "/uploads/publikasi/guidebook-wisata-tegalsari-2026.pdf",
+    "flipbook": true,
+    "ringkasan": "Buku panduan praktis berkunjung ke Padukuhan Tegalsari: rute menuju lokasi, etika birdwatching, panduan memindai QR Kebun TOGA, daftar homestay, serta kontak pengelola."
+  },
+  {
+    "slug": "katalog-ringkas-toga-tegalsari",
+    "judul": "Leaflet Saku: Mengenal Tanaman Obat Keluarga (TOGA) Tegalsari",
+    "jenis": "Leaflet",
+    "tahun": 2026,
+    "penyusun": "Tim KKN & Kelompok Wanita Tani Tegalsari",
+    "kredit_foto": "Ilustrasi & Dokumentasi Kebun TOGA",
+    "jumlah_halaman": 4,
+    "ukuran_berkas": "260 KB",
+    "sampul": "/images/cards/wisata-toga.svg",
+    "file_pdf": "/uploads/publikasi/leaflet-toga-tegalsari-2026.pdf",
+    "flipbook": false,
+    "ringkasan": "Ringkasan manfaat dan pengolahan aman rimpang serta daun obat keluarga mengacu pada Formularium Ramuan Obat Tradisional Indonesia (FROTI) Kemenkes RI."
+  }
+]

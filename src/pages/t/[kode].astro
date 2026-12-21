@@ -1,0 +1,44 @@
+---
+import tanamanList from '../../data/tanaman.json';
+import { getAllLabelEntries } from '../../utils/helpers.js';
+
+export function getStaticPaths() {
+  const entries = getAllLabelEntries(tanamanList);
+  return entries.map((entry) => ({
+    params: { kode: entry.kode_label },
+    props: { entry }
+  }));
+}
+
+const { entry } = Astro.props;
+const targetUrl = `/tanaman/${entry.tanaman.slug}?src=qr&kode=${encodeURIComponent(entry.kode_label)}`;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Membuka {entry.tanaman.nama_lokal} ({entry.kode_label})...</title>
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0;url=${targetUrl}`} />
+  </head>
+  <body style="font-family:system-ui,sans-serif;background:#F7F9F7;color:#1F2937;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:16px;text-align:center;">
+    <div>
+      <p style="font-weight:700;font-size:16px;margin-bottom:8px;">
+        🌿 Membuka informasi <strong>{entry.tanaman.nama_lokal}</strong> ({entry.kode_label})...
+      </p>
+      <a href={targetUrl} style="color:#1F6343;font-weight:700;">Klik di sini bila halaman belum berpindah otomatis</a>
+    </div>
+    <script is:inline define:vars={{ kodeLabel: entry.kode_label, targetUrl }}>
+      // Catat statistik jumlah scan per kode QR tanpa cookie pribadi (FR-T09)
+      try {
+        var key = 'tegalsari_qr_scans';
+        var stats = JSON.parse(localStorage.getItem(key) || '{}');
+        stats[kodeLabel] = (stats[kodeLabel] || 0) + 1;
+        localStorage.setItem(key, JSON.stringify(stats));
+      } catch (e) {}
+      window.location.replace(targetUrl);
+    </script>
+  </body>
+</html>

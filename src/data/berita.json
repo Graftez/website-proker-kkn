@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "pemasangan-label-qr-kebun-toga-tegalsari",
+    "padukuhan": "Tegalsari",
+    "judul": "Gotong Royong Penataan Kebun TOGA & Pemasangan Label QR Edukatif",
+    "tanggal": "2026-12-18",
+    "penulis": "Tim KKN & Pengurus Kebun TOGA",
+    "kategori": "Kegiatan Warga",
+    "foto_sampul": "/images/cards/wisata-toga.svg",
+    "ringkasan": "Warga bersama mahasiswa KKN memasang papan QR Code tahan cuaca di tiap bedeng tanaman obat dan koleksi anggrek Tegalsari.",
+    "isi": "Warga Padukuhan Tegalsari bersama Kelompok Wanita Tani (KWT), Karang Taruna, dan tim KKN melaksanakan kerja bakti penataan jalur kebun Tanaman Obat Keluarga (TOGA) sekaligus pemasangan papan identitas tanaman berbasis QR Code.\n\nMelalui label QR tersebut, setiap pengunjung maupun pelajar yang datang cukup mengarahkan kamera ponsel ke papan tanaman untuk membaca nama ilmiah, manfaat, cara pengolahan sederhana sesuai Formularium Ramuan Obat Tradisional Indonesia (FROTI) Kemenkes, hingga letak tanaman pada denah kebun digital.\n\nKegiatan ini diharapkan menjadikan Kebun TOGA Tegalsari tidak hanya rapi dan indah dipandang, tetapi juga menjadi pusat belajar terbuka yang hidup dan mudah dikelola secara mandiri oleh warga.",
+    "draf": false
+  },
+  {
+    "slug": "musim-panen-salak-dan-hasil-bumi-tegalsari",
+    "padukuhan": "Tegalsari",
+    "judul": "Menyambut Musim Panen Salak Segar di Kebun Warga Tegalsari",
+    "tanggal": "2026-12-12",
+    "penulis": "Pokdarwis Tegalsari",
+    "kategori": "Pertanian",
+    "foto_sampul": "/images/cards/wisata-salak.svg",
+    "ringkasan": "Rumpun salak di kebun warga memasuki masa petik dengan kualitas buah manis renyah khas tanah perbukitan Purwosari.",
+    "isi": "Memasuki penghujung tahun, kebun-kebun salak milik warga Padukuhan Tegalsari kembali memasuki masa panen. Berkat perawatan rutin dengan pemangkasan pelepah dan pemupukan kompos organik, tandan buah salak tahun ini tumbuh padat dengan rasa manis segar.\n\nWisatawan yang berkunjung ke Tegalsari dapat merasakan langsung pengalaman agrowisata memetik salak didampingi pemilik kebun, sekaligus mengenal hasil bumi lain seperti pisang kebun dan tanaman rimpang segar.",
+    "draf": false
+  },
+  {
+    "slug": "pengamatan-burung-pagi-bersama-komunitas",
+    "padukuhan": "Tegalsari",
+    "judul": "Pagi Cerah di Bukit Tegalsari: Belasan Jenis Burung Liar Teramati",
+    "tanggal": "2026-12-05",
+    "penulis": "Pemandu Alam Tegalsari",
+    "kategori": "Kegiatan Warga",
+    "foto_sampul": "/images/cards/wisata-birdwatching.svg",
+    "ringkasan": "Komitmen warga menjaga pepohonan dan melarang perburuan membuat burung liar nyaman berkicau di sekitar padukuhan.",
+    "isi": "Suasana pagi pukul 06.00 WIB di jalur perbukitan Padukuhan Tegalsari selalu disambut kicauan merdu beragam burung liar. Dalam kegiatan pendokumentasian potensi wisata alam minggu ini, tercatat belasan jenis burung aktif mencari makan di tajuk pohon dan kebun campuran warga.\n\nKesadaran masyarakat untuk tidak menangkap maupun memburu burung liar menjadi kunci utama kelestarian ekosistem ini, sekaligus menjadi daya tarik tersendiri bagi penghobi fotografi alam dan pengamat burung (birdwatcher).",
+    "draf": false
+  },
+  {
+    "slug": "contoh-draf-agenda-pelatihan-admin",
+    "padukuhan": "Tegalsari",
+    "judul": "[Draf] Rencana Pelatihan Pengelolaan Website Bersama Karang Taruna & Pokdarwis",
+    "tanggal": "2026-12-20",
+    "penulis": "Tim Pengelola",
+    "kategori": "Pengumuman",
+    "foto_sampul": "/images/cards/berita-warga.svg",
+    "ringkasan": "Contoh berita berstatus draf yang hanya terlihat di Panel Admin dan tidak tampil ke pengunjung umum.",
+    "isi": "Ini adalah contoh artikel berstatus draf (DR-04) untuk menguji fitur simpan draf sebelum diterbitkan ke publik.",
+    "draf": true
+  }
+]

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <rect width="800" height="520" fill="#EEF5F0"/>
+  <path d="M0 390 C280 340 520 355 800 400 V520 H0 Z" fill="#166534"/>
+  <!-- Pelepah Pohon Salak -->
+  <path d="M400 410 C350 260 250 160 120 110" stroke="#15803D" stroke-width="18" stroke-linecap="round"/>
+  <path d="M400 410 C400 240 420 130 460 65" stroke="#16A34A" stroke-width="18" stroke-linecap="round"/>
+  <path d="M400 410 C460 260 560 165 685 115" stroke="#15803D" stroke-width="18" stroke-linecap="round"/>
+  <!-- Tandan Buah Salak -->
+  <g transform="translate(400, 385)">
+    <path d="M-55 0 C-55 -35 -25 -55 -25 -55 C-25 -55 5 -35 5 0 C5 22 -10 35 -25 35 C-40 35 -55 22 -55 0 Z" fill="#78350F" stroke="#2D6A4F" stroke-width="3"/>
+    <path d="M-5 10 C-5 -25 25 -45 25 -45 C25 -45 55 -25 55 10 C55 32 40 45 25 45 C10 45 -5 32 -5 10 Z" fill="#92400E" stroke="#2D6A4F" stroke-width="3"/>
+    <path d="M-32 30 C-32 -5 -2 -25 -2 -25 C-2 -25 28 -5 28 30 C28 52 13 65 -2 65 C-17 65 -32 52 -32 30 Z" fill="#B45309" stroke="#D8F3DC" stroke-width="3"/>
+  </g>
+</svg>

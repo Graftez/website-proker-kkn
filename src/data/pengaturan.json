@@ -1,0 +1,52 @@
+{
+  "nama_situs": "Padukuhan Tegalsari",
+  "subjudul_wilayah": "Kalurahan Purwosari",
+  "lingkup_wilayah": "Padukuhan Tegalsari",
+  "tagline": "Menjelajahi Keteduhan Alam Perbukitan, Tanaman Obat Keluarga, Pesona Anggrek, & Keramahan Warga Desa",
+  "deskripsi_meta": "Website resmi profil wilayah, promosi wisata edukasi TOGA, konservasi anggrek, birdwatching, petik salak, hasil bumi, peta WebGIS, dan homestay warga Padukuhan Tegalsari, Purwosari.",
+  "foto_hero": "/images/hero-tegalsari.svg",
+  "cta_utama_teks": "Jelajahi Wisata",
+  "cta_utama_link": "/wisata",
+  "cta_kedua_teks": "Buka Peta Interaktif",
+  "cta_kedua_link": "/peta",
+  "sambutan_judul": "Selamat Datang di Padukuhan Tegalsari",
+  "sambutan_isi": "Terletak di kawasan perbukitan Purwosari yang sejuk dan teduh, Padukuhan Tegalsari menghadirkan harmoni kehidupan masyarakat desa dengan kekayaan alam: kebun Tanaman Obat Keluarga (TOGA), pelestarian bunga anggrek, jalur pengamatan burung liar, hingga hasil bumi segar dari kebun warga.",
+  "alamat": "Padukuhan Tegalsari, Kalurahan Purwosari, Kecamatan Girimulyo, Daerah Istimewa Yogyakarta",
+  "whatsapp_utama": "6281234567890",
+  "nama_kontak_utama": "Pokdarwis & Pengelola Wisata Tegalsari",
+  "email": "halo.tegalsari@gmail.com",
+  "instagram": "https://instagram.com/tegalsari.purwosari",
+  "facebook": "https://facebook.com/padukuhan.tegalsari",
+  "tiktok": "https://tiktok.com/@tegalsari.purwosari",
+  "youtube": "",
+  "link_maps": "https://maps.google.com/?q=-7.7425,110.1625",
+  "koordinat_pusat": {
+    "lat": -7.7425,
+    "lng": 110.1625,
+    "zoom": 15
+  },
+  "webgis": {
+    "url": "https://tianova97-web.github.io/latihan-webgis-pohon/",
+    "judul": "Peta Interaktif WebGIS Padukuhan Tegalsari",
+    "penyusun": "Tim Pemetaan QGIS KKN Tegalsari",
+    "status": "Dalam tahap pemutakhiran data lapangan",
+    "deskripsi": "Peta digital berbasis QGIS yang memuat sebaran pohon, tanaman, dan titik lokasi di wilayah Padukuhan Tegalsari. Anda dapat memperbesar peta, memilih layer, serta mengeklik titik objek untuk membaca keterangannya."
+  },
+  "domain_qr": "https://tegalsari.my.id",
+  "tema_palet": "hijau-teduh",
+  "warna_kustom": {
+    "primary": "#1F6343",
+    "primary_dark": "#164A31",
+    "secondary": "#2D6A4F",
+    "accent": "#E7F0EA",
+    "bg": "#F7F9F7",
+    "text": "#1E293B"
+  },
+  "statistik": [
+    { "angka": 4, "satuan": "+", "label": "Daya Tarik Wisata" },
+    { "angka": 9, "satuan": "+", "label": "Halaman Rujukan Tanaman" },
+    { "angka": 3, "satuan": "", "label": "Homestay Warga Asri" },
+    { "angka": 145, "satuan": "", "label": "Kepala Keluarga" }
+  ],
+  "pin_admin_demo": "tegalsari2026"
+}
