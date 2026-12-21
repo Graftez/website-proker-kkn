@@ -32,7 +32,7 @@
     "status": "Dalam tahap pemutakhiran data lapangan",
     "deskripsi": "Peta digital berbasis QGIS yang memuat sebaran pohon, tanaman, dan titik lokasi di wilayah Padukuhan Tegalsari. Anda dapat memperbesar peta, memilih layer, serta mengeklik titik objek untuk membaca keterangannya."
   },
-  "domain_qr": "https://tegalsari.my.id",
+  "domain_qr": "",
   "tema_palet": "hijau-teduh",
   "warna_kustom": {
     "primary": "#1F6343",

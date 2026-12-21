@@ -8,8 +8,8 @@ const state = {
   subTabWisata: 'wisata',
   subTabLanjutan: 'halaman_bebas',
   ghConfig: {
-    owner: '',
-    repo: '',
+    owner: 'Graftez',
+    repo: 'website-proker-kkn',
     branch: 'main',
     token: ''
   }
