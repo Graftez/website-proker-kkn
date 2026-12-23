@@ -2,75 +2,57 @@
   "foto": [
     {
       "id": "gal-1",
-      "judul": "Panorama Pagi Perbukitan Padukuhan Tegalsari",
+      "judul": "Kabut Pagi di Gugusan Perbukitan Menoreh, Girimulyo",
       "kategori": "Alam",
-      "file": "/images/hero-tegalsari.svg",
-      "alt": "Ilustrasi matahari terbit di balik perbukitan hijau Padukuhan Tegalsari Purwosari",
-      "fotografer": "Dokumentasi Tim KKN & Warga",
-      "tanggal": "2026-12-10"
+      "file": "/images/gelora/menoreh.jpg",
+      "alt": "Gugusan Perbukitan Menoreh berselimut kabut biru di Girimulyo Kulon Progo",
+      "fotografer": "Dokumentasi KKN-PPM UGM Gelora Girimulyo",
+      "tanggal": "2026-12-20"
     },
     {
       "id": "gal-2",
-      "judul": "Bedeng Tanaman Obat Keluarga (TOGA) Berlabel QR",
-      "kategori": "Wisata",
-      "file": "/images/cards/wisata-toga.svg",
-      "alt": "Bedeng tanaman obat keluarga dilengkapi papan QR code edukasi",
-      "fotografer": "Dokumentasi Tim KKN",
-      "tanggal": "2026-12-15"
+      "judul": "Bentang Persawahan & Perbukitan Kulon Progo",
+      "kategori": "Alam",
+      "file": "/images/gelora/persawahan-kulonprogo.jpg",
+      "alt": "Bentang persawahan hijau dengan latar Perbukitan Menoreh dan langit biru berawan",
+      "fotografer": "Dokumentasi KKN-PPM UGM Gelora Girimulyo",
+      "tanggal": "2026-12-20"
     },
     {
       "id": "gal-3",
-      "judul": "Pengamatan Burung Liar di Tajuk Pohon Tegalsari",
+      "judul": "Keteduhan Lembah Hijau di Kaki Bukit Menoreh",
       "kategori": "Alam",
-      "file": "/images/cards/wisata-birdwatching.svg",
-      "alt": "Burung bertengger di dahan pohon pada pagi hari di Bukit Tegalsari",
-      "fotografer": "Komunitas Birdwatching",
-      "tanggal": "2026-12-06"
+      "file": "/images/gelora/sawah-bukit-menoreh.jpg",
+      "alt": "Hamparan hijau di kaki perbukitan Menoreh Kecamatan Girimulyo",
+      "fotografer": "Dokumentasi KKN-PPM UGM Gelora Girimulyo",
+      "tanggal": "2026-12-20"
     },
     {
       "id": "gal-4",
-      "judul": "Mekarnya Koleksi Anggrek Bulan di Rumah Teduh",
+      "judul": "Kanopi Hutan Rakyat & Habitat Burung Liar Girimulyo",
       "kategori": "Wisata",
-      "file": "/images/cards/wisata-anggrek.svg",
-      "alt": "Bunga anggrek bulan putih mekar di rumah teduh konservasi warga",
-      "fotografer": "Kelompok Pecinta Anggrek",
-      "tanggal": "2026-12-11"
+      "file": "/images/gelora/crop-kanopi-hutan.jpg",
+      "alt": "Kanopi pepohonan hijau lebat habitat burung liar di perbukitan Girimulyo",
+      "fotografer": "Dokumentasi KKN-PPM UGM Gelora Girimulyo",
+      "tanggal": "2026-12-20"
     },
     {
       "id": "gal-5",
-      "judul": "Panen Buah Salak Segar Kebun Warga",
-      "kategori": "Wisata",
-      "file": "/images/cards/wisata-salak.svg",
-      "alt": "Tandan buah salak matang siap petik di kebun warga Tegalsari",
-      "fotografer": "Kelompok Tani Tegalsari",
-      "tanggal": "2026-12-12"
+      "judul": "Suasana Permukiman Asri di Lereng Perbukitan",
+      "kategori": "Homestay",
+      "file": "/images/gelora/crop-dusun-lereng.jpg",
+      "alt": "Rumah-rumah warga asri di kaki bukit hijau Kulon Progo",
+      "fotografer": "Dokumentasi KKN-PPM UGM Gelora Girimulyo",
+      "tanggal": "2026-12-20"
     },
     {
       "id": "gal-6",
-      "judul": "Suasana Asri Homestay Joglo Warga",
-      "kategori": "Homestay",
-      "file": "/images/cards/homestay-joglo.svg",
-      "alt": "Tampak depan homestay bergaya Jawa milik warga Padukuhan Tegalsari",
-      "fotografer": "Pokdarwis Tegalsari",
-      "tanggal": "2026-12-14"
-    },
-    {
-      "id": "gal-7",
-      "judul": "Teras Homestay Kebun Anggrek",
-      "kategori": "Homestay",
-      "file": "/images/cards/homestay-kebun.svg",
-      "alt": "Homestay rumah warga dengan halaman penuh pot anggrek",
-      "fotografer": "Pokdarwis Tegalsari",
-      "tanggal": "2026-12-14"
-    },
-    {
-      "id": "gal-8",
-      "judul": "Gotong Royong Warga & Mahasiswa KKN di Balai Padukuhan",
+      "judul": "Jalur Pedesaan Menuju Kawasan Agrowisata Warga",
       "kategori": "Kegiatan",
-      "file": "/images/cards/berita-warga.svg",
-      "alt": "Kegiatan kerja bakti warga bersama mahasiswa KKN berompi oranye",
-      "fotografer": "Tim Dokumentasi KKN",
-      "tanggal": "2026-12-18"
+      "file": "/images/gelora/crop-jalan-sawah.jpg",
+      "alt": "Jalan pedesaan membelah hamparan hijau menuju lereng bukit",
+      "fotografer": "Dokumentasi KKN-PPM UGM Gelora Girimulyo",
+      "tanggal": "2026-12-20"
     }
   ],
   "video_youtube": []

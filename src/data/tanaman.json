@@ -3,15 +3,24 @@
     "slug": "jahe-merah",
     "padukuhan": "Tegalsari",
     "nama_lokal": "Jahe Merah",
-    "nama_lain": ["Jae Abang (Jawa)", "Halia Merah", "Sunti"],
+    "nama_lain": [
+      "Jae Abang (Jawa)",
+      "Halia Merah",
+      "Sunti"
+    ],
     "nama_ilmiah": "Zingiber officinale var. rubrum",
     "famili": "Zingiberaceae",
     "kategori": "TOGA",
-    "foto_utama": "/images/cards/tanaman-rimpang.svg",
-    "galeri": ["/images/cards/tanaman-rimpang.svg"],
+    "foto_utama": "/images/gelora/crop-kanopi-hutan.jpg",
+    "galeri": [
+      "/images/gelora/crop-kanopi-hutan.jpg"
+    ],
     "manfaat_utama": "Membantu menghangatkan tubuh, meredakan mual/masuk angin ringan, dan melegakan tenggorokan.",
     "deskripsi": "Jahe merah memiliki ukuran rimpang lebih kecil dibanding jahe gajah dengan kulit berwarna kemerahan dan kandungan minyak atsiri serta gingerol yang lebih tinggi, sehingga rasanya lebih hangat dan pedas khas.",
-    "bagian_dimanfaatkan": ["Rimpang segar", "Rimpang kering"],
+    "bagian_dimanfaatkan": [
+      "Rimpang segar",
+      "Rimpang kering"
+    ],
     "manfaat": "Secara tradisional dan berdasarkan formularium herbal digunakan untuk membantu meredakan gejala masuk angin, perut kembung, mual ringan, menghangatkan badan di cuaca dingin perbukitan, serta membantu meredakan batuk ringan.",
     "cara_pengolahan": "Cuci bersih 1–2 ruas rimpang jahe merah (sekitar 10–15 gram), memarkan atau iris tipis, lalu rebus dalam 2 gelas air hingga tersisa 1 gelas selama 10–15 menit. Saring dan dapat diminum hangat (bisa ditambah sedikit gula aren murni).",
     "peringatan": "Gunakan secara wajar dan tidak berlebihan pada penderita iritasi lambung akut (maag berat), gangguan pembekuan darah, atau ibu hamil tanpa konsultasi tenaga medis.",
@@ -38,15 +47,24 @@
     "slug": "kunyit",
     "padukuhan": "Tegalsari",
     "nama_lokal": "Kunyit",
-    "nama_lain": ["Kunir (Jawa)", "Koneng (Sunda)", "Turmeric"],
+    "nama_lain": [
+      "Kunir (Jawa)",
+      "Koneng (Sunda)",
+      "Turmeric"
+    ],
     "nama_ilmiah": "Curcuma longa L.",
     "famili": "Zingiberaceae",
     "kategori": "TOGA",
-    "foto_utama": "/images/cards/tanaman-rimpang.svg",
-    "galeri": ["/images/cards/tanaman-rimpang.svg"],
+    "foto_utama": "/images/gelora/crop-lembah-hijau.jpg",
+    "galeri": [
+      "/images/gelora/crop-lembah-hijau.jpg"
+    ],
     "manfaat_utama": "Membantu memelihara kesehatan pencernaan, meredakan nyeri haid ringan, dan sumber antioksidan kurkumin.",
     "deskripsi": "Tanaman herba tahunan berimpang jingga cerah yang sangat lekat dengan tradisi kuliner maupun jamu Nusantara (seperti kunir asem). Tumbuh subur di tanah gembur Padukuhan Tegalsari.",
-    "bagian_dimanfaatkan": ["Rimpang induk", "Rimpang cabang"],
+    "bagian_dimanfaatkan": [
+      "Rimpang induk",
+      "Rimpang cabang"
+    ],
     "manfaat": "Mengandung kurkuminoid dan minyak atsiri yang bermanfaat membantu meredakan gangguan lambung ringan (dispepsia), mengurangi rasa tidak nyaman saat haid, serta menjaga daya tahan tubuh.",
     "cara_pengolahan": "Cuci bersih rimpang kunyit segar sekitar 2 ruas jari, kupas tipis, parut atau iris, rebus dengan 2 gelas air bersama sedikit asam jawa dan gula aren hingga mendidih, lalu saring.",
     "peringatan": "Hindari konsumsi dosis tinggi jangka panjang pada penderita penyumbatan saluran empedu atau batu empedu tanpa pengawasan dokter.",
@@ -73,15 +91,23 @@
     "slug": "temulawak",
     "padukuhan": "Tegalsari",
     "nama_lokal": "Temulawak",
-    "nama_lain": ["Temu Lawak (Jawa)", "Koneng Gede", "Javanese Ginger"],
+    "nama_lain": [
+      "Temu Lawak (Jawa)",
+      "Koneng Gede",
+      "Javanese Ginger"
+    ],
     "nama_ilmiah": "Curcuma zanthorrhiza Roxb.",
     "famili": "Zingiberaceae",
     "kategori": "TOGA",
-    "foto_utama": "/images/cards/tanaman-rimpang.svg",
-    "galeri": ["/images/cards/tanaman-rimpang.svg"],
+    "foto_utama": "/images/gelora/sawah-bukit-menoreh.jpg",
+    "galeri": [
+      "/images/gelora/sawah-bukit-menoreh.jpg"
+    ],
     "manfaat_utama": "Membantu memelihara fungsi hati, memperbaiki nafsu makan, dan menjaga kebugaran tubuh.",
     "deskripsi": "Tanaman obat asli Indonesia yang memiliki rimpang berukuran besar berwarna kuning-jingga dengan garis ungu kecokelatan khas pada helaian daunnya.",
-    "bagian_dimanfaatkan": ["Rimpang"],
+    "bagian_dimanfaatkan": [
+      "Rimpang"
+    ],
     "manfaat": "Kandungan xanthorrhizol dan kurkuminoid di dalamnya digunakan secara tradisional dan klinis herbal untuk membantu memperbaiki nafsu makan serta memelihara kesehatan fungsi hati dan pencernaan.",
     "cara_pengolahan": "Iris tipis 3–5 keping rimpang temulawak segar atau kering (sekitar 15 gram), rebus dalam 3 gelas air dengan api kecil hingga tersisa 1,5 gelas, dinginkan hangat lalu saring.",
     "peringatan": "Tidak dianjurkan bagi penderita sumbatan saluran empedu akut; konsultasikan ke dokter bila sedang mengonsumsi obat pengencer darah.",
@@ -108,15 +134,24 @@
     "slug": "kumis-kucing",
     "padukuhan": "Tegalsari",
     "nama_lokal": "Kumis Kucing",
-    "nama_lain": ["Remujung (Jawa)", "Songot Koceng", "Java Tea"],
+    "nama_lain": [
+      "Remujung (Jawa)",
+      "Songot Koceng",
+      "Java Tea"
+    ],
     "nama_ilmiah": "Orthosiphon aristatus (Blume) Miq.",
     "famili": "Lamiaceae",
     "kategori": "TOGA",
-    "foto_utama": "/images/cards/tanaman-daun.svg",
-    "galeri": ["/images/cards/tanaman-daun.svg"],
+    "foto_utama": "/images/gelora/crop-puncak-kabut.jpg",
+    "galeri": [
+      "/images/gelora/crop-puncak-kabut.jpg"
+    ],
     "manfaat_utama": "Membantu melancarkan buang air kecil (diuretik ringan) dan menjaga kesehatan saluran kemih.",
     "deskripsi": "Tanaman herba tegak yang mudah dikenali dari bunganya yang berwarna putih keunguan dengan benang sari panjang menjulur menyerupai kumis kucing.",
-    "bagian_dimanfaatkan": ["Daun segar", "Daun kering"],
+    "bagian_dimanfaatkan": [
+      "Daun segar",
+      "Daun kering"
+    ],
     "manfaat": "Secara tradisional dalam FROTI digunakan sebagai peluruh air seni (diuretik ringan) untuk membantu memelihara kesehatan saluran kemih.",
     "cara_pengolahan": "Ambil segenggam kecil daun kumis kucing bersih (sekitar 5–7 gram daun kering atau 15 gram segar), rebus dengan 2 gelas air selama 10 menit hingga tersisa 1 gelas, saring dan minum hangat disertai cukup air putih.",
     "peringatan": "Tidak dianjurkan bagi penderita pembengkakan (edema) akibat gagal jantung atau gagal ginjal berat, serta ibu hamil.",
@@ -131,7 +166,7 @@
         "area_slug": "kebun-toga-utama",
         "zona_kode": "bedeng-b",
         "nama_area": "Bedeng B – Petak B1 (Herba & Daun)",
-        "posisi_x": 16.0,
+        "posisi_x": 16,
         "posisi_y": 76.9,
         "jumlah": 16,
         "aktif": true,
@@ -143,15 +178,23 @@
     "slug": "sambiloto",
     "padukuhan": "Tegalsari",
     "nama_lokal": "Sambiloto",
-    "nama_lain": ["Sambiroto (Jawa)", "Ki Oray", "King of Bitters"],
+    "nama_lain": [
+      "Sambiroto (Jawa)",
+      "Ki Oray",
+      "King of Bitters"
+    ],
     "nama_ilmiah": "Andrographis paniculata (Burm.f.) Nees",
     "famili": "Acanthaceae",
     "kategori": "TOGA",
-    "foto_utama": "/images/cards/tanaman-daun.svg",
-    "galeri": ["/images/cards/tanaman-daun.svg"],
+    "foto_utama": "/images/gelora/crop-kanopi-hutan.jpg",
+    "galeri": [
+      "/images/gelora/crop-kanopi-hutan.jpg"
+    ],
     "manfaat_utama": "Membantu memelihara daya tahan tubuh dan meredakan gejala demam/flu ringan.",
     "deskripsi": "Herba berdaun hijau lanset kecil dengan rasa pahit kuat khas senyawa andrografolida yang dikenal luas dalam ramuan jamu pahitan tradisional Jawa.",
-    "bagian_dimanfaatkan": ["Herba (daun & pucuk batang di atas tanah)"],
+    "bagian_dimanfaatkan": [
+      "Herba (daun & pucuk batang di atas tanah)"
+    ],
     "manfaat": "Membantu memelihara daya tahan tubuh (imunomodulator herbal) dan membantu meredakan gejala demam ringan serta gatal kulit ringan secara tradisional.",
     "cara_pengolahan": "Seduh atau rebus 5–7 lembar daun sambiloto bersih dalam 1,5 gelas air hingga mendidih singkat, saring. Karena sangat pahit, gunakan sesuai takaran kecil.",
     "peringatan": "Dilarang dikonsumsi oleh ibu hamil dan menyusui; hentikan pemakaian bila muncul reaksi alergi dan hindari penggunaan bersamaan obat penurun tekanan darah/gula darah tanpa konsultasi dokter.",
@@ -166,7 +209,7 @@
         "area_slug": "kebun-toga-utama",
         "zona_kode": "bedeng-b",
         "nama_area": "Bedeng B – Petak B2 (Herba & Daun)",
-        "posisi_x": 34.0,
+        "posisi_x": 34,
         "posisi_y": 76.9,
         "jumlah": 22,
         "aktif": true,
@@ -177,8 +220,8 @@
         "area_slug": "kebun-toga-utama",
         "zona_kode": "bedeng-b",
         "nama_area": "Petak Lama (Dipindahkan ke Petak B2)",
-        "posisi_x": 30.0,
-        "posisi_y": 70.0,
+        "posisi_x": 30,
+        "posisi_y": 70,
         "jumlah": 0,
         "aktif": false,
         "catatan": "Contoh kode label nonaktif yang tetap aman dialihkan tanpa error 404 (FR-T10)"
@@ -189,15 +232,23 @@
     "slug": "serai-wangi",
     "padukuhan": "Tegalsari",
     "nama_lokal": "Serai Wangi",
-    "nama_lain": ["Sereh Merah (Jawa)", "Citronella Grass"],
+    "nama_lain": [
+      "Sereh Merah (Jawa)",
+      "Citronella Grass"
+    ],
     "nama_ilmiah": "Cymbopogon nardus (L.) Rendle",
     "famili": "Poaceae",
     "kategori": "TOGA",
-    "foto_utama": "/images/cards/tanaman-daun.svg",
-    "galeri": ["/images/cards/tanaman-daun.svg"],
+    "foto_utama": "/images/gelora/crop-lembah-hijau.jpg",
+    "galeri": [
+      "/images/gelora/crop-lembah-hijau.jpg"
+    ],
     "manfaat_utama": "Penghasil aroma segar alami pengusir nyamuk dan bahan rendaman relaksasi luar.",
     "deskripsi": "Berbeda dengan serai dapur biasa, serai wangi memiliki pangkal batang kemerahan dan aroma sitronela yang jauh lebih tajam, ditanam di pinggir kebun sekaligus membantu menghalau serangga.",
-    "bagian_dimanfaatkan": ["Daun", "Batang semu (pemakaian luar / aromatik)"],
+    "bagian_dimanfaatkan": [
+      "Daun",
+      "Batang semu (pemakaian luar / aromatik)"
+    ],
     "manfaat": "Minyak atsirinya dimanfaatkan sebagai pengusir nyamuk alami di pekarangan dan air rebusannya untuk campuran air hangat rendaman kaki pegal.",
     "cara_pengolahan": "Untuk pemakaian luar/rendaman hangat: memarkan 3–4 batang beserta daunnya, rebus dalam sepanci air hingga harum, campurkan ke air hangat untuk merendam kaki setelah berjalan jauh. (Untuk minuman konsumsi, gunakan jenis Serai Dapur / Cymbopogon citratus).",
     "peringatan": "Serai wangi (C. nardus) utamanya untuk pemakaian luar/aromatik, jangan tertukar dengan serai dapur (C. citratus) untuk konsumsi minuman rutin; hindari kontak minyak pekat langsung pada mata.",
@@ -223,15 +274,24 @@
     "slug": "anggrek-bulan-jawa",
     "padukuhan": "Tegalsari",
     "nama_lokal": "Anggrek Bulan",
-    "nama_lain": ["Puspa Pesona", "Anggrek Wulan (Jawa)", "Moon Orchid"],
+    "nama_lain": [
+      "Puspa Pesona",
+      "Anggrek Wulan (Jawa)",
+      "Moon Orchid"
+    ],
     "nama_ilmiah": "Phalaenopsis amabilis (L.) Blume",
     "famili": "Orchidaceae",
     "kategori": "Anggrek",
-    "foto_utama": "/images/cards/wisata-anggrek.svg",
-    "galeri": ["/images/cards/wisata-anggrek.svg"],
+    "foto_utama": "/images/gelora/sawah-bukit-menoreh.jpg",
+    "galeri": [
+      "/images/gelora/sawah-bukit-menoreh.jpg"
+    ],
     "manfaat_utama": "Puspa Pesona Indonesia; tanaman hias epifit bernilai estetika dan konservasi tinggi.",
     "deskripsi": "Salah satu bunga nasional Indonesia (Puspa Pesona) dengan kelopak putih bersih lebar dan bibir bunga (labellum) bercorak kuning-oranye yang anggun serta mampu mekar bertahan berminggu-minggu.",
-    "bagian_dimanfaatkan": ["Tanaman hias hidup", "Edukasi konservasi anggrek Nusantara"],
+    "bagian_dimanfaatkan": [
+      "Tanaman hias hidup",
+      "Edukasi konservasi anggrek Nusantara"
+    ],
     "manfaat": "Memberikan nilai keindahan pekarangan, edukasi biologi anggrek epifit bagi pelajar, serta potensi budidaya tanaman hias ramah lingkungan oleh warga.",
     "cara_pengolahan": "Perawatan: ditempel pada pakis/kulit kayu atau batang pohon teduh dengan sirkulasi udara baik, cahaya matahari tidak langsung (naungan paranet 55–65%), dan penyiraman kabut pagi/sore tanpa membuat akar tergenang.",
     "peringatan": "Bukan tanaman konsumsi. Mohon pengunjung tidak memegang kuntum/kelopak bunga atau mengambil anggrek dari alam liar.",
@@ -245,7 +305,7 @@
         "area_slug": "kebun-toga-utama",
         "zona_kode": "rumah-anggrek",
         "nama_area": "Rumah Teduh – Rak Anggrek 1",
-        "posisi_x": 66.0,
+        "posisi_x": 66,
         "posisi_y": 28.1,
         "jumlah": 15,
         "aktif": true,
@@ -257,15 +317,23 @@
     "slug": "anggrek-merpati",
     "padukuhan": "Tegalsari",
     "nama_lokal": "Anggrek Merpati",
-    "nama_lain": ["Pigeon Orchid", "Anggrek Dara"],
+    "nama_lain": [
+      "Pigeon Orchid",
+      "Anggrek Dara"
+    ],
     "nama_ilmiah": "Dendrobium crumenatum Sw.",
     "famili": "Orchidaceae",
     "kategori": "Anggrek",
-    "foto_utama": "/images/cards/wisata-anggrek.svg",
-    "galeri": ["/images/cards/wisata-anggrek.svg"],
+    "foto_utama": "/images/gelora/crop-puncak-kabut.jpg",
+    "galeri": [
+      "/images/gelora/crop-puncak-kabut.jpg"
+    ],
     "manfaat_utama": "Anggrek epifit lokal beraroma harum lembut yang mekar serentak menyerupai kawanan merpati putih.",
     "deskripsi": "Anggrek epifit asli Asia Tenggara yang banyak menempel alami di pepohonan besar pedesaan Jawa. Uniknya, kuncup bunganya terpicu mekar serentak sekitar 9 hari setelah turun hujan lebat yang menurunkan suhu udara.",
-    "bagian_dimanfaatkan": ["Tanaman hias epifit pohon", "Penanda kesejukan ekosistem desa"],
+    "bagian_dimanfaatkan": [
+      "Tanaman hias epifit pohon",
+      "Penanda kesejukan ekosistem desa"
+    ],
     "manfaat": "Mengharumkan halaman saat mekar serentak dan menjadi objek edukasi fenologi tumbuhan yang menarik bagi siswa dan peneliti.",
     "cara_pengolahan": "Perawatan alami menempel pada batang pohon hidup berkanopi sedang; sangat tahan banting di iklim perbukitan Purwosari.",
     "peringatan": "Bunga mekar hanya berlangsung 1–2 hari namun sangat harum di pagi hari; dilarang mencabut rumpun dari pohon pelindung.",
@@ -279,7 +347,7 @@
         "area_slug": "kebun-toga-utama",
         "zona_kode": "rumah-anggrek",
         "nama_area": "Rumah Teduh – Rak Anggrek 2",
-        "posisi_x": 84.0,
+        "posisi_x": 84,
         "posisi_y": 28.1,
         "jumlah": 10,
         "aktif": true,
@@ -291,15 +359,23 @@
     "slug": "salak-pondoh-tegalsari",
     "padukuhan": "Tegalsari",
     "nama_lokal": "Salak Kebun Tegalsari",
-    "nama_lain": ["Salak Pondoh", "Snake Fruit"],
+    "nama_lain": [
+      "Salak Pondoh",
+      "Snake Fruit"
+    ],
     "nama_ilmiah": "Salacca zalacca (Gaertn.) Voss",
     "famili": "Arecaceae",
     "kategori": "Salak",
-    "foto_utama": "/images/cards/wisata-salak.svg",
-    "galeri": ["/images/cards/wisata-salak.svg"],
+    "foto_utama": "/images/gelora/crop-kanopi-hutan.jpg",
+    "galeri": [
+      "/images/gelora/crop-kanopi-hutan.jpg"
+    ],
     "manfaat_utama": "Tanaman buah hasil bumi unggulan warga dengan daging buah manis, renyah, dan kaya serat pangan.",
     "deskripsi": "Palma berumpun rendah berduri yang dibudidayakan secara turun-temurun di kebun warga Tegalsari. Selain menghasilkan buah segar untuk agrowisata petik langsung, rumpun salak juga membantu menahan erosi tanah lereng.",
-    "bagian_dimanfaatkan": ["Buah segar", "Pelepah pangkas untuk kompos kebun"],
+    "bagian_dimanfaatkan": [
+      "Buah segar",
+      "Pelepah pangkas untuk kompos kebun"
+    ],
     "manfaat": "Buah segar dikonsumsi langsung sebagai sumber serat alami, karbohidrat, kalium, dan antioksidan polifenol buah tropis.",
     "cara_pengolahan": "Dikupas kulit bersisiknya dan disantap segar langsung dari kebun (termasuk kulit ari tipisnya yang kaya serat), atau dijadikan manisan/setup salak rumahan.",
     "peringatan": "Hati-hati terhadap duri tajam pada pelepah daun saat berada di sekitar rumpun pohon salak.",

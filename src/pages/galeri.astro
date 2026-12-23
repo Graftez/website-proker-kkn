@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
 import galeriData from '../data/galeri.json';
 
 const fotoList = galeriData.foto || [];
@@ -7,32 +8,25 @@ const videoList = galeriData.video_youtube || [];
 const kategoriSet = ['Semua', ...Array.from(new Set(fotoList.map((f) => f.kategori).filter(Boolean)))];
 ---
 
-<BaseLayout title="Galeri Foto & Dokumentasi" description="Dokumentasi foto keindahan alam, wisata kebun TOGA, anggrek, homestay, dan kegiatan warga Padukuhan Tegalsari.">
-  <section class="bg-gradient-to-r from-emerald-50/80 via-stone-50 to-white border-b border-stone-200 py-10 sm:py-14">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <span class="inline-block px-3 py-1 rounded-full bg-primary-soft text-primary-dark text-xs font-extrabold uppercase border border-emerald-200">
-        Dokumentasi Visual
-      </span>
-      <h1 class="font-heading font-extrabold text-3xl sm:text-4xl text-gray-950 mt-2">
-        Galeri Foto Padukuhan Tegalsari
-      </h1>
-      <p class="text-gray-700 mt-2 max-w-3xl text-base sm:text-lg">
-        Klik foto mana saja untuk memperbesar tampilan penuh (Lightbox) dan geser kiri/kanan.
-      </p>
-    </div>
-  </section>
+<BaseLayout title="Galeri Foto & Dokumentasi" description="Dokumentasi foto keindahan alam Perbukitan Menoreh, wisata, homestay, dan kegiatan masyarakat di Kecamatan Girimulyo.">
+  <PageHeader
+    badge="Potret Lanskap & Kegiatan"
+    title="Galeri Dokumentasi"
+    subtitle="Rekaman visual keindahan Perbukitan Menoreh, hamparan hijau Girimulyo, dan kehidupan masyarakat desa. Klik foto untuk tampilan layar penuh."
+    bgImage="/images/gelora/persawahan-kulonprogo.jpg"
+    variant="sky"
+  />
 
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
-    <!-- Filter Album / Kategori (FR-GL03) -->
-    <div class="flex flex-wrap gap-2">
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-20 pb-12 space-y-8">
+    <div class="glass-card rounded-full p-2 inline-flex flex-wrap gap-1.5">
       {kategoriSet.map((kat, idx) => (
         <button
           type="button"
           data-g-kat={kat}
-          class={`galeri-filter-btn min-h-[44px] px-4 py-2 rounded-xl text-sm font-extrabold border-2 transition ${
+          class={`galeri-filter-btn min-h-[42px] px-5 py-2 rounded-full text-sm font-bold transition ${
             idx === 0
-              ? 'bg-primary text-white border-primary'
-              : 'bg-white text-gray-800 border-stone-200 hover:bg-stone-50'
+              ? 'bg-primary text-white shadow-sm'
+              : 'text-slate-700 hover:bg-white/80'
           }`}
         >
           {kat}
@@ -40,8 +34,7 @@ const kategoriSet = ['Semua', ...Array.from(new Set(fotoList.map((f) => f.katego
       ))}
     </div>
 
-    <!-- Grid Foto Responsif + Lazy Loading (FR-GL01, NFR-CT04) -->
-    <div id="galeri-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+    <div id="galeri-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {fotoList.map((f, index) => (
         <figure
           data-kategori={f.kategori}
@@ -49,43 +42,43 @@ const kategoriSet = ['Semua', ...Array.from(new Set(fotoList.map((f) => f.katego
           data-src={f.file}
           data-judul={f.judul}
           data-kredit={f.fotografer || ''}
-          class="galeri-item group cursor-pointer bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-warm transition"
+          class="galeri-item group cursor-pointer editorial-card rounded-[26px] overflow-hidden"
           tabindex="0"
           role="button"
           aria-label={`Perbesar foto ${f.judul}`}
         >
-          <div class="relative aspect-[4/3] overflow-hidden bg-stone-50">
+          <div class="relative aspect-[4/3] overflow-hidden bg-stone-100">
             <img
               src={f.file}
               alt={f.alt || f.judul}
               loading="lazy"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
-            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-primary-soft text-primary-dark text-xs font-extrabold shadow">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full glass-pill text-primary-dark text-xs font-extrabold">
               {f.kategori}
             </span>
           </div>
-          <figcaption class="p-3.5">
-            <div class="font-heading font-bold text-sm text-gray-950 line-clamp-1">{f.judul}</div>
+          <figcaption class="p-4">
+            <div class="font-heading font-bold text-sm sm:text-base text-slate-900 line-clamp-1">{f.judul}</div>
             {f.fotografer && (
-              <div class="text-[11px] text-gray-500 mt-0.5">📷 Foto: {f.fotografer}</div>
+              <div class="text-xs text-slate-500 mt-1">📷 {f.fotografer}</div>
             )}
           </figcaption>
         </figure>
       ))}
     </div>
 
-    <!-- Video YouTube Opsional (FR-GL04) -->
     {videoList.length > 0 && (
       <div class="pt-8 border-t border-stone-200 space-y-4">
-        <h2 class="font-heading font-extrabold text-2xl text-gray-950">Video Dokumentasi</h2>
+        <h2 class="swash-section text-3xl text-slate-900">Video Dokumentasi</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           {videoList.map((v) => (
-            <div class="bg-white rounded-2xl overflow-hidden border border-stone-200 p-3">
-              <div class="aspect-video rounded-xl overflow-hidden">
+            <div class="editorial-card rounded-3xl p-4">
+              <div class="aspect-video rounded-2xl overflow-hidden">
                 <iframe width="100%" height="100%" src={v.embed_url} title={v.judul} loading="lazy" allowfullscreen></iframe>
               </div>
-              <div class="font-bold text-sm text-gray-900 mt-2 px-1">{v.judul}</div>
+              <div class="font-bold text-sm text-slate-900 mt-2.5 px-1">{v.judul}</div>
             </div>
           ))}
         </div>
@@ -93,17 +86,17 @@ const kategoriSet = ['Semua', ...Array.from(new Set(fotoList.map((f) => f.katego
     )}
   </section>
 
-  <!-- Lightbox Modal dengan Geser/Panah (FR-GL02) -->
-  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-gray-950/95 backdrop-blur-sm flex-col items-center justify-center p-4" role="dialog" aria-modal="true">
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-slate-950/95 backdrop-blur-md flex-col items-center justify-center p-4" role="dialog" aria-modal="true">
     <button id="lb-close" type="button" aria-label="Tutup tampilan foto" class="absolute top-4 right-4 w-12 h-12 rounded-full bg-white/15 hover:bg-primary text-white font-extrabold text-xl flex items-center justify-center">
       ✕
     </button>
 
-    <div class="relative max-w-4xl w-full flex items-center justify-center">
+    <div class="relative max-w-5xl w-full flex items-center justify-center">
       <button id="lb-prev" type="button" aria-label="Foto sebelumnya" class="w-11 h-11 rounded-full bg-white/15 hover:bg-primary text-white font-extrabold text-xl flex items-center justify-center shrink-0 mr-2 sm:mr-4">
         ‹
       </button>
-      <img id="lb-img" src="" alt="" class="max-h-[75vh] max-w-[78vw] rounded-2xl object-contain bg-white p-1 shadow-2xl" />
+      <img id="lb-img" src="" alt="" class="max-h-[78vh] max-w-[80vw] rounded-2xl object-contain bg-white/10 p-1 shadow-2xl" />
       <button id="lb-next" type="button" aria-label="Foto berikutnya" class="w-11 h-11 rounded-full bg-white/15 hover:bg-primary text-white font-extrabold text-xl flex items-center justify-center shrink-0 ml-2 sm:ml-4">
         ›
       </button>
@@ -111,7 +104,7 @@ const kategoriSet = ['Semua', ...Array.from(new Set(fotoList.map((f) => f.katego
 
     <div class="mt-4 text-center max-w-2xl">
       <div id="lb-caption" class="font-heading font-bold text-base sm:text-lg text-white"></div>
-      <div id="lb-credit" class="text-xs text-amber-300 mt-0.5"></div>
+      <div id="lb-credit" class="text-xs text-amber-200 mt-0.5"></div>
     </div>
   </div>
 
@@ -138,7 +131,7 @@ const kategoriSet = ['Semua', ...Array.from(new Set(fotoList.map((f) => f.katego
         lbImg.alt = el.getAttribute('data-judul') || '';
         lbCap.textContent = el.getAttribute('data-judul') || '';
         var kr = el.getAttribute('data-kredit');
-        lbCred.textContent = kr ? 'Kredit Foto: ' + kr : '';
+        lbCred.textContent = kr ? 'Dokumentasi: ' + kr : '';
         modal.classList.remove('hidden');
         modal.classList.add('flex');
       }
@@ -155,10 +148,7 @@ const kategoriSet = ['Semua', ...Array.from(new Set(fotoList.map((f) => f.katego
           showAt(pos >= 0 ? pos : 0);
         });
         el.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            el.click();
-          }
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
         });
       });
 
@@ -173,11 +163,8 @@ const kategoriSet = ['Semua', ...Array.from(new Set(fotoList.map((f) => f.katego
         if (e.key === 'ArrowRight') showAt(activeIdx + 1);
       });
 
-      // Dukungan swipe layar sentuh HP
       var touchStartX = 0;
-      modal.addEventListener('touchstart', function (e) {
-        touchStartX = e.changedTouches[0].screenX;
-      }, { passive: true });
+      modal.addEventListener('touchstart', function (e) { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
       modal.addEventListener('touchend', function (e) {
         var dx = e.changedTouches[0].screenX - touchStartX;
         if (Math.abs(dx) > 45) {
@@ -190,9 +177,9 @@ const kategoriSet = ['Semua', ...Array.from(new Set(fotoList.map((f) => f.katego
         btn.addEventListener('click', function () {
           var kat = btn.getAttribute('data-g-kat');
           btns.forEach(function (b) {
-            b.className = 'galeri-filter-btn min-h-[44px] px-4 py-2 rounded-xl text-sm font-extrabold border-2 transition bg-white text-gray-800 border-stone-200 hover:bg-stone-50';
+            b.className = 'galeri-filter-btn min-h-[42px] px-5 py-2 rounded-full text-sm font-bold transition text-slate-700 hover:bg-white/80';
           });
-          btn.className = 'galeri-filter-btn min-h-[44px] px-4 py-2 rounded-xl text-sm font-extrabold border-2 transition bg-primary text-white border-primary';
+          btn.className = 'galeri-filter-btn min-h-[42px] px-5 py-2 rounded-full text-sm font-bold transition bg-primary text-white shadow-sm';
           items.forEach(function (it) {
             if (kat === 'Semua' || it.getAttribute('data-kategori') === kat) it.classList.remove('hidden');
             else it.classList.add('hidden');

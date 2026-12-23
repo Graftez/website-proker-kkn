@@ -10,7 +10,7 @@ import galeriData from '../data/galeri.json';
 import publikasiList from '../data/publikasi.json';
 import { formatRupiah, formatTanggal } from '../utils/helpers.js';
 
-const wisataUnggulan = wisataList.filter((w) => w.unggulan).slice(0, 6);
+const wisataUnggulan = wisataList.filter((w) => w.unggulan).slice(0, 4);
 const homestayUnggulan = homestayList.filter((h) => h.unggulan).slice(0, 3);
 const beritaTerbaru = [...beritaList]
   .filter((b) => !b.draf)
@@ -23,82 +23,155 @@ const publikasiUtama = publikasiList.slice(0, 2);
 ---
 
 <BaseLayout title={pengaturan.nama_situs} description={pengaturan.deskripsi_meta}>
-  <!-- 1. HERO SECTION TEDUH & NYAMAN DI MATA -->
-  <section class="relative overflow-hidden bg-gradient-to-b from-emerald-50/70 via-stone-50 to-white border-b border-stone-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-      <div class="lg:col-span-6 space-y-5 z-10">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-soft border border-emerald-200 text-primary-dark text-xs sm:text-sm font-semibold">
-          <span>🌿 Desa Wisata &amp; Edukasi · {pengaturan.subjudul_wilayah}</span>
+  <!-- 1. IMMERSIVE HERO BERGAYA FEED @geloragirimulyo (Foto Menoreh Asli + Langit Kabut Biru + Frosted Glass + Bunga Bokeh) -->
+  <section class="relative overflow-hidden pt-8 pb-16 sm:pt-12 sm:pb-24 lg:pt-16 lg:pb-28">
+    <!-- Foto Lanskap Perbukitan Menoreh Penuh -->
+    <img
+      src={pengaturan.foto_hero}
+      alt={`Bentang Alam ${pengaturan.nama_situs}, Girimulyo`}
+      class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]"
+    />
+
+    <!-- Gradasi Atmosferik Langit Biru Girimulyo -> Kabut Bukit -> Menyatu Halus ke Kanvas Halaman -->
+    <div
+      class="absolute inset-0"
+      style="background: linear-gradient(180deg, rgba(92, 164, 216, 0.72) 0%, rgba(72, 134, 168, 0.46) 42%, rgba(44, 88, 72, 0.48) 74%, rgba(243, 247, 246, 1) 100%);"
+    ></div>
+
+    <!-- Watermark Lambang UGM Halus di Latar seperti Baris 1 Feed @geloragirimulyo -->
+    <img
+      src="/images/gelora/lambang-ugm.png"
+      alt=""
+      aria-hidden="true"
+      class="pointer-events-none select-none absolute left-1/2 -translate-x-1/2 bottom-10 w-[340px] sm:w-[440px] opacity-[0.07] invert"
+    />
+
+    <!-- Ornamen Bunga Bokeh 6-Kelopak Khas @geloragirimulyo (Kiri Bawah & Kanan Atas) -->
+    <svg aria-hidden="true" viewBox="0 0 220 220" class="pointer-events-none select-none absolute -left-14 top-20 w-52 sm:w-72 opacity-80">
+      <defs>
+        <filter id="heroBokeh1" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="9" />
+        </filter>
+        <radialGradient id="heroPetal1" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#E0F7FA" />
+          <stop offset="45%" stop-color="#4DD0E1" stop-opacity="0.85" />
+          <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.7" />
+        </radialGradient>
+      </defs>
+      <g filter="url(#heroBokeh1)" transform="translate(110,110)">
+        <ellipse rx="24" ry="66" transform="rotate(10)" fill="url(#heroPetal1)" />
+        <ellipse rx="24" ry="66" transform="rotate(70)" fill="url(#heroPetal1)" />
+        <ellipse rx="24" ry="66" transform="rotate(130)" fill="url(#heroPetal1)" />
+        <circle r="24" fill="#FFFDF7" />
+      </g>
+    </svg>
+
+    <svg aria-hidden="true" viewBox="0 0 220 220" class="pointer-events-none select-none absolute -right-12 bottom-16 w-52 sm:w-64 opacity-80">
+      <defs>
+        <filter id="heroBokeh2" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="9" />
+        </filter>
+        <radialGradient id="heroPetal2" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FEF3C7" />
+          <stop offset="50%" stop-color="#DFAF5D" stop-opacity="0.85" />
+          <stop offset="100%" stop-color="#65A30D" stop-opacity="0.65" />
+        </radialGradient>
+      </defs>
+      <g filter="url(#heroBokeh2)" transform="translate(110,110)">
+        <ellipse rx="24" ry="64" transform="rotate(35)" fill="url(#heroPetal2)" />
+        <ellipse rx="24" ry="64" transform="rotate(95)" fill="url(#heroPetal2)" />
+        <ellipse rx="24" ry="64" transform="rotate(155)" fill="url(#heroPetal2)" />
+        <circle r="22" fill="#FFFBEB" />
+      </g>
+    </svg>
+
+    <!-- Isi Utama Hero -->
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 text-center space-y-7">
+      <!-- Pill Frosted 3 Logo Resmi Persis Postingan @geloragirimulyo -->
+      <div class="inline-flex items-center gap-2.5 sm:gap-3 px-4 py-2 rounded-full glass-pill">
+        <img src="/images/gelora/lambang-ugm.png" alt="Logo UGM" class="w-6 h-6 sm:w-7 sm:h-7 object-contain" />
+        <span class="text-[11px] sm:text-xs font-extrabold tracking-wide text-slate-800 uppercase">
+          KKN-PPM UGM · Gelora Girimulyo
+        </span>
+        <img src="/images/gelora/logo-kknppm.png" alt="Logo KKN-PPM" class="w-6 h-6 sm:w-7 sm:h-7 object-contain" />
+        <img src="/images/gelora/logo-gelora-transparan.png" alt="Emblem Gelora Girimulyo" class="w-7 h-7 sm:w-8 sm:h-8 object-contain" />
+      </div>
+
+      <!-- Judul Display Swash Serif dengan Kilau Bintang -->
+      <div class="space-y-2 max-w-4xl mx-auto">
+        <div class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.2em] text-white drop-shadow">
+          ✦ {pengaturan.subjudul_wilayah} · Kulon Progo ✦
         </div>
+        <div class="relative inline-block">
+          <span aria-hidden="true" class="hidden sm:inline-block absolute -left-10 top-1 text-white text-2xl drop-shadow">✻</span>
+          <h1 class="swash-hero text-4xl sm:text-6xl lg:text-[68px] leading-[1.12] py-1">
+            {pengaturan.nama_situs}
+          </h1>
+          <span aria-hidden="true" class="hidden sm:inline-block absolute -right-9 bottom-2 text-amber-100 text-2xl drop-shadow">✻</span>
+        </div>
+      </div>
 
-        <h1 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 leading-tight">
-          Keteduhan Alam, Tanaman Lokal, &amp; Kehangatan <span class="text-primary">{pengaturan.nama_situs}</span>
-        </h1>
-
-        <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+      <!-- Kartu Frosted Glassmorphism (Persis Kartu Rilis Tema @geloragirimulyo!) -->
+      <div class="max-w-3xl mx-auto glass-card rounded-[28px] p-6 sm:p-8 space-y-6">
+        <p class="text-slate-800 text-base sm:text-lg font-medium leading-relaxed">
           {pengaturan.tagline}
         </p>
 
-        <div class="flex flex-wrap gap-3 pt-2">
+        <div class="flex flex-wrap items-center justify-center gap-3.5">
           <a href={pengaturan.cta_utama_link} class="btn-primary text-base">
             <span>{pengaturan.cta_utama_teks}</span>
             <span aria-hidden="true">→</span>
           </a>
           <a href="/peta" class="btn-outline text-base">
-            <span>🗺️ Buka Peta Interaktif (WebGIS)</span>
+            <span>🗺️ Peta Interaktif (WebGIS)</span>
+          </a>
+          <a href="/tanaman" class="btn-outline text-base">
+            <span>🌿 Katalog Flora &amp; TOGA</span>
           </a>
         </div>
-      </div>
 
-      <div class="lg:col-span-6">
-        <div class="relative rounded-3xl overflow-hidden shadow-lg border border-stone-200 bg-white">
-          <img
-            src={pengaturan.foto_hero}
-            alt={`Lanskap ${pengaturan.nama_situs}`}
-            class="w-full h-64 sm:h-80 lg:h-[370px] object-cover"
-          />
-          <div class="p-4 bg-white border-t border-stone-100 flex items-center justify-between gap-3">
-            <div>
-              <div class="text-xs font-bold text-primary uppercase tracking-wide">Katalog Flora &amp; Rujukan QR</div>
-              <div class="text-sm font-medium text-slate-700">Informasi manfaat TOGA, anggrek, dan hasil kebun warga</div>
+        <!-- Statistik Menyatu Lembut di Dalam Kartu Kaca -->
+        <div class="pt-5 border-t border-slate-900/10 grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {(pengaturan.statistik || []).map((st) => (
+            <div class="rounded-2xl bg-white/75 px-3 py-3 border border-white/90 shadow-sm">
+              <div class="font-heading font-extrabold text-2xl sm:text-3xl text-primary">
+                <span class="stat-counter" data-target={st.angka}>{st.angka}</span>{st.satuan}
+              </div>
+              <div class="text-xs font-semibold text-slate-600 mt-0.5">{st.label}</div>
             </div>
-            <a href="/tanaman" class="shrink-0 px-4 py-2 rounded-xl bg-primary-soft text-primary-dark font-bold text-xs hover:bg-primary hover:text-white transition">
-              Buka Katalog
-            </a>
-          </div>
+          ))}
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. STATISTIK RINGKAS YANG TENANG -->
-  <section class="bg-white border-b border-stone-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 grid grid-cols-2 md:grid-cols-4 gap-4">
-      {(pengaturan.statistik || []).map((st) => (
-        <div class="bg-stone-50/80 rounded-2xl p-4 text-center border border-stone-200/80">
-          <div class="font-heading font-extrabold text-2xl sm:text-3xl text-primary">
-            <span class="stat-counter" data-target={st.angka}>{st.angka}</span>{st.satuan}
-          </div>
-          <div class="text-xs sm:text-sm font-medium text-slate-600 mt-0.5">{st.label}</div>
-        </div>
-      ))}
-    </div>
-  </section>
+  <!-- 2. SAMBUTAN WILAYAH + GELEMBUNG KACA (GLASS ORB) EMBLEM & WEBGIS (Inspirasi Baris 2 & 3 Feed IG) -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 reveal">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+      <!-- Kartu Editorial Sambutan -->
+      <div class="lg:col-span-7 editorial-card rounded-[30px] p-7 sm:p-10 flex flex-col justify-between space-y-6 relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute -right-16 -top-16 w-56 h-56 rounded-full opacity-25"
+          style="background: radial-gradient(circle, #79B8DE 0%, transparent 70%);"
+        ></div>
 
-  <!-- 3. SAMBUTAN SINGKAT & SOROTAN PETA WEBGIS -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 reveal">
-    <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-card border border-stone-200 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      <div class="lg:col-span-7 space-y-4">
-        <span class="inline-block px-3 py-1 rounded-full bg-primary-soft text-primary-dark text-xs font-bold uppercase tracking-wider">
-          Mengenal Wilayah Kami
-        </span>
-        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900">
-          {pengaturan.sambutan_judul}
-        </h2>
-        <p class="text-slate-600 leading-relaxed text-base">
-          {pengaturan.sambutan_isi}
-        </p>
-        <div class="flex flex-wrap gap-3 pt-2">
+        <div class="space-y-4 relative z-10">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary-soft text-primary-dark text-xs font-extrabold uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-gelora-maroon"></span>
+            <span>Mengenal Wilayah Kami</span>
+          </div>
+
+          <h2 class="swash-section text-3xl sm:text-4xl text-primary-dark leading-snug">
+            {pengaturan.sambutan_judul}
+          </h2>
+
+          <p class="text-slate-700 leading-relaxed text-base">
+            {pengaturan.sambutan_isi}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-2 relative z-10">
           <a href="/profil" class="btn-primary text-sm">
             Baca Profil Wilayah →
           </a>
@@ -108,34 +181,53 @@ const publikasiUtama = publikasiList.slice(0, 2);
         </div>
       </div>
 
-      <div class="lg:col-span-5">
-        <div class="rounded-2xl p-6 bg-primary-soft/70 border border-emerald-200 space-y-3">
-          <span class="inline-block px-2.5 py-0.5 rounded-md bg-white text-primary-dark text-xs font-bold border border-emerald-200">
-            🗺️ Peta Digital QGIS
-          </span>
-          <h3 class="font-heading font-bold text-xl text-slate-900">
-            {pengaturan.webgis?.judul || 'Peta Interaktif Padukuhan Tegalsari'}
-          </h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Jelajahi pemetaan pohon, tanaman, dan titik wilayah Padukuhan Tegalsari melalui peta interaktif WebGIS.
+      <!-- Kartu Lanskap Sawah Bukit Menoreh + Glass Orb Logo Kuda Lumping & Peta WebGIS -->
+      <div class="lg:col-span-5 relative rounded-[30px] overflow-hidden shadow-glass min-h-[340px] flex flex-col justify-between p-6 sm:p-8 text-white">
+        <img
+          src="/images/gelora/sawah-bukit-menoreh.jpg"
+          alt="Lembah Bukit Menoreh Girimulyo"
+          class="absolute inset-0 w-full h-full object-cover"
+          loading="lazy"
+        />
+        <div
+          class="absolute inset-0"
+          style="background: linear-gradient(165deg, rgba(28, 72, 92, 0.55) 0%, rgba(26, 66, 48, 0.82) 100%);"
+        ></div>
+
+        <!-- Gelembung Kaca 3D (Glass Orb) Persis Postingan Filosofi Logo @geloragirimulyo -->
+        <div class="relative z-10 flex items-center gap-4">
+          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full glass-orb p-3 shrink-0 flex items-center justify-center">
+            <img src="/images/gelora/logo-gelora-transparan.png" alt="Logo Gelora Girimulyo" class="w-full h-full object-contain drop-shadow" />
+          </div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-200">✦ Pemetaan Digital QGIS</span>
+            <h3 class="swash-section text-2xl text-white mt-0.5 leading-snug">
+              Peta Interaktif Wilayah
+            </h3>
+          </div>
+        </div>
+
+        <div class="relative z-10 glass-card rounded-2xl p-4 sm:p-5 text-slate-800 space-y-3 mt-6">
+          <p class="text-sm font-medium text-slate-700 leading-relaxed">
+            Telusuri sebaran pohon, vegetasi, dan titik potensi wilayah di Kecamatan Girimulyo melalui peta WebGIS interaktif.
           </p>
           <a href="/peta" class="btn-primary w-full text-sm">
-            Buka Peta Interaktif →
+            🗺️ Buka Peta WebGIS Sekarang →
           </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 4. SOROTAN WISATA UNGGULAN -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-6 reveal">
-    <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
+  <!-- 3. DAYA TARIK WISATA UNGGULAN (Kartu Foto Majalah Berlapis Gradasi) -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 reveal">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
       <div>
-        <span class="inline-block px-3 py-1 rounded-full bg-primary-soft text-primary-dark text-xs font-bold uppercase tracking-wider">
-          Wisata Unggulan
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white shadow-sm border border-emerald-100 text-primary-dark text-xs font-extrabold uppercase tracking-wider">
+          <span class="text-gelora-maroon">✦</span> Wisata Alam &amp; Edukasi
         </span>
-        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 mt-2">
-          Daya Tarik Alam &amp; Edukasi
+        <h2 class="swash-section text-3xl sm:text-4xl text-slate-900 mt-2">
+          Jelajahi Pesona Alam
         </h2>
       </div>
       <a href="/wisata" class="btn-outline text-sm">Lihat Semua Wisata →</a>
@@ -143,22 +235,26 @@ const publikasiUtama = publikasiList.slice(0, 2);
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
       {wisataUnggulan.map((w) => (
-        <article class="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-card hover:shadow-md transition-all flex flex-col">
-          <a href={`/wisata/${w.slug}`} class="block relative">
-            <img src={w.foto_sampul} alt={w.nama} class="w-full h-44 object-cover" loading="lazy" />
-            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-primary-dark text-xs font-bold shadow-sm">
+        <article class="group editorial-card rounded-[26px] overflow-hidden flex flex-col">
+          <a href={`/wisata/${w.slug}`} class="block relative h-56 overflow-hidden">
+            <img
+              src={w.foto_sampul}
+              alt={w.nama}
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-900/15 to-transparent"></div>
+            <span class="absolute top-3.5 left-3.5 px-3.5 py-1 rounded-full glass-pill text-primary-dark text-xs font-extrabold">
               {w.kategori}
             </span>
+            <h3 class="absolute bottom-3.5 left-4 right-4 font-heading font-extrabold text-lg text-white leading-snug drop-shadow">
+              {w.nama}
+            </h3>
           </a>
           <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-            <div>
-              <h3 class="font-heading font-bold text-lg text-slate-900 leading-snug">
-                <a href={`/wisata/${w.slug}`} class="hover:text-primary">{w.nama}</a>
-              </h3>
-              <p class="text-sm text-slate-600 mt-2 line-clamp-3">{w.ringkasan}</p>
-            </div>
-            <a href={`/wisata/${w.slug}`} class="inline-flex items-center gap-1 text-sm font-bold text-primary hover:text-primary-dark">
-              <span>Lihat Detail</span>
+            <p class="text-sm text-slate-600 line-clamp-3 leading-relaxed">{w.ringkasan}</p>
+            <a href={`/wisata/${w.slug}`} class="inline-flex items-center gap-1.5 text-sm font-extrabold text-primary hover:text-gelora-maroon transition">
+              <span>Selengkapnya</span>
               <span aria-hidden="true">→</span>
             </a>
           </div>
@@ -167,50 +263,70 @@ const publikasiUtama = publikasiList.slice(0, 2);
     </div>
   </section>
 
-  <!-- 5. KATALOG TANAMAN & HASIL BUMI LOKAL -->
-  <section class="bg-stone-100/70 border-y border-stone-200 py-14 mt-12 reveal">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+  <!-- 4. BENTANG LANSKAP PERSAWAHAN KULON PROGO: KATALOG FLORA & HASIL BUMI (Bukan Blok Abu-Abu!) -->
+  <section class="relative overflow-hidden py-20 my-6 reveal">
+    <!-- Foto Asli Persawahan & Perbukitan Kulon Progo Sebagai Kanvas Atmosferik -->
+    <img
+      src="/images/gelora/persawahan-kulonprogo.jpg"
+      alt=""
+      aria-hidden="true"
+      class="absolute inset-0 w-full h-full object-cover object-center"
+      loading="lazy"
+    />
+    <!-- Kabut Lembut Menyatu Halus di Atas & Bawah Tanpa Garis Potong -->
+    <div
+      class="absolute inset-0"
+      style="background: linear-gradient(180deg, rgba(243, 247, 246, 1) 0%, rgba(226, 238, 231, 0.84) 18%, rgba(218, 233, 224, 0.82) 82%, rgba(243, 247, 246, 1) 100%);"
+    ></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 space-y-16">
+      <!-- Katalog Tanaman Lokal & TOGA -->
       <div>
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
           <div>
-            <span class="inline-block px-3 py-1 rounded-full bg-primary-soft text-primary-dark text-xs font-bold uppercase tracking-wider">
-              Rujukan Edukasi Flora
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full glass-pill text-primary-dark text-xs font-extrabold uppercase tracking-wider">
+              🌿 Biodiversity &amp; Edukasi TOGA
             </span>
-            <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 mt-2">
-              Koleksi TOGA, Anggrek, &amp; Tanaman Kebun
+            <h2 class="swash-section text-3xl sm:text-4xl text-primary-dark mt-2">
+              Koleksi Tanaman &amp; Anggrek
             </h2>
           </div>
-          <a href="/tanaman" class="btn-primary text-sm">Lihat Semua Tanaman →</a>
+          <a href="/tanaman" class="btn-primary text-sm">Buka Katalog Tanaman →</a>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {tanamanSorotan.map((t) => (
-            <a href={`/tanaman/${t.slug}`} class="bg-white rounded-2xl p-4 border border-stone-200 hover:border-primary shadow-sm transition flex flex-col justify-between">
+            <a href={`/tanaman/${t.slug}`} class="group glass-card rounded-[24px] p-4 hover:-translate-y-1 transition-all flex flex-col justify-between">
               <div>
-                <div class="relative rounded-xl overflow-hidden mb-3">
-                  <img src={t.foto_utama} alt={t.nama_lokal} class="w-full h-36 object-cover" loading="lazy" />
-                  <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full bg-white/95 text-primary-dark text-xs font-bold">
+                <div class="relative rounded-2xl overflow-hidden mb-3.5 h-40">
+                  <img src={t.foto_utama} alt={t.nama_lokal} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 to-transparent"></div>
+                  <span class="absolute top-2.5 left-2.5 px-3 py-0.5 rounded-full glass-pill text-primary-dark text-xs font-extrabold">
                     {t.kategori}
                   </span>
                 </div>
-                <h3 class="font-heading font-bold text-base text-slate-900">{t.nama_lokal}</h3>
-                <p class="text-xs italic text-slate-500">{t.nama_ilmiah}</p>
-                <p class="text-sm text-slate-600 mt-2 line-clamp-2">{t.manfaat_utama}</p>
+                <h3 class="font-heading font-extrabold text-lg text-slate-900 group-hover:text-primary transition">{t.nama_lokal}</h3>
+                <p class="text-xs italic font-semibold text-gelora-moss">{t.nama_ilmiah}</p>
+                <p class="text-sm text-slate-700 mt-2 line-clamp-2 leading-relaxed">{t.manfaat_utama}</p>
               </div>
-              <span class="text-xs font-bold text-primary mt-3 inline-block">Baca Manfaat &amp; Rujukan →</span>
+              <span class="text-xs font-extrabold text-primary mt-3.5 inline-flex items-center gap-1">
+                <span>Baca Manfaat &amp; Rujukan</span>
+                <span>→</span>
+              </span>
             </a>
           ))}
         </div>
       </div>
 
+      <!-- Hasil Bumi & Agrikultur Lokal -->
       <div>
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
           <div>
-            <span class="inline-block px-3 py-1 rounded-full bg-primary-soft text-primary-dark text-xs font-bold uppercase tracking-wider">
-              Potensi Kebun Warga
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full glass-pill text-slate-800 text-xs font-extrabold uppercase tracking-wider">
+              🌾 Agrikultur &amp; Potensi Kebun
             </span>
-            <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 mt-2">
-              Hasil Bumi &amp; Tanaman Lokal Tegalsari
+            <h2 class="swash-section text-3xl sm:text-4xl text-primary-dark mt-2">
+              Hasil Bumi Masyarakat
             </h2>
           </div>
           <a href="/hasil-bumi" class="btn-outline text-sm">Lihat Semua Hasil Bumi →</a>
@@ -218,19 +334,21 @@ const publikasiUtama = publikasiList.slice(0, 2);
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           {hasilBumiSorotan.map((item) => (
-            <div class="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm flex flex-col">
-              <img src={item.foto} alt={item.nama} class="w-full h-40 object-cover" loading="lazy" />
+            <div class="group glass-card rounded-[26px] overflow-hidden flex flex-col">
+              <div class="relative h-44 overflow-hidden">
+                <img src={item.foto} alt={item.nama} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full glass-pill text-primary-dark text-xs font-extrabold">
+                  {item.kategori}
+                </span>
+              </div>
               <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
                 <div>
-                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-primary-soft text-primary-dark text-xs font-bold">
-                    {item.kategori}
-                  </span>
-                  <h3 class="font-heading font-bold text-lg text-slate-900 mt-1.5">{item.nama}</h3>
-                  <p class="text-sm text-slate-600 mt-1">{item.ringkasan}</p>
+                  <h3 class="font-heading font-extrabold text-lg text-slate-900">{item.nama}</h3>
+                  <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">{item.ringkasan}</p>
                 </div>
-                <div class="pt-2 border-t border-stone-100 flex items-center justify-between text-xs font-semibold text-primary-dark">
+                <div class="pt-3 border-t border-slate-900/10 flex items-center justify-between text-xs font-bold text-primary-dark">
                   <span>🌱 {item.musim_panen}</span>
-                  <a href="/hasil-bumi" class="font-bold hover:underline">Detail →</a>
+                  <a href="/hasil-bumi" class="text-gelora-maroon font-extrabold hover:underline">Detail →</a>
                 </div>
               </div>
             </div>
@@ -240,15 +358,15 @@ const publikasiUtama = publikasiList.slice(0, 2);
     </div>
   </section>
 
-  <!-- 6. HOMESTAY UNGGULAN WARGA -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 reveal">
-    <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
+  <!-- 5. HOMESTAY WARGA ASRI -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 reveal">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
       <div>
-        <span class="inline-block px-3 py-1 rounded-full bg-primary-soft text-primary-dark text-xs font-bold uppercase tracking-wider">
-          Menginap di Desa
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white shadow-sm border border-emerald-100 text-primary-dark text-xs font-extrabold uppercase tracking-wider">
+          🏡 Akomodasi Warga
         </span>
-        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 mt-2">
-          Homestay Nyaman Milik Warga
+        <h2 class="swash-section text-3xl sm:text-4xl text-slate-900 mt-2">
+          Menginap di Lereng Menoreh
         </h2>
       </div>
       <a href="/homestay" class="btn-outline text-sm">Lihat Semua Homestay →</a>
@@ -256,25 +374,26 @@ const publikasiUtama = publikasiList.slice(0, 2);
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       {homestayUnggulan.map((h) => (
-        <article class="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-card hover:shadow-md transition flex flex-col">
-          <a href={`/homestay/${h.slug}`} class="block relative">
-            <img src={h.foto_sampul} alt={h.nama} class="w-full h-48 object-cover" loading="lazy" />
-            <span class="absolute bottom-3 left-3 px-3 py-1 rounded-xl bg-slate-900/85 text-white text-sm font-bold">
+        <article class="group editorial-card rounded-[28px] overflow-hidden flex flex-col">
+          <a href={`/homestay/${h.slug}`} class="block relative h-52 overflow-hidden">
+            <img src={h.foto_sampul} alt={h.nama} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></div>
+            <span class="absolute bottom-3.5 left-3.5 px-3.5 py-1.5 rounded-full glass-pill text-slate-900 text-xs font-extrabold">
               Mulai {formatRupiah(h.harga_per_malam)} / malam
             </span>
           </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
             <div>
-              <h3 class="font-heading font-bold text-lg text-slate-900">
+              <h3 class="font-heading font-extrabold text-lg text-slate-900">
                 <a href={`/homestay/${h.slug}`} class="hover:text-primary">{h.nama}</a>
               </h3>
-              <p class="text-xs font-medium text-slate-500 mt-0.5">
+              <p class="text-xs font-semibold text-gelora-moss mt-1">
                 {h.jumlah_kamar} Kamar · Kapasitas hingga {h.kapasitas} Tamu
               </p>
-              <p class="text-sm text-slate-600 mt-2 line-clamp-2">{h.ringkasan}</p>
+              <p class="text-sm text-slate-600 mt-2.5 line-clamp-2 leading-relaxed">{h.ringkasan}</p>
             </div>
             <a href={`/homestay/${h.slug}`} class="btn-primary w-full text-sm">
-              Detail &amp; Pesan via WhatsApp
+              Detail &amp; Reservasi WhatsApp
             </a>
           </div>
         </article>
@@ -282,30 +401,30 @@ const publikasiUtama = publikasiList.slice(0, 2);
     </div>
   </section>
 
-  <!-- 7. BERITA TERBARU & PUBLIKASI -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-4 reveal">
+  <!-- 6. KABAR KEGIATAN & PUBLIKASI MAJALAH DIGITAL -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 reveal">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
       <div class="lg:col-span-8">
-        <div class="flex items-end justify-between gap-4 mb-5">
+        <div class="flex items-end justify-between gap-4 mb-6">
           <div>
-            <span class="inline-block px-3 py-1 rounded-full bg-primary-soft text-primary-dark text-xs font-bold uppercase">
-              Kabar Warga
-            </span>
-            <h2 class="font-heading font-extrabold text-2xl text-slate-900 mt-1.5">Berita Kegiatan Terbaru</h2>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-gelora-maroon">✦ Kabar Masyarakat</span>
+            <h2 class="swash-section text-3xl text-slate-900 mt-1">Berita Kegiatan Terbaru</h2>
           </div>
-          <a href="/berita" class="text-sm font-bold text-primary hover:underline">Semua Berita →</a>
+          <a href="/berita" class="text-sm font-extrabold text-primary hover:underline">Semua Berita →</a>
         </div>
 
         <div class="space-y-4">
           {beritaTerbaru.map((b) => (
-            <article class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm hover:border-primary transition flex flex-col sm:flex-row gap-4 items-center">
-              <img src={b.foto_sampul} alt={b.judul} class="w-full sm:w-40 h-36 sm:h-28 object-cover rounded-xl shrink-0" loading="lazy" />
+            <article class="group editorial-card rounded-[24px] p-4 flex flex-col sm:flex-row gap-5 items-center">
+              <a href={`/berita/${b.slug}`} class="w-full sm:w-44 h-40 sm:h-32 rounded-2xl overflow-hidden shrink-0 block">
+                <img src={b.foto_sampul} alt={b.judul} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+              </a>
               <div class="flex-1">
-                <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-primary-dark">
-                  <span class="px-2.5 py-0.5 rounded-full bg-primary-soft">{b.kategori}</span>
+                <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+                  <span class="px-3 py-0.5 rounded-full bg-primary-soft text-primary-dark">{b.kategori}</span>
                   <span class="text-slate-500">{formatTanggal(b.tanggal)}</span>
                 </div>
-                <h3 class="font-heading font-bold text-base sm:text-lg text-slate-900 mt-1">
+                <h3 class="font-heading font-extrabold text-base sm:text-lg text-slate-900 mt-1.5 leading-snug">
                   <a href={`/berita/${b.slug}`} class="hover:text-primary">{b.judul}</a>
                 </h3>
                 <p class="text-sm text-slate-600 mt-1 line-clamp-2">{b.ringkasan}</p>
@@ -316,26 +435,24 @@ const publikasiUtama = publikasiList.slice(0, 2);
       </div>
 
       <div class="lg:col-span-4">
-        <div class="mb-5">
-          <span class="inline-block px-3 py-1 rounded-full bg-primary-soft text-primary-dark text-xs font-bold uppercase">
-            Bacaan Digital
-          </span>
-          <h2 class="font-heading font-extrabold text-2xl text-slate-900 mt-1.5">Publikasi &amp; Flipbook</h2>
+        <div class="mb-6">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-primary">✦ Bacaan Digital</span>
+          <h2 class="swash-section text-3xl text-slate-900 mt-1">Guidebook &amp; Flipbook</h2>
         </div>
 
         <div class="space-y-4">
           {publikasiUtama.map((pub) => (
-            <a href={`/publikasi/${pub.slug}`} class="block bg-white rounded-2xl p-4 border border-stone-200 hover:border-primary shadow-sm transition">
+            <a href={`/publikasi/${pub.slug}`} class="block editorial-card rounded-[24px] p-4">
               <div class="flex gap-4 items-center">
-                <img src={pub.sampul} alt={pub.judul} class="w-20 h-28 object-cover rounded-xl border border-stone-200 shrink-0" loading="lazy" />
+                <img src={pub.sampul} alt={pub.judul} class="w-20 h-28 object-cover rounded-xl border border-stone-200 shadow-sm shrink-0" loading="lazy" />
                 <div>
-                  <span class="px-2.5 py-0.5 rounded-full bg-primary-soft text-primary-dark text-xs font-bold">
+                  <span class="px-2.5 py-0.5 rounded-full bg-amber-100/80 text-amber-950 text-xs font-extrabold">
                     {pub.jenis}
                   </span>
                   <h3 class="font-heading font-bold text-sm sm:text-base text-slate-900 mt-1.5 leading-snug">
                     {pub.judul}
                   </h3>
-                  <p class="text-xs text-primary font-bold mt-2">Baca / Unduh PDF →</p>
+                  <p class="text-xs text-primary font-extrabold mt-2">Buka Majalah Flipbook →</p>
                 </div>
               </div>
             </a>
@@ -345,24 +462,38 @@ const publikasiUtama = publikasiList.slice(0, 2);
     </div>
   </section>
 
-  <!-- 8. CUPLIKAN GALERI -->
+  <!-- 7. MOSAIK GALERI FOTO BENTO-GRID (Bergaya Editorial Majalah, Bukan Kotak Kecil Kaku!) -->
   <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 reveal">
-    <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
       <div>
-        <span class="inline-block px-3 py-1 rounded-full bg-primary-soft text-primary-dark text-xs font-bold uppercase">
-          Dokumentasi
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white shadow-sm border border-emerald-100 text-primary-dark text-xs font-extrabold uppercase tracking-wider">
+          📸 Potret Lanskap Girimulyo
         </span>
-        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 mt-1.5">Galeri Padukuhan Tegalsari</h2>
+        <h2 class="swash-section text-3xl sm:text-4xl text-slate-900 mt-2">Galeri Alam &amp; Pedesaan</h2>
       </div>
       <a href="/galeri" class="btn-outline text-sm">Buka Galeri Penuh →</a>
     </div>
 
-    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
-      {fotoPilihan.map((f) => (
-        <a href="/galeri" class="group relative rounded-2xl overflow-hidden border border-stone-200 aspect-[4/3] bg-white">
-          <img src={f.file} alt={f.alt || f.judul} class="w-full h-full object-cover group-hover:scale-105 transition-transform" loading="lazy" />
-          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 to-transparent p-2.5">
-            <div class="text-xs font-medium text-white line-clamp-1">{f.judul}</div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-[210px]">
+      {fotoPilihan.map((f, idx) => (
+        <a
+          href="/galeri"
+          class={`group relative rounded-[26px] overflow-hidden shadow-card ${
+            idx === 0 ? 'sm:col-span-2 sm:row-span-2' : idx === 3 ? 'lg:col-span-2' : ''
+          }`}
+        >
+          <img
+            src={f.file}
+            alt={f.alt || f.judul}
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            loading="lazy"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/15 to-transparent"></div>
+          <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full glass-pill text-slate-900 text-xs font-extrabold">
+            {f.kategori}
+          </span>
+          <div class="absolute inset-x-4 bottom-4">
+            <div class="font-heading font-bold text-sm sm:text-base text-white drop-shadow line-clamp-2">{f.judul}</div>
           </div>
         </a>
       ))}

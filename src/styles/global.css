@@ -1,33 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  /* Palet Baru: Teduh, Alami, Sejuk di Mata, & Ramah Lansia */
-  --color-primary: #1F6343;       /* Hijau Daun Teduh (kontras teks putih 7.3:1 - WCAG AAA) */
-  --color-primary-dark: #164A31;  /* Hijau Hutan Tua (kontras 10.1:1) */
-  --color-primary-deep: #123C28;  /* Hijau Gelap Tegas */
-  --color-primary-soft: #EAF3EE;  /* Latar Sage Lembut */
-  --color-secondary: #2D6A4F;     /* Hijau Kebun */
-  --color-secondary-dark: #1B4332;/* Hijau Tua */
-  --color-secondary-soft: #E6F2EC;/* Latar Hijau Sejuk */
-  --color-accent: #E7F0EA;        /* Lencana Sage Teduh (menggantikan kuning stabilo) */
-  --color-accent-soft: #F3F6F4;   /* Latar Netral Sejuk */
-  --color-bg: #F7F9F7;            /* Putih Gading Sejuk - tidak menyilaukan mata */
-  --color-text: #1E293B;          /* Abu Gelap Lembut - nyaman dibaca lama */
-  --color-muted: #475569;         /* Teks Sekunder Jelas */
+  /* Identitas Resmi KKN-PPM UGM Gelora Girimulyo */
+  --gelora-maroon: #8C1C38;
+  --gelora-sage: #90AE94;
+  --gelora-moss: #767551;
+  --gelora-gold: #DFAF5D;
+  --gelora-sky: #79B8DE;
+
+  /* Token UI yang Teduh, Editorial, & Tetap Nyaman Dibaca Segala Usia */
+  --color-primary: #215746;       /* Emerald-Teal Menoreh (kontras putih > 8:1 WCAG AAA) */
+  --color-primary-dark: #173F32;  /* Hutan Gelap */
+  --color-primary-deep: #112F25;
+  --color-primary-soft: #E5F0EC;  /* Kabut Hijau-Biru Sejuk */
+  --color-secondary: #767551;     /* Lumut Menoreh (Olive Moss) */
+  --color-secondary-dark: #57563A;
+  --color-secondary-soft: #EFEFDE;
+  --color-accent: #E7F2F8;        /* Kabut Langit Biru Muda */
+  --color-accent-soft: #F3F8FB;
+  --color-bg: #F3F7F6;            /* Kanvas Kabut Pagi Sejuk */
+  --color-text: #1E293B;
+  --color-muted: #475569;
 }
 
 html {
   scroll-behavior: smooth;
   background-color: var(--color-bg);
   color: var(--color-text);
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-size: 16.5px; /* Sedikit lebih lega agar ramah pembaca lansia */
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16.5px;
 }
 
 body {
+  /* Latar belakang atmosferik lembut (bukan blok warna kaku) */
   background-color: var(--color-bg);
+  background-image:
+    radial-gradient(at 0% 0%, rgba(121, 184, 222, 0.16) 0px, transparent 48%),
+    radial-gradient(at 100% 18%, rgba(144, 174, 148, 0.18) 0px, transparent 50%),
+    radial-gradient(at 50% 85%, rgba(223, 175, 93, 0.11) 0px, transparent 55%);
+  background-attachment: fixed;
   color: var(--color-text);
   overflow-x: hidden;
   min-height: 100vh;
@@ -35,58 +50,137 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  letter-spacing: -0.01em;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.015em;
   color: #0F172A;
 }
 
-/* Indikator fokus jelas untuk aksesibilitas */
+/* Tipografi Display Swash khas Postingan @geloragirimulyo */
+.swash-hero {
+  font-family: 'Berkshire Swash', Georgia, serif;
+  letter-spacing: 0.01em;
+  color: #FFFFFF;
+  -webkit-text-stroke: 1.2px rgba(24, 68, 92, 0.55);
+  text-shadow:
+    0 3px 0 rgba(24, 68, 92, 0.65),
+    0 10px 28px rgba(14, 38, 52, 0.38);
+}
+
+.swash-section {
+  font-family: 'Berkshire Swash', Georgia, serif;
+  letter-spacing: 0.01em;
+}
+
+/* Kartu Frosted Glassmorphism khas @geloragirimulyo */
+.glass-card {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 20px 48px -15px rgba(20, 56, 72, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.glass-card-dark {
+  background: rgba(18, 44, 42, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255, 255, 255, 0.32);
+  box-shadow: 0 18px 42px -12px rgba(8, 24, 24, 0.35);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 24px -6px rgba(18, 52, 68, 0.18);
+}
+
+/* Gelembung Kaca 3D (Glass Orb) Pembingkai Logo Kuda Lumping Gelora Girimulyo */
+.glass-orb {
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.28) 26%, rgba(255, 255, 255, 0.14) 68%, rgba(255, 255, 255, 0.42) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 24px 50px -12px rgba(18, 48, 40, 0.28),
+    inset 0 4px 18px rgba(255, 255, 255, 0.85),
+    inset 0 -8px 20px rgba(121, 184, 222, 0.25);
+}
+
+/* Kartu Konten Editorial (halus, berlapis, tidak kaku) */
+.editorial-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 12px 32px -10px rgba(24, 58, 70, 0.10),
+    0 1px 3px rgba(24, 58, 70, 0.05);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.editorial-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 22px 44px -14px rgba(24, 58, 70, 0.18),
+    0 2px 6px rgba(24, 58, 70, 0.06);
+}
+
 :focus-visible {
   outline: 3px solid var(--color-primary);
   outline-offset: 2px;
-  border-radius: 8px;
+  border-radius: 10px;
 }
 
-/* Tombol nyaman disentuh (min 46px) dengan kontras tenang */
+/* Tombol Bernuansa Alami & Elegan */
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl font-semibold text-white transition-all duration-200 shadow-sm;
-  background-color: var(--color-primary);
+  @apply inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-full font-bold text-white transition-all duration-200 shadow-md;
+  background: linear-gradient(135deg, #215746 0%, #2E6F59 100%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
 }
 .btn-primary:hover {
-  background-color: var(--color-primary-dark);
+  background: linear-gradient(135deg, #173F32 0%, #215746 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -8px rgba(23, 63, 50, 0.45);
 }
 
 .btn-dark-orange {
-  @apply inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl font-semibold text-white transition-all duration-200 shadow-sm;
-  background-color: var(--color-primary-dark);
+  @apply inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-full font-bold text-white transition-all duration-200 shadow-md;
+  background: linear-gradient(135deg, #8C1C38 0%, #A62646 100%);
 }
 .btn-dark-orange:hover {
-  background-color: var(--color-primary-deep);
+  background: linear-gradient(135deg, #6E142B 0%, #8C1C38 100%);
+  transform: translateY(-1px);
 }
 
 .btn-wa {
-  @apply inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl font-semibold text-white transition-all duration-200 shadow-sm;
-  background-color: #1F6E4A;
+  @apply inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-full font-bold text-white transition-all duration-200 shadow-md;
+  background: linear-gradient(135deg, #1E6B4B 0%, #29855E 100%);
 }
 .btn-wa:hover {
-  background-color: #165337;
+  background: linear-gradient(135deg, #155238 0%, #1E6B4B 100%);
+  transform: translateY(-1px);
 }
 
 .btn-outline {
-  @apply inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl font-semibold bg-white transition-all duration-200 border;
-  border-color: #CBD5CE;
+  @apply inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-full font-bold transition-all duration-200;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(33, 87, 70, 0.25);
   color: var(--color-primary-dark);
 }
 .btn-outline:hover {
   border-color: var(--color-primary);
-  background-color: var(--color-primary-soft);
+  background: #FFFFFF;
+  transform: translateY(-1px);
 }
 
-/* Animasi masuk halus & tenang */
+/* Animasi Masuk Halus */
 .reveal {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 450ms ease-out, transform 450ms ease-out;
+  transform: translateY(16px);
+  transition: opacity 480ms ease-out, transform 480ms ease-out;
 }
 .reveal.is-visible {
   opacity: 1;
@@ -108,5 +202,5 @@ noscript .reveal {
 
 @media print {
   .no-print { display: none !important; }
-  body { background: #FFFFFF !important; color: #000000 !important; }
+  body { background: #FFFFFF !important; background-image: none !important; color: #000000 !important; }
 }

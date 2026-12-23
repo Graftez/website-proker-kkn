@@ -1,36 +1,31 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import wisataList from '../../data/wisata.json';
 
 const kategoriSet = ['Semua', ...Array.from(new Set(wisataList.map((w) => w.kategori).filter(Boolean)))];
 ---
 
 <BaseLayout title="Daya Tarik Wisata" description="Daftar objek wisata alam, edukasi TOGA, konservasi anggrek, birdwatching, dan agrowisata petik salak di Padukuhan Tegalsari.">
-  <section class="bg-gradient-to-r from-emerald-50/80 via-stone-50 to-white border-b border-stone-200 py-10 sm:py-14">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <span class="inline-block px-3 py-1 rounded-full bg-primary-soft text-primary-dark text-xs font-extrabold uppercase border border-emerald-200">
-        Jelajah Wisata
-      </span>
-      <h1 class="font-heading font-extrabold text-3xl sm:text-4xl text-gray-950 mt-2">
-        Daya Tarik Wisata Padukuhan Tegalsari
-      </h1>
-      <p class="text-gray-700 mt-2 max-w-3xl text-base sm:text-lg">
-        Nikmati wisata edukasi Tanaman Obat Keluarga (TOGA), keanggunan bunga anggrek, pengamatan burung liar pagi hari, hingga memetik salak langsung di kebun warga.
-      </p>
-    </div>
-  </section>
+  <PageHeader
+    badge="Pariwisata Berkelanjutan · Girimulyo"
+    title="Daya Tarik Wisata"
+    subtitle="Nikmati keteduhan kebun Tanaman Obat Keluarga (TOGA), pesona bunga anggrek, pengamatan burung liar pagi hari, hingga agrowisata kebun warga di lereng Menoreh."
+    bgImage="/images/gelora/menoreh.jpg"
+    variant="sky"
+  />
 
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
-    <!-- Filter Kategori Tanpa Reload (FR-W02) -->
-    <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter Kategori Wisata">
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-20 pb-12 space-y-8">
+    <!-- Filter Kategori dalam Bar Kaca -->
+    <div class="glass-card rounded-full p-2 inline-flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter Kategori Wisata">
       {kategoriSet.map((kat, idx) => (
         <button
           type="button"
           data-filter={kat}
-          class={`wisata-filter-btn min-h-[44px] px-4 py-2 rounded-xl text-sm font-extrabold border-2 transition ${
+          class={`wisata-filter-btn min-h-[42px] px-5 py-2 rounded-full text-sm font-bold transition ${
             idx === 0
-              ? 'bg-primary text-white border-primary shadow-sm'
-              : 'bg-white text-gray-800 border-stone-200 hover:bg-stone-50'
+              ? 'bg-primary text-white shadow-sm'
+              : 'text-slate-700 hover:bg-white/80'
           }`}
         >
           {kat}
@@ -38,35 +33,36 @@ const kategoriSet = ['Semua', ...Array.from(new Set(wisataList.map((w) => w.kate
       ))}
     </div>
 
-    <!-- Grid Kartu Wisata (FR-W01) -->
-    <div id="wisata-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <!-- Grid Kartu Wisata Editorial -->
+    <div id="wisata-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
       {wisataList.map((w) => (
         <article
           data-kategori={w.kategori}
-          class="wisata-card bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-card hover:shadow-warm transition flex flex-col"
+          class="wisata-card group editorial-card rounded-[28px] overflow-hidden flex flex-col"
         >
-          <a href={`/wisata/${w.slug}`} class="block relative">
-            <img src={w.foto_sampul} alt={w.nama} class="w-full h-52 object-cover" loading="lazy" />
-            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-primary-soft text-primary-dark text-xs font-extrabold shadow">
+          <a href={`/wisata/${w.slug}`} class="block relative h-56 overflow-hidden">
+            <img src={w.foto_sampul} alt={w.nama} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></div>
+            <span class="absolute top-3.5 left-3.5 px-3.5 py-1 rounded-full glass-pill text-primary-dark text-xs font-extrabold">
               {w.kategori}
             </span>
             {w.unggulan && (
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-gray-950/85 text-white text-xs font-bold">
-                ⭐ Unggulan
+              <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-slate-950/75 backdrop-blur text-amber-200 text-xs font-bold">
+                ✦ Unggulan
               </span>
             )}
           </a>
           <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
             <div>
-              <h2 class="font-heading font-extrabold text-xl text-gray-950">
-                <a href={`/wisata/${w.slug}`} class="hover:text-primary-dark">{w.nama}</a>
+              <h2 class="font-heading font-extrabold text-xl text-slate-900">
+                <a href={`/wisata/${w.slug}`} class="hover:text-primary">{w.nama}</a>
               </h2>
-              <p class="text-xs font-bold text-green-800 mt-1">🕒 {w.jam_operasional}</p>
-              <p class="text-sm text-gray-700 mt-2.5 leading-relaxed">{w.ringkasan}</p>
+              <p class="text-xs font-bold text-gelora-moss mt-1">🕒 {w.jam_operasional}</p>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">{w.ringkasan}</p>
             </div>
-            <div class="pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
+            <div class="pt-3 border-t border-slate-100">
               <a href={`/wisata/${w.slug}`} class="btn-primary w-full text-sm">
-                Lihat Detail &amp; Hubungi Pengelola
+                Lihat Detail &amp; Kontak Pengelola
               </a>
             </div>
           </div>
@@ -83,15 +79,12 @@ const kategoriSet = ['Semua', ...Array.from(new Set(wisataList.map((w) => w.kate
         btn.addEventListener('click', function () {
           var target = btn.getAttribute('data-filter');
           btns.forEach(function (b) {
-            b.className = 'wisata-filter-btn min-h-[44px] px-4 py-2 rounded-xl text-sm font-extrabold border-2 transition bg-white text-gray-800 border-stone-200 hover:bg-stone-50';
+            b.className = 'wisata-filter-btn min-h-[42px] px-5 py-2 rounded-full text-sm font-bold transition text-slate-700 hover:bg-white/80';
           });
-          btn.className = 'wisata-filter-btn min-h-[44px] px-4 py-2 rounded-xl text-sm font-extrabold border-2 transition bg-primary text-white border-primary shadow-sm';
+          btn.className = 'wisata-filter-btn min-h-[42px] px-5 py-2 rounded-full text-sm font-bold transition bg-primary text-white shadow-sm';
           cards.forEach(function (card) {
-            if (target === 'Semua' || card.getAttribute('data-kategori') === target) {
-              card.classList.remove('hidden');
-            } else {
-              card.classList.add('hidden');
-            }
+            if (target === 'Semua' || card.getAttribute('data-kategori') === target) card.classList.remove('hidden');
+            else card.classList.add('hidden');
           });
         });
       });

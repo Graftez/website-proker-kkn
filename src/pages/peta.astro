@@ -1,63 +1,47 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
 import pengaturan from '../data/pengaturan.json';
 
 const webgis = pengaturan.webgis || {
   url: 'https://tianova97-web.github.io/latihan-webgis-pohon/',
   judul: 'Peta Interaktif WebGIS Padukuhan Tegalsari',
-  penyusun: 'Tim Pemetaan QGIS KKN Tegalsari',
+  penyusun: 'Tim Pemetaan QGIS KKN-PPM UGM Gelora Girimulyo',
   status: 'Dalam tahap pemutakhiran data lapangan',
   deskripsi: 'Peta interaktif berbasis QGIS yang memuat pemetaan pohon, tanaman, dan titik wilayah Padukuhan Tegalsari.'
 };
 ---
 
 <BaseLayout title="Peta Interaktif (WebGIS)" description={webgis.deskripsi}>
-  <!-- Header Halaman Teduh -->
-  <section class="bg-gradient-to-b from-emerald-50/80 to-white border-b border-stone-200 py-8 sm:py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-      <div class="space-y-2">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="inline-block px-3 py-1 rounded-full bg-primary-soft text-primary-dark text-xs font-bold uppercase">
-            Pemetaan Wilayah (QGIS WebGIS)
-          </span>
-          {webgis.status && (
-            <span class="inline-block px-3 py-1 rounded-full bg-stone-100 text-slate-600 text-xs font-medium border border-stone-200">
-              Status: {webgis.status}
-            </span>
-          )}
-        </div>
-        <h1 class="font-heading font-extrabold text-2xl sm:text-4xl text-slate-900">
-          {webgis.judul}
-        </h1>
-        <p class="text-slate-600 max-w-3xl text-base leading-relaxed">
-          {webgis.deskripsi}
-        </p>
-      </div>
-
-      <div class="flex flex-wrap gap-2.5 shrink-0">
-        <button id="btn-webgis-fullscreen" type="button" class="btn-primary text-sm">
-          ⛶ Perbesar Layar Penuh
-        </button>
-        <a href={webgis.url} target="_blank" rel="noopener noreferrer" class="btn-outline text-sm">
-          ↗ Buka di Tab Baru
-        </a>
-      </div>
+  <PageHeader
+    badge="Pemetaan Digital Wilayah (QGIS)"
+    title="Peta Interaktif"
+    subtitle={webgis.deskripsi}
+    bgImage="/images/gelora/sawah-bukit-menoreh.jpg"
+    variant="sky"
+  >
+    <div class="flex flex-wrap justify-center gap-3 pt-2">
+      <button id="btn-webgis-fullscreen" type="button" class="btn-primary text-sm">
+        ⛶ Perbesar Layar Penuh
+      </button>
+      <a href={webgis.url} target="_blank" rel="noopener noreferrer" class="btn-outline text-sm">
+        ↗ Buka WebGIS di Tab Baru
+      </a>
     </div>
-  </section>
+  </PageHeader>
 
-  <!-- Wadah Utama Peta WebGIS Rekan -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
-    <section id="webgis-container" class="bg-white rounded-3xl p-3 sm:p-4 border border-stone-200 shadow-card space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2 px-2 pt-1 text-xs sm:text-sm text-slate-600">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-20 pb-12">
+    <section id="webgis-container" class="glass-card rounded-[30px] p-3 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-2 pt-1 text-xs sm:text-sm text-slate-700">
         <div>
-          <strong>Petunjuk:</strong> Gunakan tombol <strong>+ / −</strong> pada peta untuk memperbesar, dan klik titik objek pada peta untuk membaca detailnya.
+          <strong>Petunjuk:</strong> Gunakan tombol <strong>+ / −</strong> pada peta untuk memperbesar, dan klik titik objek pada peta untuk membaca keterangannya.
         </div>
-        <a href={pengaturan.link_maps} target="_blank" rel="noopener noreferrer" class="font-bold text-primary hover:underline">
+        <a href={pengaturan.link_maps} target="_blank" rel="noopener noreferrer" class="font-extrabold text-primary hover:underline">
           🧭 Rute Google Maps Menuju Tegalsari →
         </a>
       </div>
 
-      <div class="relative w-full h-[520px] sm:h-[640px] rounded-2xl overflow-hidden border border-stone-300 bg-stone-100">
+      <div class="relative w-full h-[540px] sm:h-[650px] rounded-2xl overflow-hidden border border-white shadow-inner bg-stone-100">
         <iframe
           id="webgis-iframe"
           src={webgis.url}
@@ -68,9 +52,9 @@ const webgis = pengaturan.webgis || {
         ></iframe>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 px-2 pb-1 text-xs text-slate-500">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-2 pb-1 text-xs text-slate-600">
         <span>Disusun oleh: <strong>{webgis.penyusun || 'Tim Pemetaan KKN'}</strong></span>
-        <span>Sumber Peta: <code class="bg-stone-100 px-1.5 py-0.5 rounded">{webgis.url}</code></span>
+        {webgis.status && <span class="px-2.5 py-0.5 rounded-full bg-white/80 font-semibold">Status: {webgis.status}</span>}
       </div>
     </section>
   </div>

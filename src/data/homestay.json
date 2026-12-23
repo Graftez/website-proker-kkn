@@ -11,10 +11,10 @@
     "kapasitas": 6,
     "ringkasan": "Rumah bergaya Jawa pedesaan yang sejuk dengan teras kayu luas menghadap kebun dan dekat Taman Edukasi TOGA.",
     "deskripsi": "Homestay Joglo Asri menghadirkan pengalaman menginap serasa pulang ke rumah kerabat di desa. Teras depan yang teduh dikelilingi tanaman hias dan anggrek menjadi tempat favorit tamu untuk menikmati udara pagi perbukitan sambil menyeruput seduhan jahe merah atau teh hangat.\n\nCocok bagi keluarga, peneliti, maupun mahasiswa studi lapangan yang membutuhkan suasana tenang dan akses jalan kaki 2 menit menuju Kebun TOGA Tegalsari.",
-    "foto_sampul": "/images/cards/homestay-joglo.svg",
+    "foto_sampul": "/images/gelora/crop-dusun-lereng.jpg",
     "galeri": [
-      "/images/cards/homestay-joglo.svg",
-      "/images/cards/wisata-toga.svg"
+      "/images/gelora/crop-dusun-lereng.jpg",
+      "/images/gelora/sawah-bukit-menoreh.jpg"
     ],
     "fasilitas": [
       "3 Kamar Tidur Bersih",
@@ -30,7 +30,10 @@
       "Tamu pasangan wajib menunjukkan identitas pasangan sah sesuai norma masyarakat pedesaan.",
       "Tidak merokok di dalam kamar tidur (area merokok tersedia di teras luar)."
     ],
-    "koordinat": { "lat": -7.7426, "lng": 110.1620 },
+    "koordinat": {
+      "lat": -7.7426,
+      "lng": 110.162
+    },
     "link_maps": "https://maps.google.com/?q=-7.7426,110.1620",
     "whatsapp_pemilik": "6281234567890"
   },
@@ -46,10 +49,10 @@
     "kapasitas": 4,
     "ringkasan": "Penginapan rumahan yang bersih dan asri dengan koleksi puluhan pot anggrek mekar di halaman depan.",
     "deskripsi": "Dikelola langsung oleh Ibu Ratna yang aktif di Kelompok Wanita Tani Tegalsari, homestay ini memiliki halaman pekarangan yang ditata apik dengan berbagai koleksi anggrek lokal dan tanaman bumbu dapur. Tamu juga dapat memesan masakan rumahan khas desa dari hasil kebun sendiri.",
-    "foto_sampul": "/images/cards/homestay-kebun.svg",
+    "foto_sampul": "/images/gelora/crop-jalan-sawah.jpg",
     "galeri": [
-      "/images/cards/homestay-kebun.svg",
-      "/images/cards/wisata-anggrek.svg"
+      "/images/gelora/crop-jalan-sawah.jpg",
+      "/images/gelora/sawah-bukit-menoreh.jpg"
     ],
     "fasilitas": [
       "2 Kamar Nyaman",
@@ -64,7 +67,10 @@
       "Mohon tidak memetik bunga anggrek di halaman tanpa izin pemilik.",
       "Menjaga kebersihan dan kesopanan di lingkungan padukuhan."
     ],
-    "koordinat": { "lat": -7.7422, "lng": 110.1631 },
+    "koordinat": {
+      "lat": -7.7422,
+      "lng": 110.1631
+    },
     "link_maps": "https://maps.google.com/?q=-7.7422,110.1631",
     "whatsapp_pemilik": "6281234567890"
   },
@@ -80,10 +86,10 @@
     "kapasitas": 5,
     "ringkasan": "Lokasi strategis di tepi atas padukuhan, pilihan favorit pengamat burung (birdwatcher) dan fotografer alam pagi.",
     "deskripsi": "Berada paling dekat dengan pintu masuk jalur pengamatan burung Bukit Tegalsari. Dari beranda rumah, tamu sudah dapat mendengar kicauan burung liar sejak matahari terbit sambil menikmati pemandangan kabut tipis perbukitan Purwosari.",
-    "foto_sampul": "/images/cards/homestay-bukit.svg",
+    "foto_sampul": "/images/gelora/crop-puncak-kabut.jpg",
     "galeri": [
-      "/images/cards/homestay-bukit.svg",
-      "/images/cards/wisata-birdwatching.svg"
+      "/images/gelora/crop-puncak-kabut.jpg",
+      "/images/gelora/sawah-bukit-menoreh.jpg"
     ],
     "fasilitas": [
       "2 Kamar Kapasitas Keluarga",
@@ -98,7 +104,10 @@
       "Dilarang membawa senapan angin, jaring, atau alat penangkap burung apa pun.",
       "Menjaga ketertiban lingkungan warga."
     ],
-    "koordinat": { "lat": -7.7412, "lng": 110.1614 },
+    "koordinat": {
+      "lat": -7.7412,
+      "lng": 110.1614
+    },
     "link_maps": "https://maps.google.com/?q=-7.7412,110.1614",
     "whatsapp_pemilik": "6281234567890"
   }

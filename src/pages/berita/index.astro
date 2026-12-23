@@ -1,9 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import beritaRaw from '../../data/berita.json';
 import { formatTanggal } from '../../utils/helpers.js';
 
-// Berita dengan draf = true tidak ditampilkan ke publik (DR-04)
 const beritaPublik = [...beritaRaw]
   .filter((b) => !b.draf)
   .sort((a, b) => new Date(b.tanggal).getTime() - new Date(a.tanggal).getTime());
@@ -12,31 +12,24 @@ const kategoriSet = ['Semua', ...Array.from(new Set(beritaPublik.map((b) => b.ka
 ---
 
 <BaseLayout title="Berita Kegiatan Warga" description="Kabar kegiatan masyarakat, pertanian, pelestarian alam, dan pengumuman Padukuhan Tegalsari, Purwosari.">
-  <section class="bg-gradient-to-r from-emerald-50/80 via-stone-50 to-white border-b border-stone-200 py-10 sm:py-14">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <span class="inline-block px-3 py-1 rounded-full bg-primary-soft text-primary-dark text-xs font-extrabold uppercase border border-emerald-200">
-        Kabar Padukuhan
-      </span>
-      <h1 class="font-heading font-extrabold text-3xl sm:text-4xl text-gray-950 mt-2">
-        Berita &amp; Kegiatan Masyarakat Tegalsari
-      </h1>
-      <p class="text-gray-700 mt-2 max-w-3xl text-base sm:text-lg">
-        Ikuti kabar terbaru gotong royong warga, musim panen hasil bumi, kegiatan wisata edukasi, dan pengumuman padukuhan.
-      </p>
-    </div>
-  </section>
+  <PageHeader
+    badge="Kabar Masyarakat · Girimulyo"
+    title="Berita Kegiatan"
+    subtitle="Ikuti kabar terbaru gotong royong warga, musim panen hasil bumi, pelestarian keanekaragaman hayati, serta kegiatan KKN di Padukuhan Tegalsari."
+    bgImage="/images/gelora/menoreh.jpg"
+    variant="sky"
+  />
 
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
-    <!-- Filter Kategori Berita (FR-B04) -->
-    <div class="flex flex-wrap gap-2">
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-20 pb-12 space-y-8">
+    <div class="glass-card rounded-full p-2 inline-flex flex-wrap gap-1.5">
       {kategoriSet.map((kat, idx) => (
         <button
           type="button"
           data-b-kat={kat}
-          class={`berita-filter-btn min-h-[44px] px-4 py-2 rounded-xl text-sm font-extrabold border-2 transition ${
+          class={`berita-filter-btn min-h-[42px] px-5 py-2 rounded-full text-sm font-bold transition ${
             idx === 0
-              ? 'bg-primary text-white border-primary'
-              : 'bg-white text-gray-800 border-stone-200 hover:bg-stone-50'
+              ? 'bg-primary text-white shadow-sm'
+              : 'text-slate-700 hover:bg-white/80'
           }`}
         >
           {kat}
@@ -44,30 +37,30 @@ const kategoriSet = ['Semua', ...Array.from(new Set(beritaPublik.map((b) => b.ka
       ))}
     </div>
 
-    <!-- Grid Berita + Paginasi 9 per halaman (FR-B01) -->
-    <div id="berita-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div id="berita-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
       {beritaPublik.map((b) => (
         <article
           data-kategori={b.kategori}
-          class="berita-card bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-card hover:shadow-warm transition flex flex-col"
+          class="berita-card group editorial-card rounded-[28px] overflow-hidden flex flex-col"
         >
-          <a href={`/berita/${b.slug}`} class="block relative">
-            <img src={b.foto_sampul} alt={b.judul} class="w-full h-48 object-cover" loading="lazy" />
-            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-primary-soft text-primary-dark text-xs font-extrabold shadow">
+          <a href={`/berita/${b.slug}`} class="block relative h-52 overflow-hidden">
+            <img src={b.foto_sampul} alt={b.judul} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
+            <span class="absolute top-3.5 left-3.5 px-3.5 py-1 rounded-full glass-pill text-primary-dark text-xs font-extrabold">
               {b.kategori}
             </span>
           </a>
           <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
             <div>
-              <div class="text-xs font-bold text-gray-500">
-                📅 {formatTanggal(b.tanggal)} · Oleh {b.penulis}
+              <div class="text-xs font-semibold text-slate-500">
+                📅 {formatTanggal(b.tanggal)} · {b.penulis}
               </div>
-              <h2 class="font-heading font-extrabold text-xl text-gray-950 mt-1.5 leading-snug">
-                <a href={`/berita/${b.slug}`} class="hover:text-primary-dark">{b.judul}</a>
+              <h2 class="font-heading font-extrabold text-xl text-slate-900 mt-1.5 leading-snug">
+                <a href={`/berita/${b.slug}`} class="hover:text-primary">{b.judul}</a>
               </h2>
-              <p class="text-sm text-gray-700 mt-2 line-clamp-3">{b.ringkasan}</p>
+              <p class="text-sm text-slate-600 mt-2 line-clamp-3 leading-relaxed">{b.ringkasan}</p>
             </div>
-            <a href={`/berita/${b.slug}`} class="text-sm font-extrabold text-primary-dark hover:underline">
+            <a href={`/berita/${b.slug}`} class="text-sm font-extrabold text-primary hover:text-gelora-maroon">
               Baca Selengkapnya →
             </a>
           </div>
@@ -75,7 +68,6 @@ const kategoriSet = ['Semua', ...Array.from(new Set(beritaPublik.map((b) => b.ka
       ))}
     </div>
 
-    <!-- Kontrol Paginasi bila > 9 berita -->
     <div id="berita-pagination" class="flex justify-center gap-2 pt-2"></div>
   </section>
 
@@ -110,8 +102,8 @@ const kategoriSet = ['Semua', ...Array.from(new Set(beritaPublik.map((b) => b.ka
                 b.type = 'button';
                 b.textContent = String(pageNum);
                 b.className = pageNum === currentPage
-                  ? 'w-11 h-11 rounded-xl font-extrabold bg-primary text-white border-2 border-primary'
-                  : 'w-11 h-11 rounded-xl font-bold bg-white text-gray-800 border border-stone-200';
+                  ? 'w-11 h-11 rounded-full font-extrabold bg-primary text-white shadow'
+                  : 'w-11 h-11 rounded-full font-bold glass-pill text-slate-800';
                 b.addEventListener('click', function () {
                   currentPage = pageNum;
                   render();
@@ -128,9 +120,9 @@ const kategoriSet = ['Semua', ...Array.from(new Set(beritaPublik.map((b) => b.ka
           currentKat = btn.getAttribute('data-b-kat') || 'Semua';
           currentPage = 1;
           btns.forEach(function (b) {
-            b.className = 'berita-filter-btn min-h-[44px] px-4 py-2 rounded-xl text-sm font-extrabold border-2 transition bg-white text-gray-800 border-stone-200 hover:bg-stone-50';
+            b.className = 'berita-filter-btn min-h-[42px] px-5 py-2 rounded-full text-sm font-bold transition text-slate-700 hover:bg-white/80';
           });
-          btn.className = 'berita-filter-btn min-h-[44px] px-4 py-2 rounded-xl text-sm font-extrabold border-2 transition bg-primary text-white border-primary';
+          btn.className = 'berita-filter-btn min-h-[42px] px-5 py-2 rounded-full text-sm font-bold transition bg-primary text-white shadow-sm';
           render();
         });
       });

@@ -7,18 +7,27 @@
     "unggulan": true,
     "ringkasan": "Jelajahi kebun Tanaman Obat Keluarga berlabel QR interaktif. Pelajari khasiat ilmiah rimpang dan daun herbal langsung dari kebunnya.",
     "deskripsi": "Taman Edukasi TOGA Padukuhan Tegalsari dirancang sebagai laboratorium alam terbuka yang menyenangkan bagi pelajar, keluarga, maupun pencinta herbal. Setiap bedeng tanaman dilengkapi papan QR Code yang ketika dipindai dengan kamera HP akan langsung menampilkan nama ilmiah, bagian yang dimanfaatkan, cara pengolahan sederhana, hingga sumber rujukan resmi Kementerian Kesehatan.\n\nPengunjung juga dapat beristirahat di Gazebo Edukasi sambil melihat denah interaktif kebun dan mengenal tradisi pemanfaatan empon-empon segar oleh warga setempat.",
-    "foto_sampul": "/images/cards/wisata-toga.svg",
+    "foto_sampul": "/images/gelora/crop-kanopi-hutan.jpg",
     "galeri": [
-      "/images/cards/wisata-toga.svg",
-      "/images/cards/tanaman-rimpang.svg",
-      "/images/cards/tanaman-daun.svg"
+      "/images/gelora/crop-kanopi-hutan.jpg",
+      "/images/gelora/menoreh.jpg",
+      "/images/gelora/persawahan-kulonprogo.jpg"
     ],
     "jam_operasional": "Setiap hari, 07.30 – 17.00 WIB",
     "harga": "Gratis / Donasi perawatan kebun (Paket edukasi kelompok: hubungi pengelola)",
-    "fasilitas": ["Label QR Edukasi", "Gazebo Istirahat", "Pemandu Warga", "Toilet Umum", "Area Parkir"],
+    "fasilitas": [
+      "Label QR Edukasi",
+      "Gazebo Istirahat",
+      "Pemandu Warga",
+      "Toilet Umum",
+      "Area Parkir"
+    ],
     "waktu_terbaik": "Pagi hari pukul 07.30 – 10.30 WIB saat udara segar dan pencahayaan foto terbaik.",
     "tips": "Bawa ponsel dengan baterai cukup untuk memindai QR di tiap bedeng tanaman, serta kenakan alas kaki yang nyaman untuk berjalan di jalur kebun.",
-    "koordinat": { "lat": -7.7421, "lng": 110.1622 },
+    "koordinat": {
+      "lat": -7.7421,
+      "lng": 110.1622
+    },
     "link_maps": "https://maps.google.com/?q=-7.7421,110.1622",
     "whatsapp_pengelola": "6281234567890",
     "nama_pengelola": "Kelompok Wanita Tani & Pokdarwis Tegalsari"
@@ -31,17 +40,26 @@
     "unggulan": true,
     "ringkasan": "Amati langsung aktivitas burung-burung liar di tajuk pepohonan hijau Tegalsari pada pagi hari yang berkabut sejuk.",
     "deskripsi": "Kombinasi kebun campuran, rumpun bambu, dan pepohonan besar yang masih terjaga di Padukuhan Tegalsari menciptakan koridor alami bagi beragam jenis burung liar. Warga menjaga kawasan ini bebas dari perburuan burung, sehingga burung-burung cukup jinak untuk diamati dari jalur setapak.\n\nBeberapa jenis burung yang kerap dijumpai antara lain Cekakak Jawa, Madu Sriganti, Kutilang, Cipoh Kacat, Takur Ungkut-ungkut, hingga Elang Ular Bido yang sesekali melintas di atas bukit.",
-    "foto_sampul": "/images/cards/wisata-birdwatching.svg",
+    "foto_sampul": "/images/gelora/crop-puncak-kabut.jpg",
     "galeri": [
-      "/images/cards/wisata-birdwatching.svg",
-      "/images/hero-tegalsari.svg"
+      "/images/gelora/crop-puncak-kabut.jpg",
+      "/images/gelora/menoreh.jpg",
+      "/images/gelora/persawahan-kulonprogo.jpg"
     ],
     "jam_operasional": "Pagi 05.30 – 09.30 WIB & Sore 15.30 – 17.30 WIB",
     "harga": "Hubungi pengelola untuk pendampingan jalur lokal",
-    "fasilitas": ["Jalur Setapak Alami", "Pemandu Lokal", "Titik Pantau Bukit", "Dekat Homestay"],
+    "fasilitas": [
+      "Jalur Setapak Alami",
+      "Pemandu Lokal",
+      "Titik Pantau Bukit",
+      "Dekat Homestay"
+    ],
     "waktu_terbaik": "Pukul 06.00 – 08.30 WIB di musim kemarau atau pagi cerah ketika burung aktif mencari makan.",
     "tips": "Gunakan pakaian berwarna kalem/alami (hijau tua, cokelat, krem), bawa teropong binokular atau kamera tele, dan jaga ketenangan suara selama pengamatan.",
-    "koordinat": { "lat": -7.7408, "lng": 110.1609 },
+    "koordinat": {
+      "lat": -7.7408,
+      "lng": 110.1609
+    },
     "link_maps": "https://maps.google.com/?q=-7.7408,110.1609",
     "whatsapp_pengelola": "6281234567890",
     "nama_pengelola": "Komunitas Pemandu Alam Tegalsari"
@@ -54,17 +72,26 @@
     "unggulan": true,
     "ringkasan": "Nikmati keanggunan anggrek bulan, anggrek merpati, dan anggrek spesies yang dirawat warga di rumah teduh dan pepohonan pekarangan.",
     "deskripsi": "Kelembapan alami perbukitan Purwosari membuat berbagai jenis anggrek epifit maupun terestrial tumbuh subur di Padukuhan Tegalsari. Warga tidak hanya menanam anggrek di Rumah Teduh (shade house) kebun bersama, tetapi juga menempelkannya secara alami di batang pohon halaman rumah.\n\nSetiap koleksi unggulan dilengkapi kode QR yang memuat informasi spesies, karakter bunga, musim mekar, serta panduan merawat anggrek tanpa merusak habitat aslinya.",
-    "foto_sampul": "/images/cards/wisata-anggrek.svg",
+    "foto_sampul": "/images/gelora/sawah-bukit-menoreh.jpg",
     "galeri": [
-      "/images/cards/wisata-anggrek.svg",
-      "/images/cards/homestay-kebun.svg"
+      "/images/gelora/sawah-bukit-menoreh.jpg",
+      "/images/gelora/menoreh.jpg",
+      "/images/gelora/persawahan-kulonprogo.jpg"
     ],
     "jam_operasional": "Setiap hari, 08.00 – 16.30 WIB",
     "harga": "Gratis melihat koleksi (Bibit hasil budidaya tersedia terbatas sesuai musim)",
-    "fasilitas": ["Rumah Teduh Anggrek", "Label QR Spesies", "Spot Foto Bunga", "Edukasi Perawatan"],
+    "fasilitas": [
+      "Rumah Teduh Anggrek",
+      "Label QR Spesies",
+      "Spot Foto Bunga",
+      "Edukasi Perawatan"
+    ],
     "waktu_terbaik": "Sepanjang tahun; puncak mekarnya beberapa spesies umumnya pada peralihan musim hujan ke kemarau.",
     "tips": "Jangan menyentuh kelopak bunga atau akar muda secara langsung agar bunga tidak cepat layu.",
-    "koordinat": { "lat": -7.7423, "lng": 110.1628 },
+    "koordinat": {
+      "lat": -7.7423,
+      "lng": 110.1628
+    },
     "link_maps": "https://maps.google.com/?q=-7.7423,110.1628",
     "whatsapp_pengelola": "6281234567890",
     "nama_pengelola": "Kelompok Pecinta Anggrek Tegalsari"
@@ -77,17 +104,26 @@
     "unggulan": true,
     "ringkasan": "Rasakan pengalaman memetik dan mencicipi buah salak segar nan renyah langsung dari rumpun kebun warga Tegalsari.",
     "deskripsi": "Rumpun salak merupakan salah satu tanaman hasil bumi kebanggaan warga Padukuhan Tegalsari. Di kebun agrowisata warga, pengunjung diajak mengenal cara penyerbukan bunga salak secara tradisional, memilih tandan buah yang matang sempurna, hingga memetik dan mencicipi manis-segarnya salak langsung di bawah keteduhan kebun.\n\nPengunjung juga bisa membawa pulang buah salak segar hasil panen langsung dari petani dengan harga bersahabat.",
-    "foto_sampul": "/images/cards/wisata-salak.svg",
+    "foto_sampul": "/images/gelora/crop-lembah-hijau.jpg",
     "galeri": [
-      "/images/cards/wisata-salak.svg",
-      "/images/cards/hasil-bumi.svg"
+      "/images/gelora/crop-lembah-hijau.jpg",
+      "/images/gelora/menoreh.jpg",
+      "/images/gelora/persawahan-kulonprogo.jpg"
     ],
     "jam_operasional": "08.00 – 16.00 WIB (Konfirmasi ketersediaan panen via WhatsApp)",
     "harga": "Tiket masuk kebun terjangkau + bayar buah salak sesuai timbangan petik",
-    "fasilitas": ["Pendamping Petani", "Alat Petik Aman", "Gazebo Kebun", "Beli Langsung Hasil Panen"],
+    "fasilitas": [
+      "Pendamping Petani",
+      "Alat Petik Aman",
+      "Gazebo Kebun",
+      "Beli Langsung Hasil Panen"
+    ],
     "waktu_terbaik": "Musim panen raya salak (sekitar November–Februari & Mei–Juli), meski buah sela tersedia hampir sepanjang tahun.",
     "tips": "Kenakan celana panjang dan sepatu tertutup karena pelepah pohon salak memiliki duri alami; ikuti arahan petani pendamping saat memetik.",
-    "koordinat": { "lat": -7.7434, "lng": 110.1636 },
+    "koordinat": {
+      "lat": -7.7434,
+      "lng": 110.1636
+    },
     "link_maps": "https://maps.google.com/?q=-7.7434,110.1636",
     "whatsapp_pengelola": "6281234567890",
     "nama_pengelola": "Kelompok Tani Salak Tegalsari"
