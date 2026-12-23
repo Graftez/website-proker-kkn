@@ -41,13 +41,13 @@ const kategoriSet = ['Semua', ...Array.from(new Set(wisataList.map((w) => w.kate
           class="wisata-card group editorial-card rounded-[28px] overflow-hidden flex flex-col"
         >
           <a href={`/wisata/${w.slug}`} class="block relative h-56 overflow-hidden">
-            <img src={w.foto_sampul} alt={w.nama} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            <img src={w.foto_sampul} alt={w.nama} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></div>
             <span class="absolute top-3.5 left-3.5 px-3.5 py-1 rounded-full glass-pill text-primary-dark text-xs font-extrabold">
               {w.kategori}
             </span>
             {w.unggulan && (
-              <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-slate-950/75 backdrop-blur text-amber-200 text-xs font-bold">
+              <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-slate-950/85 text-amber-200 text-xs font-bold">
                 ✦ Unggulan
               </span>
             )}

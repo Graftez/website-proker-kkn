@@ -29,13 +29,15 @@ const publikasiUtama = publikasiList.slice(0, 2);
     <img
       src={pengaturan.foto_hero}
       alt={`Bentang Alam ${pengaturan.nama_situs}, Girimulyo`}
-      class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]"
+      decoding="async"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover object-center"
     />
 
     <!-- Gradasi Atmosferik Langit Biru Girimulyo -> Kabut Bukit -> Menyatu Halus ke Kanvas Halaman -->
     <div
       class="absolute inset-0"
-      style="background: linear-gradient(180deg, rgba(92, 164, 216, 0.72) 0%, rgba(72, 134, 168, 0.46) 42%, rgba(44, 88, 72, 0.48) 74%, rgba(243, 247, 246, 1) 100%);"
+      style="background: linear-gradient(180deg, rgba(92, 164, 216, 0.72) 0%, rgba(72, 134, 168, 0.46) 42%, rgba(44, 88, 72, 0.48) 74%, #F2F7F5 100%);"
     ></div>
 
     <!-- Watermark Lambang UGM Halus di Latar seperti Baris 1 Feed @geloragirimulyo -->
@@ -43,45 +45,50 @@ const publikasiUtama = publikasiList.slice(0, 2);
       src="/images/gelora/lambang-ugm.png"
       alt=""
       aria-hidden="true"
+      decoding="async"
       class="pointer-events-none select-none absolute left-1/2 -translate-x-1/2 bottom-10 w-[340px] sm:w-[440px] opacity-[0.07] invert"
     />
 
-    <!-- Ornamen Bunga Bokeh 6-Kelopak Khas @geloragirimulyo (Kiri Bawah & Kanan Atas) -->
-    <svg aria-hidden="true" viewBox="0 0 220 220" class="pointer-events-none select-none absolute -left-14 top-20 w-52 sm:w-72 opacity-80">
+    <!-- Ornamen Bunga Bokeh 6-Kelopak Murni Radial Gradient (0ms Filter Cost, Scroll 60/120 FPS Mulus!) -->
+    <svg aria-hidden="true" viewBox="0 0 220 220" class="pointer-events-none select-none absolute -left-14 top-20 w-52 sm:w-72 opacity-85">
       <defs>
-        <filter id="heroBokeh1" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="9" />
-        </filter>
-        <radialGradient id="heroPetal1" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#E0F7FA" />
-          <stop offset="45%" stop-color="#4DD0E1" stop-opacity="0.85" />
-          <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.7" />
+        <radialGradient id="heroSoft1" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#4DD0E1" stop-opacity="0.72" />
+          <stop offset="55%" stop-color="#8B5CF6" stop-opacity="0.38" />
+          <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="heroCenter1" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFDF7" stop-opacity="0.95" />
+          <stop offset="60%" stop-color="#E0F7FA" stop-opacity="0.6" />
+          <stop offset="100%" stop-color="#E0F7FA" stop-opacity="0" />
         </radialGradient>
       </defs>
-      <g filter="url(#heroBokeh1)" transform="translate(110,110)">
-        <ellipse rx="24" ry="66" transform="rotate(10)" fill="url(#heroPetal1)" />
-        <ellipse rx="24" ry="66" transform="rotate(70)" fill="url(#heroPetal1)" />
-        <ellipse rx="24" ry="66" transform="rotate(130)" fill="url(#heroPetal1)" />
-        <circle r="24" fill="#FFFDF7" />
+      <g transform="translate(110,110)">
+        <ellipse rx="32" ry="78" transform="rotate(10)" fill="url(#heroSoft1)" />
+        <ellipse rx="32" ry="78" transform="rotate(70)" fill="url(#heroSoft1)" />
+        <ellipse rx="32" ry="78" transform="rotate(130)" fill="url(#heroSoft1)" />
+        <circle r="34" fill="url(#heroCenter1)" />
       </g>
     </svg>
 
-    <svg aria-hidden="true" viewBox="0 0 220 220" class="pointer-events-none select-none absolute -right-12 bottom-16 w-52 sm:w-64 opacity-80">
+    <svg aria-hidden="true" viewBox="0 0 220 220" class="pointer-events-none select-none absolute -right-12 bottom-16 w-52 sm:w-64 opacity-85">
       <defs>
-        <filter id="heroBokeh2" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="9" />
-        </filter>
-        <radialGradient id="heroPetal2" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#FEF3C7" />
-          <stop offset="50%" stop-color="#DFAF5D" stop-opacity="0.85" />
-          <stop offset="100%" stop-color="#65A30D" stop-opacity="0.65" />
+        <radialGradient id="heroSoft2" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#DFAF5D" stop-opacity="0.75" />
+          <stop offset="55%" stop-color="#65A30D" stop-opacity="0.38" />
+          <stop offset="100%" stop-color="#65A30D" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="heroCenter2" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.95" />
+          <stop offset="60%" stop-color="#FEF3C7" stop-opacity="0.6" />
+          <stop offset="100%" stop-color="#FEF3C7" stop-opacity="0" />
         </radialGradient>
       </defs>
-      <g filter="url(#heroBokeh2)" transform="translate(110,110)">
-        <ellipse rx="24" ry="64" transform="rotate(35)" fill="url(#heroPetal2)" />
-        <ellipse rx="24" ry="64" transform="rotate(95)" fill="url(#heroPetal2)" />
-        <ellipse rx="24" ry="64" transform="rotate(155)" fill="url(#heroPetal2)" />
-        <circle r="22" fill="#FFFBEB" />
+      <g transform="translate(110,110)">
+        <ellipse rx="32" ry="76" transform="rotate(35)" fill="url(#heroSoft2)" />
+        <ellipse rx="32" ry="76" transform="rotate(95)" fill="url(#heroSoft2)" />
+        <ellipse rx="32" ry="76" transform="rotate(155)" fill="url(#heroSoft2)" />
+        <circle r="32" fill="url(#heroCenter2)" />
       </g>
     </svg>
 
@@ -99,15 +106,15 @@ const publikasiUtama = publikasiList.slice(0, 2);
 
       <!-- Judul Display Swash Serif dengan Kilau Bintang -->
       <div class="space-y-2 max-w-4xl mx-auto">
-        <div class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.2em] text-white drop-shadow">
+        <div class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.2em] text-white text-glow-dark">
           ✦ {pengaturan.subjudul_wilayah} · Kulon Progo ✦
         </div>
         <div class="relative inline-block">
-          <span aria-hidden="true" class="hidden sm:inline-block absolute -left-10 top-1 text-white text-2xl drop-shadow">✻</span>
+          <span aria-hidden="true" class="hidden sm:inline-block absolute -left-10 top-1 text-white text-2xl text-glow-dark">✻</span>
           <h1 class="swash-hero text-4xl sm:text-6xl lg:text-[68px] leading-[1.12] py-1">
             {pengaturan.nama_situs}
           </h1>
-          <span aria-hidden="true" class="hidden sm:inline-block absolute -right-9 bottom-2 text-amber-100 text-2xl drop-shadow">✻</span>
+          <span aria-hidden="true" class="hidden sm:inline-block absolute -right-9 bottom-2 text-amber-100 text-2xl text-glow-dark">✻</span>
         </div>
       </div>
 
@@ -188,6 +195,7 @@ const publikasiUtama = publikasiList.slice(0, 2);
           alt="Lembah Bukit Menoreh Girimulyo"
           class="absolute inset-0 w-full h-full object-cover"
           loading="lazy"
+          decoding="async"
         />
         <div
           class="absolute inset-0"
@@ -197,7 +205,7 @@ const publikasiUtama = publikasiList.slice(0, 2);
         <!-- Gelembung Kaca 3D (Glass Orb) Persis Postingan Filosofi Logo @geloragirimulyo -->
         <div class="relative z-10 flex items-center gap-4">
           <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full glass-orb p-3 shrink-0 flex items-center justify-center">
-            <img src="/images/gelora/logo-gelora-transparan.png" alt="Logo Gelora Girimulyo" class="w-full h-full object-contain drop-shadow" />
+            <img src="/images/gelora/logo-gelora-transparan.png" alt="Logo Gelora Girimulyo" class="w-full h-full object-contain" decoding="async" />
           </div>
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-amber-200">✦ Pemetaan Digital QGIS</span>
@@ -242,12 +250,13 @@ const publikasiUtama = publikasiList.slice(0, 2);
               alt={w.nama}
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               loading="lazy"
+              decoding="async"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-900/15 to-transparent"></div>
             <span class="absolute top-3.5 left-3.5 px-3.5 py-1 rounded-full glass-pill text-primary-dark text-xs font-extrabold">
               {w.kategori}
             </span>
-            <h3 class="absolute bottom-3.5 left-4 right-4 font-heading font-extrabold text-lg text-white leading-snug drop-shadow">
+            <h3 class="absolute bottom-3.5 left-4 right-4 font-heading font-extrabold text-lg text-white leading-snug text-glow-dark">
               {w.nama}
             </h3>
           </a>
@@ -270,13 +279,14 @@ const publikasiUtama = publikasiList.slice(0, 2);
       src="/images/gelora/persawahan-kulonprogo.jpg"
       alt=""
       aria-hidden="true"
+      decoding="async"
       class="absolute inset-0 w-full h-full object-cover object-center"
       loading="lazy"
     />
     <!-- Kabut Lembut Menyatu Halus di Atas & Bawah Tanpa Garis Potong -->
     <div
       class="absolute inset-0"
-      style="background: linear-gradient(180deg, rgba(243, 247, 246, 1) 0%, rgba(226, 238, 231, 0.84) 18%, rgba(218, 233, 224, 0.82) 82%, rgba(243, 247, 246, 1) 100%);"
+      style="background: linear-gradient(180deg, #F2F7F5 0%, rgba(226, 238, 231, 0.86) 18%, rgba(218, 233, 224, 0.85) 82%, #F2F7F5 100%);"
     ></div>
 
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 space-y-16">
@@ -296,10 +306,10 @@ const publikasiUtama = publikasiList.slice(0, 2);
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {tanamanSorotan.map((t) => (
-            <a href={`/tanaman/${t.slug}`} class="group glass-card rounded-[24px] p-4 hover:-translate-y-1 transition-all flex flex-col justify-between">
+            <a href={`/tanaman/${t.slug}`} class="group glass-card rounded-[24px] p-4 hover:-translate-y-1 transition-transform duration-200 flex flex-col justify-between">
               <div>
                 <div class="relative rounded-2xl overflow-hidden mb-3.5 h-40">
-                  <img src={t.foto_utama} alt={t.nama_lokal} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                  <img src={t.foto_utama} alt={t.nama_lokal} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
                   <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 to-transparent"></div>
                   <span class="absolute top-2.5 left-2.5 px-3 py-0.5 rounded-full glass-pill text-primary-dark text-xs font-extrabold">
                     {t.kategori}
@@ -336,7 +346,7 @@ const publikasiUtama = publikasiList.slice(0, 2);
           {hasilBumiSorotan.map((item) => (
             <div class="group glass-card rounded-[26px] overflow-hidden flex flex-col">
               <div class="relative h-44 overflow-hidden">
-                <img src={item.foto} alt={item.nama} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                <img src={item.foto} alt={item.nama} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
                 <span class="absolute top-3 left-3 px-3 py-1 rounded-full glass-pill text-primary-dark text-xs font-extrabold">
                   {item.kategori}
                 </span>
@@ -376,7 +386,7 @@ const publikasiUtama = publikasiList.slice(0, 2);
       {homestayUnggulan.map((h) => (
         <article class="group editorial-card rounded-[28px] overflow-hidden flex flex-col">
           <a href={`/homestay/${h.slug}`} class="block relative h-52 overflow-hidden">
-            <img src={h.foto_sampul} alt={h.nama} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            <img src={h.foto_sampul} alt={h.nama} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></div>
             <span class="absolute bottom-3.5 left-3.5 px-3.5 py-1.5 rounded-full glass-pill text-slate-900 text-xs font-extrabold">
               Mulai {formatRupiah(h.harga_per_malam)} / malam
@@ -417,7 +427,7 @@ const publikasiUtama = publikasiList.slice(0, 2);
           {beritaTerbaru.map((b) => (
             <article class="group editorial-card rounded-[24px] p-4 flex flex-col sm:flex-row gap-5 items-center">
               <a href={`/berita/${b.slug}`} class="w-full sm:w-44 h-40 sm:h-32 rounded-2xl overflow-hidden shrink-0 block">
-                <img src={b.foto_sampul} alt={b.judul} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                <img src={b.foto_sampul} alt={b.judul} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
               </a>
               <div class="flex-1">
                 <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
@@ -444,7 +454,7 @@ const publikasiUtama = publikasiList.slice(0, 2);
           {publikasiUtama.map((pub) => (
             <a href={`/publikasi/${pub.slug}`} class="block editorial-card rounded-[24px] p-4">
               <div class="flex gap-4 items-center">
-                <img src={pub.sampul} alt={pub.judul} class="w-20 h-28 object-cover rounded-xl border border-stone-200 shadow-sm shrink-0" loading="lazy" />
+                <img src={pub.sampul} alt={pub.judul} class="w-20 h-28 object-cover rounded-xl border border-stone-200 shadow-sm shrink-0" loading="lazy" decoding="async" />
                 <div>
                   <span class="px-2.5 py-0.5 rounded-full bg-amber-100/80 text-amber-950 text-xs font-extrabold">
                     {pub.jenis}
@@ -487,13 +497,14 @@ const publikasiUtama = publikasiList.slice(0, 2);
             alt={f.alt || f.judul}
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             loading="lazy"
+            decoding="async"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/15 to-transparent"></div>
           <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full glass-pill text-slate-900 text-xs font-extrabold">
             {f.kategori}
           </span>
           <div class="absolute inset-x-4 bottom-4">
-            <div class="font-heading font-bold text-sm sm:text-base text-white drop-shadow line-clamp-2">{f.judul}</div>
+            <div class="font-heading font-bold text-sm sm:text-base text-white text-glow-dark line-clamp-2">{f.judul}</div>
           </div>
         </a>
       ))}
