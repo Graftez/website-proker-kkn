@@ -9,9 +9,9 @@ import pengaturanStatic from '../../data/pengaturan.json';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex" />
     <title>Studio Cetak Label QR Tanaman (A4) | {pengaturanStatic.nama_situs}</title>
-    <link rel="icon" type="image/svg+xml" href="/images/logo-tegalsari.svg" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/png" href="/images/gelora/logo-gelora-circle.png" />
     <style>
       @page {
         size: A4 portrait;
@@ -80,21 +80,24 @@ import pengaturanStatic from '../../data/pengaturan.json';
     </style>
   </head>
   <body class="bg-stone-100 text-gray-900 min-h-screen">
-    <!-- Toolbar Kontrol (Tidak Ikut Tercetak di Kertas!) -->
-    <header class="no-print bg-white border-b-4 border-primary sticky top-0 z-30 shadow-sm">
+    <!-- Toolbar Kontrol Bergaya Frosted Glass @geloragirimulyo (Tidak Ikut Tercetak di Kertas!) -->
+    <header class="no-print bg-white/85 backdrop-blur-xl border-b border-white/90 sticky top-0 z-30 shadow-md">
       <div class="max-w-7xl mx-auto px-4 py-4 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <a href="/admin" class="px-3.5 py-2 rounded-xl bg-orange-100 hover:bg-primary text-gray-950 font-extrabold text-sm transition">
-              ← Kembali ke Panel Admin
+            <a href="/admin" class="btn-outline !min-h-[38px] !px-4 !py-1.5 text-xs">
+              ← Panel Pengelola
             </a>
-            <div>
-              <h1 class="font-heading font-extrabold text-lg sm:text-xl text-gray-950">
-                🖨️ Studio Cetak Label QR Tanaman (Siap Cetak A4)
-              </h1>
-              <p class="text-xs text-gray-600">
-                Sesuai spesifikasi SRS §4.6: QR kontras tinggi, Error Correction H (30%), Quiet Zone 4 modul, lengkap kode &amp; URL teks cadangan.
-              </p>
+            <div class="flex items-center gap-2.5">
+              <img src="/images/gelora/logo-gelora-transparan.png" alt="Gelora Girimulyo" class="w-9 h-9 object-contain" />
+              <div>
+                <h1 class="swash-section text-xl sm:text-2xl text-primary-dark leading-tight">
+                  Studio Cetak Label QR (A4)
+                </h1>
+                <p class="text-xs text-slate-600">
+                  Opsional: Cetak label QR kontras tinggi (Error Correction H · 30%) siap tempel.
+                </p>
+              </div>
             </div>
           </div>
 

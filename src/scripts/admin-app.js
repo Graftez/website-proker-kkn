@@ -221,9 +221,9 @@ function renderApp() {
   document.querySelectorAll('.admin-nav-btn').forEach((btn) => {
     const tab = btn.getAttribute('data-tab');
     if (tab === state.activeTab) {
-      btn.className = 'admin-nav-btn w-full text-left px-4 py-2.5 rounded-xl font-bold text-sm bg-primary text-white shadow-sm flex items-center gap-2.5';
+      btn.className = 'admin-nav-btn w-full text-left px-4 py-2.5 rounded-2xl font-bold text-sm bg-primary text-white shadow-md flex items-center gap-2.5 transition';
     } else {
-      btn.className = 'admin-nav-btn w-full text-left px-4 py-2.5 rounded-xl font-medium text-sm text-slate-700 hover:bg-stone-100 flex items-center gap-2.5';
+      btn.className = 'admin-nav-btn w-full text-left px-4 py-2.5 rounded-2xl font-semibold text-sm text-slate-700 hover:bg-white/90 hover:text-primary-dark flex items-center gap-2.5 transition';
     }
   });
 
@@ -275,63 +275,87 @@ function renderRingkasan(el) {
 
   el.innerHTML = `
     <div class="space-y-6">
-      <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div>
-          <span class="inline-block px-3 py-1 rounded-full bg-primary-soft text-primary-dark text-xs font-bold">
-            ${state.mode === 'local' ? '🟢 Mode Komputer Lokal Aktif (Langsung Tersimpan)' : '🌐 Mode Online GitHub'}
-          </span>
-          <h2 class="font-heading font-extrabold text-2xl text-slate-900 mt-2">
-            Selamat Datang, Pengelola Padukuhan Tegalsari
-          </h2>
-          <p class="text-sm text-slate-600 mt-1">
-            Kelola berita, wisata, homestay, hasil bumi, halaman rujukan tanaman untuk QR, serta tautan peta WebGIS QGIS rekan Anda dari satu tempat.
-          </p>
-        </div>
-        <div class="flex flex-wrap gap-2 shrink-0">
-          <a href="/" target="_blank" class="btn-outline text-xs">↗ Lihat Tampilan Pengunjung</a>
+      <!-- Banner Sambutan Pengelola Bergaya Editorial @geloragirimulyo -->
+      <div class="relative rounded-[30px] overflow-hidden p-6 sm:p-8 shadow-glass text-white">
+        <img src="/images/gelora/sawah-bukit-menoreh.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover" />
+        <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(64, 134, 178, 0.82) 0%, rgba(33, 87, 70, 0.88) 100%);"></div>
+        <img src="/images/gelora/lambang-ugm.png" alt="" aria-hidden="true" class="pointer-events-none select-none absolute -right-10 -bottom-12 w-60 opacity-[0.09] invert" />
+
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+          <div class="flex items-start sm:items-center gap-4">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full glass-orb p-2.5 shrink-0 flex items-center justify-center">
+              <img src="/images/gelora/logo-gelora-transparan.png" alt="Gelora Girimulyo" class="w-full h-full object-contain drop-shadow" />
+            </div>
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass-pill text-slate-900 text-xs font-extrabold">
+                ${state.mode === 'local' ? '🟢 Mode Komputer Lokal Aktif (Langsung Tersimpan)' : '🌐 Mode Online Terhubung GitHub'}
+              </span>
+              <h2 class="swash-hero text-2xl sm:text-4xl mt-2 leading-snug">
+                Selamat Datang, Pengelola!
+              </h2>
+              <p class="text-sm text-sky-50/95 mt-1 max-w-2xl leading-relaxed">
+                Kelola berita warga, wisata, homestay, hasil bumi, halaman rujukan tanaman untuk QR, serta tautan peta WebGIS QGIS rekan Anda dari satu ruang kerja.
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <a href="/" target="_blank" class="btn-outline !text-slate-900 text-xs">↗ Lihat Tampilan Pengunjung</a>
+          </div>
         </div>
       </div>
 
+      <!-- Kartu Statistik Konten dalam Kartu Kaca -->
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-        <button type="button" data-goto="tanaman" class="goto-btn bg-white p-4 rounded-2xl border border-stone-200 hover:border-primary text-left shadow-sm">
-          <div class="text-xs font-medium text-slate-500">Halaman Tanaman</div>
-          <div class="font-heading font-extrabold text-2xl text-primary mt-1">${tanaman.length} Jenis</div>
+        <button type="button" data-goto="tanaman" class="goto-btn glass-card p-4 rounded-[22px] hover:-translate-y-1 transition text-left">
+          <div class="flex items-center gap-1.5 text-xs font-bold text-slate-600">
+            <span class="w-2 h-2 rounded-full bg-primary"></span><span>Halaman Tanaman</span>
+          </div>
+          <div class="font-heading font-extrabold text-2xl text-primary-dark mt-1.5">${tanaman.length} Jenis</div>
         </button>
-        <button type="button" data-goto="berita" class="goto-btn bg-white p-4 rounded-2xl border border-stone-200 hover:border-primary text-left shadow-sm">
-          <div class="text-xs font-medium text-slate-500">Berita Warga</div>
-          <div class="font-heading font-extrabold text-2xl text-primary mt-1">${berita.length} Artikel</div>
+        <button type="button" data-goto="berita" class="goto-btn glass-card p-4 rounded-[22px] hover:-translate-y-1 transition text-left">
+          <div class="flex items-center gap-1.5 text-xs font-bold text-slate-600">
+            <span class="w-2 h-2 rounded-full bg-gelora-maroon"></span><span>Berita Warga</span>
+          </div>
+          <div class="font-heading font-extrabold text-2xl text-primary-dark mt-1.5">${berita.length} Artikel</div>
         </button>
-        <button type="button" data-goto="wisata" class="goto-btn bg-white p-4 rounded-2xl border border-stone-200 hover:border-primary text-left shadow-sm">
-          <div class="text-xs font-medium text-slate-500">Objek Wisata</div>
-          <div class="font-heading font-extrabold text-2xl text-primary mt-1">${wisata.length} Lokasi</div>
+        <button type="button" data-goto="wisata" class="goto-btn glass-card p-4 rounded-[22px] hover:-translate-y-1 transition text-left">
+          <div class="flex items-center gap-1.5 text-xs font-bold text-slate-600">
+            <span class="w-2 h-2 rounded-full bg-gelora-sky"></span><span>Objek Wisata</span>
+          </div>
+          <div class="font-heading font-extrabold text-2xl text-primary-dark mt-1.5">${wisata.length} Lokasi</div>
         </button>
-        <button type="button" data-goto="wisata" class="goto-btn bg-white p-4 rounded-2xl border border-stone-200 hover:border-primary text-left shadow-sm">
-          <div class="text-xs font-medium text-slate-500">Homestay Warga</div>
-          <div class="font-heading font-extrabold text-2xl text-primary mt-1">${homestay.length} Rumah</div>
+        <button type="button" data-goto="wisata" class="goto-btn glass-card p-4 rounded-[22px] hover:-translate-y-1 transition text-left">
+          <div class="flex items-center gap-1.5 text-xs font-bold text-slate-600">
+            <span class="w-2 h-2 rounded-full bg-gelora-gold"></span><span>Homestay Warga</span>
+          </div>
+          <div class="font-heading font-extrabold text-2xl text-primary-dark mt-1.5">${homestay.length} Rumah</div>
         </button>
-        <button type="button" data-goto="publikasi" class="goto-btn bg-white p-4 rounded-2xl border border-stone-200 hover:border-primary text-left shadow-sm">
-          <div class="text-xs font-medium text-slate-500">Publikasi PDF</div>
-          <div class="font-heading font-extrabold text-2xl text-primary mt-1">${publikasi.length} Buku</div>
+        <button type="button" data-goto="publikasi" class="goto-btn glass-card p-4 rounded-[22px] hover:-translate-y-1 transition text-left col-span-2 sm:col-span-1">
+          <div class="flex items-center gap-1.5 text-xs font-bold text-slate-600">
+            <span class="w-2 h-2 rounded-full bg-gelora-moss"></span><span>Publikasi PDF</span>
+          </div>
+          <div class="font-heading font-extrabold text-2xl text-primary-dark mt-1.5">${publikasi.length} Buku</div>
         </button>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-white rounded-2xl p-5 border border-stone-200 space-y-2">
-          <div class="text-xs font-bold uppercase text-primary">🗺️ Integrasi Peta WebGIS Rekan</div>
-          <div class="font-heading font-bold text-base text-slate-900">Terhubung ke QGIS WebGIS</div>
-          <p class="text-xs text-slate-600 break-all">Alamat saat ini: <code>${esc(webgisUrl)}</code></p>
-          <div class="pt-1 flex gap-2">
-            <button type="button" data-goto="webgis" class="goto-btn px-3.5 py-2 rounded-xl bg-primary-soft text-primary-dark font-bold text-xs">Ubah Link WebGIS</button>
-            <a href="/peta" target="_blank" class="px-3.5 py-2 rounded-xl bg-stone-100 text-slate-700 font-semibold text-xs">Lihat Halaman Peta ↗</a>
+      <!-- Pintasan Koordinasi Tim KKN -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="glass-card rounded-[26px] p-6 space-y-3">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-gelora-maroon">✦ Integrasi Peta WebGIS Rekan</div>
+          <div class="swash-section text-2xl text-primary-dark">Peta Digital QGIS</div>
+          <p class="text-xs text-slate-600 break-all">Tautan aktif: <code class="bg-white/80 px-2 py-0.5 rounded border border-slate-200">${esc(webgisUrl)}</code></p>
+          <div class="pt-1 flex flex-wrap gap-2">
+            <button type="button" data-goto="webgis" class="goto-btn btn-primary !min-h-[38px] !px-4 !py-1.5 text-xs">Ubah Link WebGIS</button>
+            <a href="/peta" target="_blank" class="btn-outline !min-h-[38px] !px-4 !py-1.5 text-xs">Lihat Halaman Peta ↗</a>
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 border border-stone-200 space-y-2">
-          <div class="text-xs font-bold uppercase text-primary">🔗 Koordinasi dengan Tim Pembuat QR</div>
-          <div class="font-heading font-bold text-base text-slate-900">Salin / Ekspor Link Halaman Tanaman</div>
-          <p class="text-xs text-slate-600">Setiap tanaman memiliki alamat halaman siap pakai yang tinggal diserahkan ke rekan pembuat QR Code.</p>
+        <div class="glass-card rounded-[26px] p-6 space-y-3">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-primary">✦ Koordinasi Tim Pembuat QR</div>
+          <div class="swash-section text-2xl text-primary-dark">Salin &amp; Ekspor Link Tanaman</div>
+          <p class="text-xs text-slate-600 leading-relaxed">Setiap tanaman memiliki alamat halaman siap pakai yang dapat disalin atau diunduh ke tabel Excel (.CSV) untuk rekan pembuat QR.</p>
           <div class="pt-1">
-            <button type="button" data-goto="tanaman" class="goto-btn px-3.5 py-2 rounded-xl bg-primary text-white font-bold text-xs">Buka Daftar Link Tanaman →</button>
+            <button type="button" data-goto="tanaman" class="goto-btn btn-primary !min-h-[38px] !px-4 !py-1.5 text-xs">Buka Daftar Link Tanaman →</button>
           </div>
         </div>
       </div>
@@ -355,10 +379,10 @@ function renderTanaman(el) {
   if (state.editingIndex === -1) {
     el.innerHTML = `
       <div class="space-y-5">
-        <div class="bg-white rounded-2xl p-6 border border-stone-200 space-y-4">
+        <div class="glass-card rounded-[28px] p-6 space-y-4">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 class="font-heading font-extrabold text-2xl text-slate-900">🌿 Halaman Rujukan Tanaman (Tujuan Scan QR)</h2>
+              <h2 class="swash-section text-2xl sm:text-3xl text-primary-dark">🌿 Halaman Rujukan Tanaman (Tujuan Scan QR)</h2>
               <p class="text-sm text-slate-600 mt-1">
                 Kelola informasi tanaman yang akan tampil saat pengunjung memindai QR. Anda dapat menyalin link tiap halaman atau mengunduh daftar lengkapnya untuk diserahkan kepada rekan pembuat QR.
               </p>
@@ -384,7 +408,7 @@ function renderTanaman(el) {
             const directUrl = `${baseDomain}/tanaman/${t.slug}`;
             const shortUrl = kode ? `${baseDomain}/t/${kode}` : directUrl;
             return `
-              <div class="bg-white rounded-2xl p-4 border border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="editorial-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="flex gap-3.5 items-center min-w-0">
                   <img src="${esc(t.foto_utama)}" alt="${esc(t.nama_lokal)}" class="w-16 h-16 rounded-xl object-cover border border-stone-200 shrink-0" />
                   <div class="min-w-0">
@@ -470,7 +494,7 @@ function renderTanaman(el) {
         nama_ilmiah: '',
         famili: '',
         kategori: 'TOGA',
-        foto_utama: '/images/cards/tanaman-rimpang.svg',
+        foto_utama: '/images/gelora/crop-kanopi-hutan.jpg',
         manfaat_utama: '',
         deskripsi: '',
         bagian_dimanfaatkan: ['Rimpang segar'],
@@ -502,7 +526,7 @@ function renderTanaman(el) {
   };
 
   el.innerHTML = `
-    <form id="form-tanaman" class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200 space-y-5">
+    <form id="form-tanaman" class="glass-card rounded-[28px] p-6 sm:p-8 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-stone-200">
         <h2 class="font-heading font-bold text-xl text-slate-900">
           ${isNew ? '🌱 Tambah Halaman Rujukan Tanaman Baru' : `✏️ Edit Tanaman: ${esc(item.nama_lokal)}`}
@@ -515,36 +539,36 @@ function renderTanaman(el) {
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lokal Tanaman *</label>
-          <input id="t-nama" type="text" required value="${esc(item.nama_lokal)}" placeholder="Contoh: Kencur" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+          <input id="t-nama" type="text" required value="${esc(item.nama_lokal)}" placeholder="Contoh: Kencur" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Kategori *</label>
-          <select id="t-kat" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white font-semibold">
+          <select id="t-kat" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm bg-white font-semibold">
             ${['TOGA', 'Anggrek', 'Salak', 'Tanaman Hias', 'Pohon'].map((k) => `<option value="${k}" ${item.kategori === k ? 'selected' : ''}>${k}</option>`).join('')}
           </select>
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Nama Ilmiah (Latin) *</label>
-          <input id="t-ilmiah" type="text" required value="${esc(item.nama_ilmiah)}" placeholder="Contoh: Kaempferia galanga L." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm italic" />
+          <input id="t-ilmiah" type="text" required value="${esc(item.nama_ilmiah)}" placeholder="Contoh: Kaempferia galanga L." class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm italic" />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Famili</label>
-          <input id="t-famili" type="text" value="${esc(item.famili)}" placeholder="Contoh: Zingiberaceae" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+          <input id="t-famili" type="text" value="${esc(item.famili)}" placeholder="Contoh: Zingiberaceae" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lain / Daerah (pisahkan koma)</label>
-          <input id="t-namalain" type="text" value="${esc((item.nama_lain || []).join(', '))}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+          <input id="t-namalain" type="text" value="${esc((item.nama_lain || []).join(', '))}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan Area Tanam &amp; Kode Tagging (Opsional, sesuai kesepakatan tim QR)</label>
           <div class="flex gap-2">
-            <input id="t-kode" type="text" value="${esc(lok.kode_label)}" placeholder="Kode (mis. TOGA-007)" class="w-32 px-3 py-2.5 rounded-xl border border-stone-300 font-mono text-xs" />
-            <input id="t-area" type="text" value="${esc(lok.nama_area)}" placeholder="Lokasi (mis. Kebun TOGA Warga)" class="flex-1 px-3 py-2.5 rounded-xl border border-stone-300 text-sm" />
+            <input id="t-kode" type="text" value="${esc(lok.kode_label)}" placeholder="Kode (mis. TOGA-007)" class="w-32 px-3 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner font-mono text-xs" />
+            <input id="t-area" type="text" value="${esc(lok.nama_area)}" placeholder="Lokasi (mis. Kebun TOGA Warga)" class="flex-1 px-3 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
           </div>
         </div>
       </div>
 
-      <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 flex flex-col sm:flex-row items-center gap-4">
+      <div class="p-4 rounded-2xl bg-white/75 border border-white shadow-sm flex flex-col sm:flex-row items-center gap-4">
         <img id="t-foto-prev" src="${esc(item.foto_utama)}" alt="Pratinjau" class="w-24 h-24 rounded-2xl object-cover border border-stone-200" />
         <div class="space-y-2 flex-1">
           <label class="block text-xs font-bold text-slate-800">Foto Tanaman (otomatis dikompresi ke WebP ringan ≤ 500 KB)</label>
@@ -556,29 +580,29 @@ function renderTanaman(el) {
       <div class="space-y-4">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Manfaat / Keunggulan Singkat (tampil paling atas saat QR dipindai) *</label>
-          <input id="t-manfaat-utama" type="text" required value="${esc(item.manfaat_utama)}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+          <input id="t-manfaat-utama" type="text" required value="${esc(item.manfaat_utama)}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Tanaman *</label>
-          <textarea id="t-deskripsi" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">${esc(item.deskripsi)}</textarea>
+          <textarea id="t-deskripsi" rows="3" required class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm">${esc(item.deskripsi)}</textarea>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Bagian yang Dimanfaatkan (pisahkan koma)</label>
-            <input id="t-bagian" type="text" value="${esc((item.bagian_dimanfaatkan || []).join(', '))}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+            <input id="t-bagian" type="text" value="${esc((item.bagian_dimanfaatkan || []).join(', '))}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Info Musim Panen / Mekar</label>
-            <input id="t-musim" type="text" value="${esc(item.info_musim || '')}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+            <input id="t-musim" type="text" value="${esc(item.info_musim || '')}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
           </div>
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Penjelasan Manfaat Lengkap</label>
-          <textarea id="t-manfaat" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">${esc(item.manfaat)}</textarea>
+          <textarea id="t-manfaat" rows="2" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm">${esc(item.manfaat)}</textarea>
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Cara Pengolahan Sederhana / Perawatan</label>
-          <textarea id="t-olah" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">${esc(item.cara_pengolahan)}</textarea>
+          <textarea id="t-olah" rows="2" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm">${esc(item.cara_pengolahan)}</textarea>
         </div>
         <div>
           <label class="block text-xs font-bold text-amber-900 mb-1">⚠️ Peringatan / Hal yang Perlu Diperhatikan</label>
@@ -586,7 +610,7 @@ function renderTanaman(el) {
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">📚 Sumber Rujukan Resmi (satu per baris)</label>
-          <textarea id="t-rujukan" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">${esc((item.sumber_rujukan || []).join('\n'))}</textarea>
+          <textarea id="t-rujukan" rows="2" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm">${esc((item.sumber_rujukan || []).join('\n'))}</textarea>
         </div>
       </div>
 
@@ -643,8 +667,8 @@ function renderTanaman(el) {
       nama_ilmiah: namaIlmiah,
       famili: document.getElementById('t-famili').value.trim(),
       kategori: kat,
-      foto_utama: document.getElementById('t-foto-url').value.trim() || '/images/cards/tanaman-rimpang.svg',
-      galeri: [document.getElementById('t-foto-url').value.trim() || '/images/cards/tanaman-rimpang.svg'],
+      foto_utama: document.getElementById('t-foto-url').value.trim() || '/images/gelora/crop-kanopi-hutan.jpg',
+      galeri: [document.getElementById('t-foto-url').value.trim() || '/images/gelora/crop-kanopi-hutan.jpg'],
       manfaat_utama: document.getElementById('t-manfaat-utama').value.trim(),
       deskripsi: document.getElementById('t-deskripsi').value.trim(),
       bagian_dimanfaatkan: document.getElementById('t-bagian').value.split(',').map((s) => s.trim()).filter(Boolean),
@@ -678,10 +702,10 @@ function renderWebGis(el) {
   };
 
   el.innerHTML = `
-    <form id="form-webgis" class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200 space-y-5">
+    <form id="form-webgis" class="glass-card rounded-[28px] p-6 sm:p-8 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-stone-200">
         <div>
-          <h2 class="font-heading font-extrabold text-2xl text-slate-900">🗺️ Integrasi Peta Interaktif WebGIS (QGIS)</h2>
+          <h2 class="swash-section text-2xl sm:text-3xl text-primary-dark">🗺️ Integrasi Peta Interaktif WebGIS (QGIS)</h2>
           <p class="text-sm text-slate-600 mt-1">
             Tempelkan tautan WebGIS buatan rekan Anda di bawah ini. Setiap kali rekan Anda memperbarui peta QGIS di GitHub miliknya, peta di halaman <code>/peta</code> otomatis ikut terbarui!
           </p>
@@ -691,28 +715,28 @@ function renderWebGis(el) {
 
       <div>
         <label class="block text-xs font-bold text-slate-700 mb-1">Alamat URL Peta WebGIS (QGIS / GitHub Pages) *</label>
-        <input id="wg-url" type="url" required value="${esc(wg.url)}" placeholder="https://tianova97-web.github.io/latihan-webgis-pohon/" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-mono" />
+        <input id="wg-url" type="url" required value="${esc(wg.url)}" placeholder="https://tianova97-web.github.io/latihan-webgis-pohon/" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm font-mono" />
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Judul Halaman Peta</label>
-          <input id="wg-judul" type="text" value="${esc(wg.judul)}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+          <input id="wg-judul" type="text" value="${esc(wg.judul)}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan Status Pengerjaan</label>
-          <input id="wg-status" type="text" value="${esc(wg.status || '')}" placeholder="Mis: Selesai / Sedang pemutakhiran data" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+          <input id="wg-status" type="text" value="${esc(wg.status || '')}" placeholder="Mis: Selesai / Sedang pemutakhiran data" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
         </div>
       </div>
 
       <div>
         <label class="block text-xs font-bold text-slate-700 mb-1">Kredit Penyusun Peta</label>
-        <input id="wg-penyusun" type="text" value="${esc(wg.penyusun || '')}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+        <input id="wg-penyusun" type="text" value="${esc(wg.penyusun || '')}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
       </div>
 
       <div>
         <label class="block text-xs font-bold text-slate-700 mb-1">Penjelasan Singkat di Atas Peta</label>
-        <textarea id="wg-desk" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">${esc(wg.deskripsi)}</textarea>
+        <textarea id="wg-desk" rows="3" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm">${esc(wg.deskripsi)}</textarea>
       </div>
 
       <div class="rounded-2xl overflow-hidden border border-stone-300 h-72 bg-stone-100">
@@ -748,7 +772,7 @@ function renderBerita(el) {
       <div class="space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="font-heading font-extrabold text-2xl text-slate-900">📰 Kelola Berita Kegiatan Warga</h2>
+            <h2 class="swash-section text-2xl sm:text-3xl text-primary-dark">📰 Kelola Berita Kegiatan Warga</h2>
             <p class="text-sm text-slate-600">Tulis kabar kegiatan, panen, atau pengumuman padukuhan.</p>
           </div>
           <button id="btn-new-berita" type="button" class="btn-primary text-xs">+ Tulis Berita Baru</button>
@@ -756,7 +780,7 @@ function renderBerita(el) {
 
         <div class="space-y-3">
           ${list.map((b, idx) => `
-            <div class="bg-white rounded-2xl p-4 border border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="editorial-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div class="flex items-center gap-3.5 min-w-0">
                 <img src="${esc(b.foto_sampul)}" alt="${esc(b.judul)}" class="w-20 h-16 rounded-xl object-cover shrink-0 border border-stone-200" />
                 <div class="min-w-0">
@@ -789,36 +813,36 @@ function renderBerita(el) {
   const isNew = state.editingIndex === -2;
   const today = new Date().toISOString().slice(0, 10);
   const item = isNew
-    ? { slug: '', padukuhan: 'Tegalsari', judul: '', tanggal: today, penulis: 'Admin Padukuhan Tegalsari', kategori: 'Kegiatan Warga', foto_sampul: '/images/cards/berita-warga.svg', ringkasan: '', isi: '', draf: false }
+    ? { slug: '', padukuhan: 'Tegalsari', judul: '', tanggal: today, penulis: 'Admin Padukuhan Tegalsari', kategori: 'Kegiatan Warga', foto_sampul: '/images/gelora/menoreh.jpg', ringkasan: '', isi: '', draf: false }
     : JSON.parse(JSON.stringify(list[state.editingIndex]));
 
   el.innerHTML = `
-    <form id="form-berita" class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200 space-y-5">
+    <form id="form-berita" class="glass-card rounded-[28px] p-6 sm:p-8 space-y-5">
       <div class="flex items-center justify-between pb-4 border-b border-stone-200">
         <h2 class="font-heading font-bold text-xl text-slate-900">${isNew ? '✍️ Tulis Berita Baru' : '✏️ Edit Berita'}</h2>
         <button type="button" id="cancel-berita" class="px-4 py-2 rounded-xl bg-stone-100 font-semibold text-xs">← Kembali</button>
       </div>
       <div>
         <label class="block text-xs font-bold text-slate-700 mb-1">Judul Berita *</label>
-        <input id="b-judul" type="text" required value="${esc(item.judul)}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-semibold" />
+        <input id="b-judul" type="text" required value="${esc(item.judul)}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm font-semibold" />
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal *</label>
-          <input id="b-tanggal" type="date" required value="${esc(item.tanggal)}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+          <input id="b-tanggal" type="date" required value="${esc(item.tanggal)}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Kategori</label>
-          <select id="b-kat" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white font-semibold">
+          <select id="b-kat" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm bg-white font-semibold">
             ${['Kegiatan Warga', 'Pertanian', 'Pengumuman', 'KKN'].map((k) => `<option value="${k}" ${item.kategori === k ? 'selected' : ''}>${k}</option>`).join('')}
           </select>
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Penulis</label>
-          <input id="b-penulis" type="text" value="${esc(item.penulis)}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+          <input id="b-penulis" type="text" value="${esc(item.penulis)}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
         </div>
       </div>
-      <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 flex flex-col sm:flex-row items-center gap-4">
+      <div class="p-4 rounded-2xl bg-white/75 border border-white shadow-sm flex flex-col sm:flex-row items-center gap-4">
         <img id="b-foto-prev" src="${esc(item.foto_sampul)}" alt="Sampul" class="w-28 h-20 rounded-xl object-cover border border-stone-200" />
         <div class="space-y-1.5 flex-1">
           <label class="block text-xs font-bold text-slate-800">Foto Sampul Berita (kompresi otomatis ≤ 500 KB)</label>
@@ -828,11 +852,11 @@ function renderBerita(el) {
       </div>
       <div>
         <label class="block text-xs font-bold text-slate-700 mb-1">Ringkasan Singkat *</label>
-        <textarea id="b-ringkasan" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">${esc(item.ringkasan)}</textarea>
+        <textarea id="b-ringkasan" rows="2" required class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm">${esc(item.ringkasan)}</textarea>
       </div>
       <div>
         <label class="block text-xs font-bold text-slate-700 mb-1">Isi Lengkap Berita *</label>
-        <textarea id="b-isi" rows="8" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm leading-relaxed">${esc(item.isi)}</textarea>
+        <textarea id="b-isi" rows="8" required class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm leading-relaxed">${esc(item.isi)}</textarea>
       </div>
       <label class="inline-flex items-center gap-2.5 p-3.5 rounded-2xl bg-stone-50 border border-stone-200 cursor-pointer text-sm font-semibold">
         <input id="b-draf" type="checkbox" ${item.draf ? 'checked' : ''} class="w-4 h-4 accent-emerald-700" />
@@ -873,7 +897,7 @@ function renderBerita(el) {
       tanggal: document.getElementById('b-tanggal').value,
       kategori: document.getElementById('b-kat').value,
       penulis: document.getElementById('b-penulis').value.trim() || 'Admin Tegalsari',
-      foto_sampul: document.getElementById('b-foto-url').value.trim() || '/images/cards/berita-warga.svg',
+      foto_sampul: document.getElementById('b-foto-url').value.trim() || '/images/gelora/menoreh.jpg',
       ringkasan: document.getElementById('b-ringkasan').value.trim(),
       isi: document.getElementById('b-isi').value.trim(),
       draf: document.getElementById('b-draf').checked
@@ -912,7 +936,7 @@ function renderWisataHomestay(el) {
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           ${list.map((it, idx) => `
-            <div class="bg-white rounded-2xl p-4 border border-stone-200 flex items-center justify-between gap-3">
+            <div class="editorial-card rounded-2xl p-4 flex items-center justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
                 <img src="${esc(it.foto_sampul)}" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-stone-200" />
                 <div class="min-w-0">
@@ -939,12 +963,12 @@ function renderWisataHomestay(el) {
   const isNew = state.editingIndex === -2;
   const item = isNew
     ? (isWisata
-        ? { slug: '', padukuhan: 'Tegalsari', nama: '', kategori: 'Alam', unggulan: true, ringkasan: '', deskripsi: '', foto_sampul: '/images/cards/wisata-toga.svg', galeri: [], jam_operasional: '08.00 – 16.30 WIB', harga: 'Gratis / Hubungi pengelola', fasilitas: ['Parkir', 'Pemandu Warga'], waktu_terbaik: 'Pagi hari', tips: '', link_maps: '', whatsapp_pengelola: '6281234567890', nama_pengelola: 'Pokdarwis Tegalsari' }
-        : { slug: '', padukuhan: 'Tegalsari', nama: '', nama_pemilik: '', unggulan: true, harga_per_malam: 150000, satuan_harga: 'per kamar / malam', jumlah_kamar: 2, kapasitas: 4, ringkasan: '', deskripsi: '', foto_sampul: '/images/cards/homestay-joglo.svg', galeri: [], fasilitas: ['Kamar Bersih', 'Air Hangat', 'Parkir'], aturan_rumah: ['Menjaga ketenangan malam hari'], link_maps: '', whatsapp_pemilik: '6281234567890' })
+        ? { slug: '', padukuhan: 'Tegalsari', nama: '', kategori: 'Alam', unggulan: true, ringkasan: '', deskripsi: '', foto_sampul: '/images/gelora/crop-puncak-kabut.jpg', galeri: [], jam_operasional: '08.00 – 16.30 WIB', harga: 'Gratis / Hubungi pengelola', fasilitas: ['Parkir', 'Pemandu Warga'], waktu_terbaik: 'Pagi hari', tips: '', link_maps: '', whatsapp_pengelola: '6281234567890', nama_pengelola: 'Pokdarwis Tegalsari' }
+        : { slug: '', padukuhan: 'Tegalsari', nama: '', nama_pemilik: '', unggulan: true, harga_per_malam: 150000, satuan_harga: 'per kamar / malam', jumlah_kamar: 2, kapasitas: 4, ringkasan: '', deskripsi: '', foto_sampul: '/images/gelora/crop-dusun-lereng.jpg', galeri: [], fasilitas: ['Kamar Bersih', 'Air Hangat', 'Parkir'], aturan_rumah: ['Menjaga ketenangan malam hari'], link_maps: '', whatsapp_pemilik: '6281234567890' })
     : JSON.parse(JSON.stringify(list[state.editingIndex]));
 
   el.innerHTML = `
-    <form id="form-wh" class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200 space-y-5">
+    <form id="form-wh" class="glass-card rounded-[28px] p-6 sm:p-8 space-y-5">
       <div class="flex items-center justify-between pb-4 border-b border-stone-200">
         <h2 class="font-heading font-bold text-xl text-slate-900">${isNew ? '+ Tambah' : '✏️ Edit'} ${isWisata ? 'Objek Wisata' : 'Homestay Warga'}</h2>
         <button type="button" id="cancel-wh" class="px-4 py-2 rounded-xl bg-stone-100 font-semibold text-xs">← Kembali</button>
@@ -953,19 +977,19 @@ function renderWisataHomestay(el) {
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Nama ${isWisata ? 'Wisata' : 'Homestay'} *</label>
-          <input id="wh-nama" type="text" required value="${esc(item.nama)}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+          <input id="wh-nama" type="text" required value="${esc(item.nama)}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
         </div>
         ${isWisata ? `
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Kategori Wisata</label>
-            <select id="wh-kat" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white font-semibold">
+            <select id="wh-kat" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm bg-white font-semibold">
               ${['Edukasi', 'Alam', 'Agro', 'Budaya'].map((k) => `<option value="${k}" ${item.kategori === k ? 'selected' : ''}>${k}</option>`).join('')}
             </select>
           </div>
         ` : `
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Nama Pemilik Homestay *</label>
-            <input id="wh-pemilik" type="text" required value="${esc(item.nama_pemilik)}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+            <input id="wh-pemilik" type="text" required value="${esc(item.nama_pemilik)}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
           </div>
         `}
       </div>
@@ -974,31 +998,31 @@ function renderWisataHomestay(el) {
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Jam Operasional</label>
-            <input id="wh-jam" type="text" value="${esc(item.jam_operasional)}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+            <input id="wh-jam" type="text" value="${esc(item.jam_operasional)}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Harga / Info Tiket</label>
-            <input id="wh-harga-teks" type="text" value="${esc(item.harga)}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+            <input id="wh-harga-teks" type="text" value="${esc(item.harga)}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
           </div>
         </div>
       ` : `
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Harga per Malam (Rupiah) *</label>
-            <input id="wh-harga-num" type="number" required value="${item.harga_per_malam}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+            <input id="wh-harga-num" type="number" required value="${item.harga_per_malam}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Jumlah Kamar</label>
-            <input id="wh-kamar" type="number" value="${item.jumlah_kamar}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+            <input id="wh-kamar" type="number" value="${item.jumlah_kamar}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Kapasitas Tamu</label>
-            <input id="wh-kap" type="number" value="${item.kapasitas}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+            <input id="wh-kap" type="number" value="${item.kapasitas}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
           </div>
         </div>
       `}
 
-      <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 flex items-center gap-4">
+      <div class="p-4 rounded-2xl bg-white/75 border border-white shadow-sm flex items-center gap-4">
         <img id="wh-foto-prev" src="${esc(item.foto_sampul)}" class="w-24 h-20 rounded-xl object-cover border border-stone-200" />
         <div class="space-y-1.5 flex-1">
           <label class="block text-xs font-bold text-slate-800">Foto Sampul (otomatis dikompresi ke WebP)</label>
@@ -1009,21 +1033,21 @@ function renderWisataHomestay(el) {
 
       <div>
         <label class="block text-xs font-bold text-slate-700 mb-1">Ringkasan Singkat *</label>
-        <textarea id="wh-ringkasan" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">${esc(item.ringkasan)}</textarea>
+        <textarea id="wh-ringkasan" rows="2" required class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm">${esc(item.ringkasan)}</textarea>
       </div>
       <div>
         <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Lengkap *</label>
-        <textarea id="wh-deskripsi" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">${esc(item.deskripsi)}</textarea>
+        <textarea id="wh-deskripsi" rows="4" required class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm">${esc(item.deskripsi)}</textarea>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Daftar Fasilitas (pisahkan koma)</label>
-          <input id="wh-fasilitas" type="text" value="${esc((item.fasilitas || []).join(', '))}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+          <input id="wh-fasilitas" type="text" value="${esc((item.fasilitas || []).join(', '))}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp (otomatis diformat ke 628xxx) *</label>
-          <input id="wh-wa" type="text" required value="${esc(isWisata ? item.whatsapp_pengelola : item.whatsapp_pemilik)}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-mono" />
+          <input id="wh-wa" type="text" required value="${esc(isWisata ? item.whatsapp_pengelola : item.whatsapp_pemilik)}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm font-mono" />
         </div>
       </div>
 
@@ -1031,17 +1055,17 @@ function renderWisataHomestay(el) {
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Tips Berkunjung</label>
-            <input id="wh-tips" type="text" value="${esc(item.tips || '')}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+            <input id="wh-tips" type="text" value="${esc(item.tips || '')}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Link Google Maps</label>
-            <input id="wh-maps" type="text" value="${esc(item.link_maps || '')}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+            <input id="wh-maps" type="text" value="${esc(item.link_maps || '')}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
           </div>
         </div>
       ` : `
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Aturan Rumah (satu per baris)</label>
-          <textarea id="wh-aturan" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">${esc((item.aturan_rumah || []).join('\n'))}</textarea>
+          <textarea id="wh-aturan" rows="3" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm">${esc((item.aturan_rumah || []).join('\n'))}</textarea>
         </div>
       `}
 
@@ -1123,7 +1147,7 @@ function renderHasilBumi(el) {
       <div class="space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="font-heading font-extrabold text-2xl text-slate-900">🧺 Hasil Bumi, Tanaman Lokal, &amp; Suguhan Warga</h2>
+            <h2 class="swash-section text-2xl sm:text-3xl text-primary-dark">🧺 Hasil Bumi, Tanaman Lokal, &amp; Suguhan Warga</h2>
             <p class="text-sm text-slate-600">Promosikan hasil kebun warga (salak, pisang, teh, kopi, bibit tanaman, atau suguhan kunjungan).</p>
           </div>
           <button id="btn-new-hb" type="button" class="btn-primary text-xs">+ Tambah Hasil Bumi</button>
@@ -1131,7 +1155,7 @@ function renderHasilBumi(el) {
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           ${list.map((h, idx) => `
-            <div class="bg-white rounded-2xl p-4 border border-stone-200 flex items-center justify-between gap-3">
+            <div class="editorial-card rounded-2xl p-4 flex items-center justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
                 <img src="${esc(h.foto)}" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-stone-200" />
                 <div class="min-w-0">
@@ -1157,11 +1181,11 @@ function renderHasilBumi(el) {
 
   const isNew = state.editingIndex === -2;
   const item = isNew
-    ? { slug: '', padukuhan: 'Tegalsari', nama: '', kategori: 'Hasil Bumi & Kebun', aktif: true, status_ketersediaan: 'Tersedia musiman di kebun warga', musim_panen: 'Sepanjang tahun', foto: '/images/cards/hasil-bumi.svg', ringkasan: '', deskripsi: '', tautan_tanaman: '', whatsapp_kontak: '6281234567890', nama_kontak: 'Pokdarwis Tegalsari' }
+    ? { slug: '', padukuhan: 'Tegalsari', nama: '', kategori: 'Hasil Bumi & Kebun', aktif: true, status_ketersediaan: 'Tersedia musiman di kebun warga', musim_panen: 'Sepanjang tahun', foto: '/images/gelora/crop-lembah-hijau.jpg', ringkasan: '', deskripsi: '', tautan_tanaman: '', whatsapp_kontak: '6281234567890', nama_kontak: 'Pokdarwis Tegalsari' }
     : JSON.parse(JSON.stringify(list[state.editingIndex]));
 
   el.innerHTML = `
-    <form id="form-hb" class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200 space-y-4">
+    <form id="form-hb" class="glass-card rounded-[28px] p-6 sm:p-8 space-y-4">
       <div class="flex items-center justify-between pb-3 border-b border-stone-200">
         <h2 class="font-heading font-bold text-xl text-slate-900">${isNew ? '+ Tambah Hasil Bumi' : '✏️ Edit Hasil Bumi'}</h2>
         <button type="button" id="cancel-hb" class="px-4 py-2 rounded-xl bg-stone-100 font-semibold text-xs">← Kembali</button>
@@ -1169,24 +1193,24 @@ function renderHasilBumi(el) {
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Nama Hasil Bumi / Tanaman *</label>
-          <input id="hb-nama" type="text" required value="${esc(item.nama)}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+          <input id="hb-nama" type="text" required value="${esc(item.nama)}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Kelompok</label>
-          <select id="hb-kat" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white font-semibold">
+          <select id="hb-kat" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm bg-white font-semibold">
             ${['Hasil Bumi & Kebun', 'Tanaman Lokal', 'Olahan Warga'].map((k) => `<option value="${k}" ${item.kategori === k ? 'selected' : ''}>${k}</option>`).join('')}
           </select>
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Musim Panen / Ketersediaan</label>
-          <input id="hb-musim" type="text" value="${esc(item.musim_panen)}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+          <input id="hb-musim" type="text" value="${esc(item.musim_panen)}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan Skala / Status</label>
-          <input id="hb-status" type="text" value="${esc(item.status_ketersediaan)}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+          <input id="hb-status" type="text" value="${esc(item.status_ketersediaan)}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
         </div>
       </div>
-      <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 flex items-center gap-4">
+      <div class="p-4 rounded-2xl bg-white/75 border border-white shadow-sm flex items-center gap-4">
         <img id="hb-foto-prev" src="${esc(item.foto)}" class="w-20 h-16 rounded-xl object-cover" />
         <div class="flex-1 space-y-1">
           <input id="hb-foto-file" type="file" accept="image/*" class="text-xs" />
@@ -1195,16 +1219,16 @@ function renderHasilBumi(el) {
       </div>
       <div>
         <label class="block text-xs font-bold text-slate-700 mb-1">Ringkasan *</label>
-        <input id="hb-ringkasan" type="text" required value="${esc(item.ringkasan)}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+        <input id="hb-ringkasan" type="text" required value="${esc(item.ringkasan)}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
       </div>
       <div>
         <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Lengkap *</label>
-        <textarea id="hb-deskripsi" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">${esc(item.deskripsi)}</textarea>
+        <textarea id="hb-deskripsi" rows="3" required class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm">${esc(item.deskripsi)}</textarea>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp Kontak</label>
-          <input id="hb-wa" type="text" value="${esc(item.whatsapp_kontak)}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-mono" />
+          <input id="hb-wa" type="text" value="${esc(item.whatsapp_kontak)}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm font-mono" />
         </div>
         <div class="flex items-end">
           <label class="inline-flex items-center gap-2 p-3 rounded-xl bg-primary-soft border border-emerald-200 cursor-pointer text-xs font-bold">
@@ -1269,12 +1293,12 @@ function renderGaleri(el) {
 
   el.innerHTML = `
     <div class="space-y-6">
-      <div class="bg-white rounded-2xl p-6 border border-stone-200 space-y-4">
-        <h2 class="font-heading font-extrabold text-2xl text-slate-900">🖼️ Galeri Foto (Bisa Unggah Banyak Sekaligus)</h2>
+      <div class="glass-card rounded-[28px] p-6 space-y-4">
+        <h2 class="swash-section text-2xl sm:text-3xl text-primary-dark">🖼️ Galeri Foto (Bisa Unggah Banyak Sekaligus)</h2>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Album / Kategori</label>
-            <select id="g-kat" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white font-semibold">
+            <select id="g-kat" class="w-full px-3 py-2 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm bg-white font-semibold">
               <option value="Wisata">Wisata</option>
               <option value="Alam">Alam</option>
               <option value="Kegiatan">Kegiatan Warga</option>
@@ -1283,7 +1307,7 @@ function renderGaleri(el) {
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Kredit Fotografer</label>
-            <input id="g-kredit" type="text" value="Dokumentasi Warga Tegalsari" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+            <input id="g-kredit" type="text" value="Dokumentasi Warga Tegalsari" class="w-full px-3 py-2 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Foto</label>
@@ -1294,7 +1318,7 @@ function renderGaleri(el) {
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         ${fotos.map((f, idx) => `
-          <div class="bg-white rounded-2xl p-3.5 border border-stone-200 space-y-2">
+          <div class="editorial-card rounded-2xl p-3.5 space-y-2">
             <img src="${esc(f.file)}" alt="${esc(f.alt || f.judul)}" class="w-full h-36 object-cover rounded-xl" />
             <input type="text" data-idx="${idx}" data-field="judul" value="${esc(f.judul)}" placeholder="Judul foto" class="gal-inp w-full px-2.5 py-1.5 rounded-lg border border-stone-300 text-xs font-semibold" />
             <div class="flex items-center justify-between pt-1">
@@ -1365,7 +1389,7 @@ function renderPublikasi(el) {
       <div class="space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="font-heading font-extrabold text-2xl text-slate-900">📖 Publikasi Digital (Guidebook &amp; Photomagazine)</h2>
+            <h2 class="swash-section text-2xl sm:text-3xl text-primary-dark">📖 Publikasi Digital (Guidebook &amp; Photomagazine)</h2>
             <p class="text-sm text-slate-600">Cukup unggah 1 berkas PDF — otomatis tampil sebagai majalah Flipbook interaktif.</p>
           </div>
           <button id="btn-new-pub" type="button" class="btn-primary text-xs">+ Unggah Publikasi Baru</button>
@@ -1373,7 +1397,7 @@ function renderPublikasi(el) {
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           ${list.map((p, idx) => `
-            <div class="bg-white rounded-2xl p-4 border border-stone-200 flex items-center justify-between gap-3">
+            <div class="editorial-card rounded-2xl p-4 flex items-center justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
                 <img src="${esc(p.sampul)}" class="w-14 h-20 rounded-xl object-cover border border-stone-200 shrink-0" />
                 <div class="min-w-0">
@@ -1404,7 +1428,7 @@ function renderPublikasi(el) {
     : JSON.parse(JSON.stringify(list[state.editingIndex]));
 
   el.innerHTML = `
-    <form id="form-pub" class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200 space-y-4">
+    <form id="form-pub" class="glass-card rounded-[28px] p-6 sm:p-8 space-y-4">
       <div class="flex items-center justify-between pb-3 border-b border-stone-200">
         <h2 class="font-heading font-bold text-xl text-slate-900">${isNew ? '+ Unggah Publikasi Baru' : '✏️ Edit Publikasi'}</h2>
         <button type="button" id="cancel-pub" class="px-4 py-2 rounded-xl bg-stone-100 font-semibold text-xs">← Kembali</button>
@@ -1412,11 +1436,11 @@ function renderPublikasi(el) {
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="sm:col-span-2">
           <label class="block text-xs font-bold text-slate-700 mb-1">Judul Publikasi *</label>
-          <input id="p-judul" type="text" required value="${esc(item.judul)}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+          <input id="p-judul" type="text" required value="${esc(item.judul)}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Jenis</label>
-          <select id="p-jenis" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white font-semibold">
+          <select id="p-jenis" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm bg-white font-semibold">
             ${['Guidebook', 'Photomagazine', 'Leaflet', 'Laporan'].map((j) => `<option value="${j}" ${item.jenis === j ? 'selected' : ''}>${j}</option>`).join('')}
           </select>
         </div>
@@ -1424,25 +1448,25 @@ function renderPublikasi(el) {
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Tahun</label>
-          <input id="p-tahun" type="number" value="${item.tahun}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+          <input id="p-tahun" type="number" value="${item.tahun}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Jumlah Halaman</label>
-          <input id="p-hal" type="number" value="${item.jumlah_halaman}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+          <input id="p-hal" type="number" value="${item.jumlah_halaman}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Ukuran Berkas</label>
-          <input id="p-ukuran" type="text" value="${esc(item.ukuran_berkas)}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+          <input id="p-ukuran" type="text" value="${esc(item.ukuran_berkas)}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
         </div>
       </div>
-      <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
+      <div class="p-4 rounded-2xl bg-white/75 border border-white shadow-sm space-y-2">
         <label class="block text-xs font-bold text-slate-800">📄 Unggah Berkas PDF (≤ 15 MB)</label>
         <input id="p-pdf-file" type="file" accept="application/pdf" class="text-xs" />
-        <input id="p-pdf-url" type="text" required value="${esc(item.file_pdf)}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
+        <input id="p-pdf-url" type="text" required value="${esc(item.file_pdf)}" class="w-full px-3 py-2 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-xs bg-white" />
       </div>
       <div>
         <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Publikasi *</label>
-        <textarea id="p-ringkasan" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">${esc(item.ringkasan)}</textarea>
+        <textarea id="p-ringkasan" rows="3" required class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm">${esc(item.ringkasan)}</textarea>
       </div>
       <label class="inline-flex items-center gap-2.5 p-3 rounded-xl bg-primary-soft border border-emerald-200 cursor-pointer text-sm font-semibold">
         <input id="p-flip" type="checkbox" ${item.flipbook ? 'checked' : ''} class="w-4 h-4 accent-emerald-700" />
@@ -1516,7 +1540,7 @@ function renderLanjutan(el) {
     const pages = state.data.halaman_bebas || [];
     if (state.editingIndex === -1) {
       el.innerHTML = navBar + `
-        <div class="bg-white rounded-2xl p-6 border border-stone-200 space-y-4">
+        <div class="glass-card rounded-[28px] p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="font-heading font-bold text-xl text-slate-900">Halaman Bebas (Untuk Program Baru Tanpa Merombak Kode)</h2>
@@ -1548,7 +1572,7 @@ function renderLanjutan(el) {
         : JSON.parse(JSON.stringify(pages[state.editingIndex]));
 
       el.innerHTML = navBar + `
-        <div class="bg-white rounded-2xl p-6 border border-stone-200 space-y-5">
+        <div class="glass-card rounded-[28px] p-6 space-y-5">
           <div class="flex items-center justify-between pb-3 border-b border-stone-200">
             <h2 class="font-heading font-bold text-xl text-slate-900">${isNew ? '+ Buat Halaman Baru' : '✏️ Susun Blok Halaman'}</h2>
             <button id="cancel-hbp" type="button" class="px-3.5 py-2 rounded-xl bg-stone-100 font-semibold text-xs">← Kembali</button>
@@ -1556,11 +1580,11 @@ function renderLanjutan(el) {
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Judul Halaman *</label>
-              <input id="hbp-judul" type="text" value="${esc(pageObj.judul)}" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+              <input id="hbp-judul" type="text" value="${esc(pageObj.judul)}" class="w-full px-3.5 py-2 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Subjudul Singkat</label>
-              <input id="hbp-sub" type="text" value="${esc(pageObj.subjudul || '')}" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+              <input id="hbp-sub" type="text" value="${esc(pageObj.subjudul || '')}" class="w-full px-3.5 py-2 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-4 text-xs font-semibold">
@@ -1599,7 +1623,7 @@ function renderLanjutan(el) {
         const holder = document.getElementById('blok-list-holder');
         if (!holder) return;
         holder.innerHTML = (pageObj.blok_konten || []).map((b, bi) => `
-          <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
+          <div class="p-4 rounded-2xl bg-white/75 border border-white shadow-sm space-y-2">
             <div class="flex items-center justify-between text-xs font-bold text-primary-dark">
               <span>Blok #${bi + 1} · ${b.tipe.toUpperCase()}</span>
               <button type="button" data-rm="${bi}" class="rm-blok px-2 py-0.5 rounded bg-red-50 text-red-800">Hapus</button>
@@ -1682,11 +1706,11 @@ function renderLanjutan(el) {
   } else {
     const menus = JSON.parse(JSON.stringify(state.data.menu || []));
     el.innerHTML = navBar + `
-      <div class="bg-white rounded-2xl p-6 border border-stone-200 space-y-4">
+      <div class="glass-card rounded-[28px] p-6 space-y-4">
         <h2 class="font-heading font-bold text-xl text-slate-900">🧭 Atur Tampilan &amp; Urutan Menu Navigasi</h2>
         <div class="space-y-3">
           ${menus.map((m, idx) => `
-            <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 flex flex-wrap items-center justify-between gap-3">
+            <div class="p-4 rounded-2xl bg-white/75 border border-white shadow-sm flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-center gap-3">
                 <input type="checkbox" data-midx="${idx}" class="menu-chk w-4 h-4 accent-emerald-700" ${m.aktif !== false ? 'checked' : ''} />
                 <input type="text" data-midx="${idx}" value="${esc(m.label)}" class="menu-lbl px-3 py-1.5 rounded-lg border border-stone-300 text-sm font-bold bg-white w-44" />
@@ -1730,77 +1754,77 @@ function renderPengaturan(el) {
 
   el.innerHTML = `
     <div class="space-y-6">
-      <form id="form-pengaturan" class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200 space-y-5">
-        <h2 class="font-heading font-extrabold text-2xl text-slate-900">⚙️ Pengaturan Situs, Profil Wilayah, &amp; Warna</h2>
+      <form id="form-pengaturan" class="glass-card rounded-[28px] p-6 sm:p-8 space-y-5">
+        <h2 class="swash-section text-2xl sm:text-3xl text-primary-dark">⚙️ Pengaturan Situs, Profil Wilayah, &amp; Warna</h2>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Nama Situs / Wilayah</label>
-            <input id="s-nama" type="text" value="${esc(peng.nama_situs)}" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm font-bold" />
+            <input id="s-nama" type="text" value="${esc(peng.nama_situs)}" class="w-full px-3.5 py-2 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm font-bold" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Subjudul Kalurahan/Desa</label>
-            <input id="s-sub" type="text" value="${esc(peng.subjudul_wilayah)}" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+            <input id="s-sub" type="text" value="${esc(peng.subjudul_wilayah)}" class="w-full px-3.5 py-2 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
           </div>
           <div class="sm:col-span-2">
             <label class="block text-xs font-bold text-slate-700 mb-1">Tagline Beranda</label>
-            <input id="s-tag" type="text" value="${esc(peng.tagline)}" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+            <input id="s-tag" type="text" value="${esc(peng.tagline)}" class="w-full px-3.5 py-2 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
           </div>
           <div class="sm:col-span-2">
             <label class="block text-xs font-bold text-slate-700 mb-1">Sambutan Singkat Beranda</label>
-            <textarea id="s-sambutan" rows="3" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm">${esc(peng.sambutan_isi)}</textarea>
+            <textarea id="s-sambutan" rows="3" class="w-full px-3.5 py-2 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm">${esc(peng.sambutan_isi)}</textarea>
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp Utama Pengelola (628xxx)</label>
-            <input id="s-wa" type="text" value="${esc(peng.whatsapp_utama)}" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm font-mono" />
+            <input id="s-wa" type="text" value="${esc(peng.whatsapp_utama)}" class="w-full px-3.5 py-2 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm font-mono" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Alamat Domain Website (untuk tautan QR)</label>
-            <input id="s-domain" type="text" value="${esc(peng.domain_qr)}" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm font-mono" />
+            <input id="s-domain" type="text" value="${esc(peng.domain_qr)}" class="w-full px-3.5 py-2 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm font-mono" />
           </div>
           <div class="sm:col-span-2">
             <label class="block text-xs font-bold text-slate-700 mb-1">Alamat Lengkap di Footer</label>
-            <input id="s-alamat" type="text" value="${esc(peng.alamat)}" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+            <input id="s-alamat" type="text" value="${esc(peng.alamat)}" class="w-full px-3.5 py-2 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
           </div>
         </div>
 
-        <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
-          <div class="text-xs font-bold uppercase text-primary-dark">🎨 Pilihan Tema Warna Teduh &amp; Nyaman Dibaca</div>
+        <div class="p-4 rounded-2xl bg-white/75 border border-white space-y-3">
+          <div class="text-xs font-extrabold uppercase text-primary-dark">🎨 Pilihan Tema Warna Website</div>
           <div class="flex flex-wrap gap-2">
-            <button type="button" data-preset="hijau-teduh" class="preset-color-btn px-3.5 py-2 rounded-xl bg-emerald-800 text-white font-semibold text-xs">
-              🌿 Hijau Daun Teduh &amp; Putih Gading (Rekomendasi Ramah Lansia)
+            <button type="button" data-preset="gelora" class="preset-color-btn px-4 py-2 rounded-full bg-primary text-white font-bold text-xs shadow-sm">
+              ✨ Identitas Gelora Girimulyo (Biru Langit &amp; Lumut Menoreh — Utama)
             </button>
-            <button type="button" data-preset="biru-tenang" class="preset-color-btn px-3.5 py-2 rounded-xl bg-teal-800 text-white font-semibold text-xs">
-              💧 Hijau Toska Pegunungan Sejuk
+            <button type="button" data-preset="hijau-teduh" class="preset-color-btn px-4 py-2 rounded-full bg-emerald-800 text-white font-semibold text-xs">
+              🌿 Hijau Daun Teduh
             </button>
-            <button type="button" data-preset="kayu-hangat" class="preset-color-btn px-3.5 py-2 rounded-xl bg-stone-700 text-white font-semibold text-xs">
-              🏡 Cokelat Kayu &amp; Krem Lembut
+            <button type="button" data-preset="biru-tenang" class="preset-color-btn px-4 py-2 rounded-full bg-teal-800 text-white font-semibold text-xs">
+              💧 Hijau Toska Pegunungan
             </button>
           </div>
-          <input id="c-prim" type="hidden" value="${esc(w.primary || '#1F6343')}" />
-          <input id="c-dark" type="hidden" value="${esc(w.primary_dark || '#164A31')}" />
-          <input id="c-sec" type="hidden" value="${esc(w.secondary || '#2D6A4F')}" />
+          <input id="c-prim" type="hidden" value="${esc(w.primary || '#215746')}" />
+          <input id="c-dark" type="hidden" value="${esc(w.primary_dark || '#173F32')}" />
+          <input id="c-sec" type="hidden" value="${esc(w.secondary || '#767551')}" />
         </div>
 
         <div class="pt-4 border-t border-stone-200 space-y-4">
           <h3 class="font-heading font-bold text-lg text-slate-900">📜 Sejarah &amp; Data Wilayah</h3>
-          <textarea id="pr-sejarah" rows="4" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm">${esc(prof.sejarah)}</textarea>
+          <textarea id="pr-sejarah" rows="4" class="w-full px-3.5 py-2 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm">${esc(prof.sejarah)}</textarea>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Luas Wilayah</label>
-              <input id="pr-luas" type="text" value="${esc(prof.data_wilayah?.luas_wilayah)}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs" />
+              <input id="pr-luas" type="text" value="${esc(prof.data_wilayah?.luas_wilayah)}" class="w-full px-3 py-2 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-xs" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Jumlah KK</label>
-              <input id="pr-kk" type="number" value="${prof.data_wilayah?.jumlah_kk || 0}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs" />
+              <input id="pr-kk" type="number" value="${prof.data_wilayah?.jumlah_kk || 0}" class="w-full px-3 py-2 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-xs" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Penduduk</label>
-              <input id="pr-jiwa" type="number" value="${prof.data_wilayah?.jumlah_penduduk || 0}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs" />
+              <input id="pr-jiwa" type="number" value="${prof.data_wilayah?.jumlah_penduduk || 0}" class="w-full px-3 py-2 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-xs" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Jumlah RT</label>
-              <input id="pr-rt" type="number" value="${prof.data_wilayah?.jumlah_rt || 0}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs" />
+              <input id="pr-rt" type="number" value="${prof.data_wilayah?.jumlah_rt || 0}" class="w-full px-3 py-2 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-xs" />
             </div>
           </div>
         </div>
@@ -1811,7 +1835,7 @@ function renderPengaturan(el) {
       </form>
 
       <!-- Cadangan Data & Sinkronisasi GitHub Gratis -->
-      <div class="bg-white rounded-2xl p-6 border border-stone-200 space-y-4">
+      <div class="glass-card rounded-[28px] p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 class="font-heading font-bold text-lg text-slate-900">☁️ Penyimpanan Online Gratis (GitHub) &amp; Cadangan Data</h3>
@@ -1820,9 +1844,9 @@ function renderPengaturan(el) {
           <button id="btn-export-backup" type="button" class="btn-outline text-xs">⬇️ Unduh Cadangan Data (.json)</button>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-          <input id="gh-owner" type="text" placeholder="Username GitHub (mis. padukuhan-tegalsari)" value="${esc(state.ghConfig.owner)}" class="px-3 py-2 rounded-xl border border-stone-300" />
-          <input id="gh-repo" type="text" placeholder="Nama Repo (mis. website-tegalsari)" value="${esc(state.ghConfig.repo)}" class="px-3 py-2 rounded-xl border border-stone-300" />
-          <input id="gh-token" type="password" placeholder="Token Akses GitHub" value="${esc(state.ghConfig.token)}" class="px-3 py-2 rounded-xl border border-stone-300" />
+          <input id="gh-owner" type="text" placeholder="Username GitHub (mis. padukuhan-tegalsari)" value="${esc(state.ghConfig.owner)}" class="px-3 py-2 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner" />
+          <input id="gh-repo" type="text" placeholder="Nama Repo (mis. website-tegalsari)" value="${esc(state.ghConfig.repo)}" class="px-3 py-2 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner" />
+          <input id="gh-token" type="password" placeholder="Token Akses GitHub" value="${esc(state.ghConfig.token)}" class="px-3 py-2 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner" />
         </div>
         <button id="save-gh-cfg" type="button" class="px-4 py-2 rounded-xl bg-slate-800 text-white font-semibold text-xs">Simpan Koneksi GitHub di Perangkat Ini</button>
       </div>
@@ -1832,20 +1856,20 @@ function renderPengaturan(el) {
   el.querySelectorAll('.preset-color-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const p = btn.getAttribute('data-preset');
-      if (p === 'hijau-teduh') {
+      if (p === 'gelora') {
+        document.getElementById('c-prim').value = '#215746';
+        document.getElementById('c-dark').value = '#173F32';
+        document.getElementById('c-sec').value = '#767551';
+      } else if (p === 'hijau-teduh') {
         document.getElementById('c-prim').value = '#1F6343';
         document.getElementById('c-dark').value = '#164A31';
         document.getElementById('c-sec').value = '#2D6A4F';
-      } else if (p === 'biru-tenang') {
+      } else {
         document.getElementById('c-prim').value = '#115E59';
         document.getElementById('c-dark').value = '#134E4A';
         document.getElementById('c-sec').value = '#0F766E';
-      } else {
-        document.getElementById('c-prim').value = '#57534E';
-        document.getElementById('c-dark').value = '#44403C';
-        document.getElementById('c-sec').value = '#2D6A4F';
       }
-      showToast('Tema teduh dipilih — klik "Simpan Pengaturan" untuk menerapkan.');
+      showToast('Tema dipilih — klik "Simpan Pengaturan" untuk menerapkan.');
     });
   });
 
