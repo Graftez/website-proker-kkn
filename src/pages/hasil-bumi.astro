@@ -8,11 +8,11 @@ const items = hasilBumiList.filter((h) => h.aktif !== false);
 const kategoriSet = ['Semua', ...Array.from(new Set(items.map((h) => h.kategori).filter(Boolean)))];
 ---
 
-<BaseLayout title="Hasil Bumi & Potensi Lokal" description="Promosi tanaman lokal (TOGA & anggrek), hasil bumi kebun warga (salak, pisang, kopi, teh), dan suguhan rumahan Padukuhan Tegalsari.">
+<BaseLayout title="Produk Lokal, Kuliner, & Hasil Bumi" description="Produk unggulan, kuliner, dan hasil kebun masyarakat Padukuhan Tegalsari, Sabrang Kidul, & Desa Wisata Purwosari (Kopi Tumpang Sari, Teh Gumilir, Pie Salak, Geblek Numani, & TOGA).">
   <PageHeader
-    badge="Agrikultur & Potensi Masyarakat"
-    title="Hasil Bumi & Tanaman"
-    subtitle="Mengenal ragam hasil kebun dan tanaman yang tumbuh subur di perbukitan Girimulyo — mulai dari TOGA, bunga anggrek, salak, pisang, kopi & teh rakyat, hingga suguhan kunjungan."
+    badge="Produk Unggulan & Kuliner Desa Wisata Purwosari"
+    title="Produk Lokal & Hasil Bumi"
+    subtitle="Mengenal ragam produk olahan warga, suvenir kuliner rujukan Jadesta Kemenparekraf, serta hasil kebun TOGA dari kawasan Padukuhan Tegalsari & Sabrang Kidul."
     bgImage="/images/gelora/persawahan-kulonprogo.jpg"
     variant="forest"
   />
@@ -21,7 +21,7 @@ const kategoriSet = ['Semua', ...Array.from(new Set(items.map((h) => h.kategori)
     <div class="glass-card rounded-3xl p-5 flex items-start gap-3.5 text-sm text-slate-700">
       <span class="text-xl shrink-0" aria-hidden="true">🧺</span>
       <div>
-        <strong>Ketersediaan Alami Kebun Warga:</strong> Hasil bumi dan tanaman di bawah ini mengikuti musim panen alami kebun keluarga warga Padukuhan Tegalsari. Silakan tanyakan ketersediaan panen melalui WhatsApp sebelum atau saat berkunjung.
+        <strong>Keterangan Produk &amp; Kisaran Harga Sementara:</strong> Produk suvenir dan kuliner khas (seperti Kopi Tumpang Sari, Teh Gumilir, Pie Salak, dan Geblek Numani) mengacu pada direktori <strong>Desa Wisata Purwosari di Jadesta Kemenparekraf</strong>. Silakan hubungi pengelola melalui WhatsApp untuk konfirmasi stok sebelum atau saat berkunjung.
       </div>
     </div>
 
@@ -45,7 +45,7 @@ const kategoriSet = ['Semua', ...Array.from(new Set(items.map((h) => h.kategori)
       {items.map((item) => {
         const urlWa = waLink(
           item.whatsapp_kontak,
-          `Halo ${item.nama_kontak || 'Pengelola Tegalsari'}, saya melihat halaman Hasil Bumi & Potensi Tegalsari dan ingin menanyakan informasi/ketersediaan *${item.nama}*.`
+          `Halo ${item.nama_kontak || 'Pengelola Desa Wisata Purwosari'}, saya melihat informasi *${item.nama}* di website Tegalsari & Sabrang Kidul dan ingin menanyakan ketersediaannya.`
         );
         return (
           <article

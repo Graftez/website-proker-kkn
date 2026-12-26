@@ -3,53 +3,125 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import tanamanList from '../../data/tanaman.json';
 
-const kategoriSet = ['Semua', ...Array.from(new Set(tanamanList.map((t) => t.kategori).filter(Boolean)))];
+const countToga = tanamanList.filter((t) => t.kategori === 'TOGA').length;
+const countAnggrek = tanamanList.filter((t) => t.kategori === 'Anggrek').length;
+const countBurung = tanamanList.filter((t) => t.kategori === 'Burung').length;
+
+const babInfo = [
+  {
+    id: 'Semua',
+    icon: '📗',
+    label: 'Semua Isi Buku Saku',
+    sub: `${tanamanList.length} Entri Lengkap`,
+    desc: 'Menampilkan seluruh isi Buku Saku Padukuhan Tegalsari (TOGA, Anggrek, dan Burung).'
+  },
+  {
+    id: 'TOGA',
+    icon: '🌿',
+    label: 'Bab 1 · TOGA',
+    sub: `${countToga} Tanaman Berkhasiat`,
+    desc: 'Seluruh tanaman obat keluarga & rempah berkhasiat beserta takaran pengolahan aman sesuai FROTI Kemenkes.'
+  },
+  {
+    id: 'Anggrek',
+    icon: '🌸',
+    label: 'Bab 2 · Anggrek',
+    sub: `${countAnggrek} Spesies Anggrek`,
+    desc: 'Koleksi anggrek lokal, Puspa Pesona, hingga anggrek endemik Jawa & Menoreh yang dirawat warga Tegalsari.'
+  },
+  {
+    id: 'Burung',
+    icon: '🐦',
+    label: 'Bab 3 · Burung',
+    sub: `${countBurung} Spesies Burung Liar`,
+    desc: 'Panduan identifikasi burung liar perbukitan Tegalsari (Raja-Udang Meninting, Sikatan Cacing, dll.) & etika pengamatan.'
+  }
+];
+
+function badgeLabel(kat) {
+  if (kat === 'TOGA') return '🌿 Bab 1 · TOGA Berkhasiat';
+  if (kat === 'Anggrek') return '🌸 Bab 2 · Anggrek';
+  if (kat === 'Burung') return '🐦 Bab 3 · Burung';
+  return kat;
+}
 ---
 
-<BaseLayout title="Katalog Tanaman Lokal" description="Laman rujukan informasi Tanaman Obat Keluarga (TOGA), anggrek, dan tanaman kebun warga Padukuhan Tegalsari.">
+<BaseLayout
+  title="Buku Saku Biodiversitas Tegalsari (TOGA, Anggrek, & Burung)"
+  description="Buku Saku Digital Padukuhan Tegalsari, Kalurahan Purwosari: panduan ringkas 3 bab meliputi Tanaman Obat Keluarga (TOGA berkhasiat), Anggrek lokal, dan Burung liar."
+>
   <PageHeader
-    badge="Biodiversity & Edukasi Flora"
-    title="Katalog Tanaman"
-    subtitle="Kumpulan rujukan ilmiah Tanaman Obat Keluarga (TOGA), bunga anggrek, dan tanaman perkebunan yang tumbuh subur di Padukuhan Tegalsari."
+    badge="Fokus Utama Masyarakat · Padukuhan Tegalsari"
+    title="Buku Saku Tegalsari"
+    subtitle="Panduan saku digital dan rujukan QR tiga kekayaan hayati utama Padukuhan Tegalsari: (1) TOGA / Tanaman Berkhasiat, (2) Anggrek Lokal, serta (3) Burung Liar Perbukitan Menoreh."
     bgImage="/images/gelora/sawah-bukit-menoreh.jpg"
     variant="forest"
-  />
+  >
+    <div class="flex flex-wrap justify-center gap-3 pt-2 no-print">
+      <button id="btn-print-bukusaku" type="button" class="btn-primary text-sm">
+        🖨️ Cetak / Simpan PDF Buku Saku
+      </button>
+      <a href="/peta" class="btn-outline text-sm">
+        🗺️ Lihat Peta Sebaran TOGA &amp; Dusun
+      </a>
+    </div>
+  </PageHeader>
 
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-20 pb-12 space-y-8">
-    <div class="glass-card p-4 sm:p-5 rounded-3xl flex flex-col md:flex-row gap-4 md:items-center md:justify-between">
-      <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter Kategori Tanaman">
-        {kategoriSet.map((kat, idx) => (
-          <button
-            type="button"
-            data-kat={kat}
-            class={`tanaman-kat-btn min-h-[42px] px-4 py-2 rounded-full text-sm font-bold transition ${
-              idx === 0
-                ? 'bg-primary text-white shadow-sm'
-                : 'bg-white/75 text-slate-700 hover:bg-white'
-            }`}
-          >
-            {kat}
-          </button>
-        ))}
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-20 pb-14 space-y-8">
+    <!-- Pemilih 3 Bab Utama Buku Saku -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 no-print" role="tablist" aria-label="Pilih Bab Buku Saku">
+      {babInfo.map((bab, idx) => (
+        <button
+          type="button"
+          data-kat={bab.id}
+          class={`tanaman-kat-btn text-left rounded-3xl p-4 border transition ${
+            idx === 0
+              ? 'bg-primary text-white border-primary shadow-md'
+              : 'glass-card text-slate-800 hover:bg-white border-white'
+          }`}
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-2xl" aria-hidden="true">{bab.icon}</span>
+            <span class={`text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${
+              idx === 0 ? 'bg-white/20 text-white' : 'bg-primary-soft text-primary-dark'
+            }`}>
+              {bab.sub}
+            </span>
+          </div>
+          <div class="font-heading font-extrabold text-base mt-2">{bab.label}</div>
+          <p class={`text-xs mt-1 leading-relaxed line-clamp-2 ${idx === 0 ? 'text-emerald-50/95' : 'text-slate-600'}`}>
+            {bab.desc}
+          </p>
+        </button>
+      ))}
+    </div>
+
+    <!-- Bar Pencarian Cepat & Info Bab Aktif -->
+    <div class="glass-card p-4 sm:p-5 rounded-3xl flex flex-col md:flex-row gap-4 md:items-center md:justify-between no-print">
+      <div class="text-sm text-slate-700">
+        <strong id="bab-active-heading" class="text-primary-dark font-extrabold">📗 Menampilkan Semua Bab Buku Saku</strong>
+        <span class="hidden sm:inline"> — Klik kartu spesies untuk membaca lembar lengkap atau pindai QR di lapangan.</span>
       </div>
 
-      <div class="relative w-full md:w-80">
+      <div class="relative w-full md:w-88">
         <input
           id="cari-tanaman"
           type="search"
-          placeholder="Cari nama tanaman atau nama ilmiah..."
-          aria-label="Cari tanaman"
+          placeholder="Cari nama TOGA, anggrek, burung, atau Latin..."
+          aria-label="Cari isi buku saku"
           class="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-full border border-slate-200 bg-white/95 focus:border-primary text-sm"
         />
         <span class="absolute left-3.5 top-2.5 text-slate-400" aria-hidden="true">🔍</span>
       </div>
     </div>
 
+    <!-- Daftar Kartu Lembar Buku Saku -->
     <div id="tanaman-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
       {tanamanList.map((t) => {
         const aktifLokasi = (t.lokasi_tanam || []).filter((l) => l.aktif !== false);
+        const kodeUtama = aktifLokasi[0]?.kode_label || '';
         const kodeList = aktifLokasi.map((l) => l.kode_label).join(', ');
-        const searchIndex = `${t.nama_lokal} ${(t.nama_lain || []).join(' ')} ${t.nama_ilmiah} ${t.famili} ${kodeList}`.toLowerCase();
+        const searchIndex = `${t.nama_lokal} ${(t.nama_lain || []).join(' ')} ${t.nama_ilmiah} ${t.famili} ${t.kategori} ${t.manfaat_utama} ${kodeList}`.toLowerCase();
         return (
           <article
             data-kategori={t.kategori}
@@ -57,11 +129,22 @@ const kategoriSet = ['Semua', ...Array.from(new Set(tanamanList.map((t) => t.kat
             class="tanaman-card group editorial-card rounded-[28px] overflow-hidden flex flex-col"
           >
             <a href={`/tanaman/${t.slug}`} class="block relative h-52 overflow-hidden">
-              <img src={t.foto_utama} alt={t.nama_lokal} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent"></div>
+              <img
+                src={t.foto_utama}
+                alt={t.nama_lokal}
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></div>
               <span class="absolute top-3.5 left-3.5 px-3.5 py-1 rounded-full glass-pill text-primary-dark text-xs font-extrabold">
-                {t.kategori}
+                {badgeLabel(t.kategori)}
               </span>
+              {kodeUtama && (
+                <span class="absolute bottom-3 right-3.5 px-2.5 py-0.5 rounded-full bg-slate-950/80 text-amber-200 font-mono text-[11px] font-bold">
+                  {kodeUtama}
+                </span>
+              )}
             </a>
 
             <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
@@ -71,7 +154,7 @@ const kategoriSet = ['Semua', ...Array.from(new Set(tanamanList.map((t) => t.kat
                 </h2>
                 <p class="text-sm italic text-gelora-moss font-semibold">{t.nama_ilmiah}</p>
                 <p class="text-xs font-medium text-slate-500 mt-0.5">Famili: {t.famili}</p>
-                <p class="text-sm text-slate-600 mt-3 line-clamp-2 leading-relaxed">{t.manfaat_utama}</p>
+                <p class="text-sm text-slate-700 mt-3 line-clamp-3 leading-relaxed">{t.manfaat_utama}</p>
               </div>
 
               <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
@@ -79,7 +162,7 @@ const kategoriSet = ['Semua', ...Array.from(new Set(tanamanList.map((t) => t.kat
                   📍 {aktifLokasi[0]?.nama_area || 'Padukuhan Tegalsari'}
                 </span>
                 <a href={`/tanaman/${t.slug}`} class="text-sm font-extrabold text-primary hover:text-gelora-maroon shrink-0">
-                  Baca Detail →
+                  Lembar Saku →
                 </a>
               </div>
             </div>
@@ -89,7 +172,7 @@ const kategoriSet = ['Semua', ...Array.from(new Set(tanamanList.map((t) => t.kat
     </div>
 
     <div id="tanaman-empty" class="hidden glass-card rounded-3xl p-10 text-center">
-      <p class="font-semibold text-slate-600">Tidak ditemukan tanaman yang cocok dengan pencarian Anda.</p>
+      <p class="font-semibold text-slate-600">Tidak ditemukan entri Buku Saku yang cocok dengan pencarian Anda.</p>
     </div>
   </section>
 
@@ -101,6 +184,35 @@ const kategoriSet = ['Semua', ...Array.from(new Set(tanamanList.map((t) => t.kat
       var input = document.getElementById('cari-tanaman');
       var cards = document.querySelectorAll('.tanaman-card');
       var empty = document.getElementById('tanaman-empty');
+      var heading = document.getElementById('bab-active-heading');
+      var printBtn = document.getElementById('btn-print-bukusaku');
+
+      var titles = {
+        Semua: '📗 Menampilkan Semua Bab Buku Saku (TOGA, Anggrek, & Burung)',
+        TOGA: '🌿 Bab 1: Tanaman Obat Keluarga (TOGA & Tanaman Berkhasiat)',
+        Anggrek: '🌸 Bab 2: Koleksi & Konservasi Anggrek Lokal Tegalsari',
+        Burung: '🐦 Bab 3: Panduan Pengamatan Burung Liar Tegalsari'
+      };
+
+      function setActiveTab(kat) {
+        activeKat = kat || 'Semua';
+        btns.forEach(function (b) {
+          var isSel = b.getAttribute('data-kat') === activeKat;
+          var badge = b.querySelector('span:last-child');
+          var desc = b.querySelector('p');
+          if (isSel) {
+            b.className = 'tanaman-kat-btn text-left rounded-3xl p-4 border transition bg-primary text-white border-primary shadow-md';
+            if (badge) badge.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-white/20 text-white';
+            if (desc) desc.className = 'text-xs mt-1 leading-relaxed line-clamp-2 text-emerald-50/95';
+          } else {
+            b.className = 'tanaman-kat-btn text-left rounded-3xl p-4 border transition glass-card text-slate-800 hover:bg-white border-white';
+            if (badge) badge.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-primary-soft text-primary-dark';
+            if (desc) desc.className = 'text-xs mt-1 leading-relaxed line-clamp-2 text-slate-600';
+          }
+        });
+        if (heading) heading.textContent = titles[activeKat] || titles.Semua;
+        applyFilter();
+      }
 
       function applyFilter() {
         var visible = 0;
@@ -118,12 +230,7 @@ const kategoriSet = ['Semua', ...Array.from(new Set(tanamanList.map((t) => t.kat
 
       btns.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          activeKat = btn.getAttribute('data-kat') || 'Semua';
-          btns.forEach(function (b) {
-            b.className = 'tanaman-kat-btn min-h-[42px] px-4 py-2 rounded-full text-sm font-bold transition bg-white/75 text-slate-700 hover:bg-white';
-          });
-          btn.className = 'tanaman-kat-btn min-h-[42px] px-4 py-2 rounded-full text-sm font-bold transition bg-primary text-white shadow-sm';
-          applyFilter();
+          setActiveTab(btn.getAttribute('data-kat') || 'Semua');
         });
       });
 
@@ -132,6 +239,19 @@ const kategoriSet = ['Semua', ...Array.from(new Set(tanamanList.map((t) => t.kat
           query = input.value.trim().toLowerCase();
           applyFilter();
         });
+      }
+
+      if (printBtn) {
+        printBtn.addEventListener('click', function () {
+          window.print();
+        });
+      }
+
+      // Dukungan parameter URL ?bab=TOGA / ?bab=Anggrek / ?bab=Burung
+      var urlParams = new URLSearchParams(window.location.search);
+      var initBab = urlParams.get('bab');
+      if (initBab && (initBab === 'TOGA' || initBab === 'Anggrek' || initBab === 'Burung')) {
+        setActiveTab(initBab);
       }
     })();
   </script>

@@ -1,77 +1,538 @@
 ---
+import 'leaflet/dist/leaflet.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import pengaturan from '../data/pengaturan.json';
+import petaPurwosari from '../data/peta_purwosari.json';
+import wisataList from '../data/wisata.json';
+import homestayList from '../data/homestay.json';
 
 const webgis = pengaturan.webgis || {
   url: 'https://tianova97-web.github.io/latihan-webgis-pohon/',
-  judul: 'Peta Interaktif WebGIS Padukuhan Tegalsari',
-  penyusun: 'Tim Pemetaan QGIS KKN-PPM UGM Gelora Girimulyo',
-  status: 'Dalam tahap pemutakhiran data lapangan',
-  deskripsi: 'Peta interaktif berbasis QGIS yang memuat pemetaan pohon, tanaman, dan titik wilayah Padukuhan Tegalsari.'
+  judul: 'Peta Interaktif & Batas Padukuhan Kalurahan Purwosari',
+  penyusun: 'Tim Pemetaan KKN-PPM UGM Gelora Girimulyo',
+  status: 'Batas 13 Padukuhan Aktif',
+  deskripsi: 'Peta wilayah Kalurahan Purwosari yang ringan dengan batas aktual 13 padukuhan.'
 };
+
+const padukuhanFokus = petaPurwosari.padukuhan.filter((p) => p.fokus_utama);
+const padukuhanLain = petaPurwosari.padukuhan.filter((p) => !p.fokus_utama);
+
+const mapPayload = JSON.stringify({
+  peta: {
+    kalurahan: petaPurwosari.kalurahan,
+    pusat_kalurahan: petaPurwosari.pusat_kalurahan,
+    pusat_dua_dukuh: petaPurwosari.pusat_dua_dukuh,
+    link_gmaps_purwosari: petaPurwosari.link_gmaps_purwosari,
+    batas_kalurahan: petaPurwosari.batas_kalurahan,
+    padukuhan: petaPurwosari.padukuhan.map((p) => ({
+      slug: p.slug,
+      nama: p.nama,
+      fokus_utama: p.fokus_utama,
+      warna: p.warna,
+      pusat: p.pusat,
+      link_gmaps: p.link_gmaps,
+      ringkasan: p.ringkasan,
+      polygon: p.polygon
+    })),
+    zona_toga: petaPurwosari.zona_toga
+  },
+  poi: [
+    ...wisataList.map((w) => ({
+      tipe: 'Wisata',
+      nama: w.nama,
+      padukuhan: w.padukuhan,
+      harga: w.harga,
+      url: `/wisata/${w.slug}`,
+      lat: w.koordinat?.lat,
+      lng: w.koordinat?.lng
+    })),
+    ...homestayList.map((h) => ({
+      tipe: 'Homestay',
+      nama: h.nama,
+      padukuhan: h.padukuhan,
+      harga: `Rp ${Number(h.harga_per_malam).toLocaleString('id-ID')} / malam`,
+      url: `/homestay/${h.slug}`,
+      lat: h.koordinat?.lat,
+      lng: h.koordinat?.lng
+    }))
+  ].filter((x) => x.lat && x.lng)
+});
 ---
 
-<BaseLayout title="Peta Interaktif (WebGIS)" description={webgis.deskripsi}>
+<BaseLayout title="Peta Wilayah & Batas Padukuhan Purwosari" description={webgis.deskripsi}>
   <PageHeader
-    badge="Pemetaan Digital Wilayah (QGIS)"
-    title="Peta Interaktif"
-    subtitle={webgis.deskripsi}
+    badge="Pemetaan Spasial Ramah Resource · Kalurahan Purwosari"
+    title="Peta Wilayah & Batas Dusun"
+    subtitle="Menampilkan batas aktual seluruh 13 padukuhan di Kalurahan Purwosari, Girimulyo (berdasarkan data BIG & Pemprov DIY) dengan fokus utama Padukuhan Tegalsari & Sabrang Kidul."
     bgImage="/images/gelora/sawah-bukit-menoreh.jpg"
     variant="sky"
   >
-    <div class="flex flex-wrap justify-center gap-3 pt-2">
-      <button id="btn-webgis-fullscreen" type="button" class="btn-primary text-sm">
-        ⛶ Perbesar Layar Penuh
-      </button>
-      <a href={webgis.url} target="_blank" rel="noopener noreferrer" class="btn-outline text-sm">
-        ↗ Buka WebGIS di Tab Baru
+    <!-- Tautan Langsung Google Maps Resmi (Sesuai Link GMaps Pengguna) -->
+    <div class="flex flex-wrap justify-center gap-2.5 pt-2">
+      <a
+        href={petaPurwosari.link_gmaps_purwosari}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary text-xs sm:text-sm"
+      >
+        📍 Buka Kalurahan Purwosari di Google Maps ↗
+      </a>
+      <a
+        href={pengaturan.link_maps_sabrang_kidul}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-outline text-xs sm:text-sm"
+      >
+        📍 Batas Sabrang Kidul di Google Maps ↗
       </a>
     </div>
   </PageHeader>
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-20 pb-12">
-    <section id="webgis-container" class="glass-card rounded-[30px] p-3 sm:p-5 space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2 px-2 pt-1 text-xs sm:text-sm text-slate-700">
-        <div>
-          <strong>Petunjuk:</strong> Gunakan tombol <strong>+ / −</strong> pada peta untuk memperbesar, dan klik titik objek pada peta untuk membaca keterangannya.
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-20 pb-14 space-y-8">
+    <!-- Pemilih Mode Peta: 1) Peta Batas 13 Padukuhan (Ringan & Aktif) vs 2) WebGIS QGIS Pohon Rekan (Dimuat Saat Diklik) -->
+    <div class="glass-card rounded-3xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Mode Tampilan Peta">
+        <button
+          id="tab-map-batas"
+          type="button"
+          class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold bg-primary text-white shadow-sm transition"
+        >
+          🗺️ Peta Batas 13 Padukuhan Purwosari (Ringan)
+        </button>
+        <button
+          id="tab-map-webgis"
+          type="button"
+          class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/85 text-slate-700 hover:bg-white border border-slate-200 transition"
+        >
+          🌳 WebGIS Pohon Rekan (QGIS)
+        </button>
+      </div>
+
+      <button id="btn-map-fullscreen" type="button" class="btn-outline !min-h-[38px] !px-4 !py-1.5 text-xs">
+        ⛶ Layar Penuh
+      </button>
+    </div>
+
+    <!-- PANEL 1: PETA RINGAN CANVAS LEAFLET DENGAN BATAS AKTUAL 13 PADUKUHAN PURWOSARI -->
+    <section id="panel-map-batas" class="glass-card rounded-[30px] p-4 sm:p-6 space-y-4">
+      <!-- Kontrol Cepat Ramah Pengguna -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-slate-200/70">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-zoom-purwosari" type="button" class="px-3.5 py-1.5 rounded-full bg-primary text-white text-xs font-bold shadow-sm">
+            🔍 Seluruh Purwosari (13 Dukuh)
+          </button>
+          <button id="btn-zoom-duadukuh" type="button" class="px-3.5 py-1.5 rounded-full bg-emerald-100 text-primary-dark hover:bg-emerald-200 text-xs font-extrabold transition">
+            🎯 Fokus Tegalsari &amp; Sabrang Kidul
+          </button>
         </div>
-        <a href={pengaturan.link_maps} target="_blank" rel="noopener noreferrer" class="font-extrabold text-primary hover:underline">
-          🧭 Rute Google Maps Menuju Tegalsari →
+
+        <div class="flex flex-wrap items-center gap-3 text-xs font-bold text-slate-700">
+          <div class="inline-flex rounded-full border border-slate-200 bg-white p-0.5">
+            <button id="btn-base-street" type="button" class="px-3 py-1 rounded-full bg-slate-800 text-white text-xs font-bold">
+              Peta Ringan
+            </button>
+            <button id="btn-base-sat" type="button" class="px-3 py-1 rounded-full text-slate-700 hover:bg-slate-100 text-xs font-bold">
+              Citra Satelit
+            </button>
+          </div>
+
+          <label class="inline-flex items-center gap-1.5 cursor-pointer bg-white/85 px-3 py-1.5 rounded-full border border-slate-200">
+            <input id="chk-layer-poi" type="checkbox" checked class="accent-emerald-700 w-3.5 h-3.5" />
+            <span>Titik Wisata &amp; Homestay</span>
+          </label>
+
+          <label class="inline-flex items-center gap-1.5 cursor-pointer bg-white/85 px-3 py-1.5 rounded-full border border-slate-200">
+            <input id="chk-layer-toga" type="checkbox" class="accent-emerald-700 w-3.5 h-3.5" />
+            <span>Zona Konservasi TOGA (Peta 2025)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Kanvas Peta -->
+      <div class="relative w-full h-[490px] sm:h-[580px] rounded-2xl overflow-hidden border border-white shadow-inner bg-emerald-50/50">
+        <div id="purwosari-leaflet-map" class="w-full h-full z-10"></div>
+      </div>
+
+      <!-- Legenda Jelas & Ramah Lansia -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs text-slate-600">
+        <div class="flex flex-wrap items-center gap-4">
+          <span class="inline-flex items-center gap-1.5 font-bold text-slate-800">
+            <span class="w-3.5 h-3.5 rounded bg-[#215746] inline-block border border-white shadow-sm"></span>
+            <span>Padukuhan Tegalsari (Fokus 1)</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 font-bold text-slate-800">
+            <span class="w-3.5 h-3.5 rounded bg-[#8C1C38] inline-block border border-white shadow-sm"></span>
+            <span>Padukuhan Sabrang Kidul (Fokus 2)</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 font-semibold">
+            <span class="w-3.5 h-3.5 rounded bg-amber-300/60 border-2 border-amber-500 inline-block"></span>
+            <span>11 Padukuhan Lain se-Kalurahan Purwosari</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 font-semibold">
+            <span class="w-4 h-0.5 bg-cyan-500 inline-block"></span>
+            <span>Batas Kalurahan Purwosari</span>
+          </span>
+        </div>
+        <span class="text-[11px] text-slate-500">
+          Sumber batas: BIG, Data Spasial Pemprov DIY, &amp; Peta Biodiversitas Kel. Purwosari (2025)
+        </span>
+      </div>
+    </section>
+
+    <!-- PANEL 2: WEBGIS POHON REKAN (LAZY ON-DEMAND AGAR 0 BEBAN MEMORI SAAT BELUM DIKLIK!) -->
+    <section id="panel-map-webgis" class="hidden glass-card rounded-[30px] p-4 sm:p-6 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs sm:text-sm text-slate-700">
+        <div>
+          <strong>Peta WebGIS Pohon (QGIS Rekan):</strong> Memuat pemetaan titik pohon &amp; vegetasi detail.
+        </div>
+        <a href={webgis.url} target="_blank" rel="noopener noreferrer" class="font-extrabold text-primary hover:underline">
+          ↗ Buka WebGIS di Tab Baru
         </a>
       </div>
 
-      <div class="relative w-full h-[540px] sm:h-[650px] rounded-2xl overflow-hidden border border-white shadow-inner bg-stone-100">
+      <div class="relative w-full h-[520px] sm:h-[620px] rounded-2xl overflow-hidden border border-white shadow-inner bg-stone-100">
         <iframe
           id="webgis-iframe"
-          src={webgis.url}
+          data-src={webgis.url}
           title={webgis.judul}
           class="w-full h-full border-0"
-          loading="lazy"
           allow="geolocation; fullscreen"
         ></iframe>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 px-2 pb-1 text-xs text-slate-600">
-        <span>Disusun oleh: <strong>{webgis.penyusun || 'Tim Pemetaan KKN'}</strong></span>
-        {webgis.status && <span class="px-2.5 py-0.5 rounded-full bg-white/80 font-semibold">Status: {webgis.status}</span>}
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-600">
+        <span>Disusun oleh: <strong>{webgis.penyusun}</strong></span>
+        {webgis.status && <span class="px-2.5 py-0.5 rounded-full bg-white/80 font-semibold">{webgis.status}</span>}
+      </div>
+    </section>
+
+    <!-- DIREKTORI 13 PADUKUHAN DI KALURAHAN PURWOSARI (KLIK UNTUK FOKUS DI PETA / BUKA GOOGLE MAPS) -->
+    <section class="space-y-5">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-gelora-maroon">✦ Cakupan Wilayah Kalurahan Purwosari</span>
+        <h2 class="swash-section text-3xl text-slate-900 mt-1">Daftar 13 Padukuhan &amp; Batas Aktual</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Klik tombol <strong>Lihat Batas di Peta</strong> pada salah satu padukuhan di bawah untuk menyorot batas wilayahnya secara langsung.
+        </p>
+      </div>
+
+      <!-- 2 Padukuhan Fokus Utama -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {padukuhanFokus.map((p) => (
+          <div class="editorial-card rounded-3xl p-6 border-2 border-emerald-700/25 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span
+                  class="px-3 py-1 rounded-full text-xs font-extrabold text-white"
+                  style={`background:${p.warna};`}
+                >
+                  ★ Wilayah Fokus Aktif
+                </span>
+                <span class="font-mono text-xs text-slate-500">
+                  {p.pusat.lat.toFixed(4)}, {p.pusat.lng.toFixed(4)}
+                </span>
+              </div>
+              <h3 class="font-heading font-extrabold text-xl text-slate-900 mt-3">Padukuhan {p.nama}</h3>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">{p.ringkasan}</p>
+            </div>
+            <div class="flex flex-wrap gap-2.5 pt-2">
+              <button
+                type="button"
+                data-focus-dukuh={p.slug}
+                class="focus-dukuh-btn btn-primary !min-h-[40px] !px-4 !py-1.5 text-xs"
+              >
+                🎯 Lihat Batas di Peta
+              </button>
+              <a
+                href={p.link_gmaps}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline !min-h-[40px] !px-4 !py-1.5 text-xs"
+              >
+                📍 Google Maps ↗
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- 11 Padukuhan Lain di Kalurahan Purwosari (Siap Dikembangkan) -->
+      <div class="glass-card rounded-3xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-heading font-extrabold text-base text-slate-800">
+            11 Padukuhan Lainnya di Kalurahan Purwosari (Batas Aktual Tersedia &amp; Siap Dikembangkan)
+          </h3>
+          <span class="text-xs font-semibold text-primary-dark bg-primary-soft px-3 py-1 rounded-full">
+            Total 13 Padukuhan se-Purwosari
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          {padukuhanLain.map((p) => (
+            <div class="bg-white/90 rounded-2xl p-4 border border-slate-200/80 flex flex-col justify-between gap-3">
+              <div>
+                <div class="font-heading font-bold text-base text-slate-900">Padukuhan {p.nama}</div>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">{p.ringkasan}</p>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-100">
+                <button
+                  type="button"
+                  data-focus-dukuh={p.slug}
+                  class="focus-dukuh-btn text-xs font-extrabold text-primary hover:text-gelora-maroon"
+                >
+                  🎯 Sorot Batas di Peta
+                </button>
+                <a
+                  href={p.link_gmaps}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-semibold text-slate-500 hover:text-slate-800"
+                >
+                  GMaps ↗
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   </div>
 
-  <script is:inline>
-    (function () {
-      var btn = document.getElementById('btn-webgis-fullscreen');
-      var box = document.getElementById('webgis-container');
-      if (btn && box) {
-        btn.addEventListener('click', function () {
-          if (!document.fullscreenElement) {
-            if (box.requestFullscreen) box.requestFullscreen();
-          } else {
-            if (document.exitFullscreen) document.exitFullscreen();
-          }
+  <script id="purwosari-map-json" type="application/json" set:html={mapPayload}></script>
+
+  <script>
+    import L from 'leaflet';
+
+    const raw = document.getElementById('purwosari-map-json')?.textContent || '{}';
+    const payload = JSON.parse(raw);
+    const peta = payload.peta || {};
+    const poiList = payload.poi || [];
+
+    const mapEl = document.getElementById('purwosari-leaflet-map');
+    if (mapEl && peta.padukuhan) {
+      // Gunakan Canvas Renderer agar ringan di memori & anti patah-patah (60/120 FPS)!
+      const map = L.map(mapEl, {
+        preferCanvas: true,
+        scrollWheelZoom: false, // Tidak menjebak scroll halaman sampai peta diklik
+        center: [peta.pusat_kalurahan.lat, peta.pusat_kalurahan.lng],
+        zoom: 14
+      });
+
+      map.on('click', () => map.scrollWheelZoom.enable());
+      map.on('mouseout', () => map.scrollWheelZoom.disable());
+
+      const streetTiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap · Batas BIG & Pemprov DIY'
+      });
+
+      const satTiles = L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        {
+          maxZoom: 19,
+          attribution: 'Tiles &copy; Esri, Maxar · Batas BIG & Pemprov DIY'
+        }
+      );
+
+      streetTiles.addTo(map);
+
+      // 1. Garis Batas Luar Kalurahan Purwosari
+      const kalurahanLayer = L.polygon(peta.batas_kalurahan, {
+        color: '#06B6D4',
+        weight: 3.5,
+        fill: false,
+        interactive: false
+      }).addTo(map);
+
+      // 2. Poligon Batas Aktual 13 Padukuhan
+      const dukuhLayers = {};
+      const boundsDuaDukuh = L.latLngBounds([]);
+
+      peta.padukuhan.forEach((d) => {
+        const isFokus = d.fokus_utama;
+        const poly = L.polygon(d.polygon, {
+          color: isFokus ? d.warna : '#D97706',
+          weight: isFokus ? 2.6 : 1.8,
+          dashArray: isFokus ? null : '5,4',
+          fillColor: isFokus ? d.warna : '#F59E0B',
+          fillOpacity: isFokus ? 0.24 : 0.08
+        }).addTo(map);
+
+        if (isFokus) {
+          d.polygon.forEach((pt) => boundsDuaDukuh.extend(pt));
+        }
+
+        poly.bindPopup(`
+          <div style="min-width:210px;font-family:system-ui,sans-serif;">
+            <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:${isFokus ? d.warna : '#92400E'};">
+              ${isFokus ? '★ Padukuhan Fokus Utama' : 'Padukuhan Kalurahan Purwosari'}
+            </div>
+            <div style="font-size:16px;font-weight:800;color:#0F172A;margin-top:2px;">Padukuhan ${d.nama}</div>
+            <p style="font-size:12.5px;color:#334155;margin:6px 0 10px;line-height:1.45;">${d.ringkasan}</p>
+            <a href="${d.link_gmaps}" target="_blank" rel="noopener noreferrer"
+               style="display:inline-block;padding:6px 12px;border-radius:999px;background:#215746;color:#fff;font-size:12px;font-weight:700;text-decoration:none;">
+              📍 Buka di Google Maps ↗
+            </a>
+          </div>
+        `);
+
+        // Label nama padukuhan ringan di titik pusat
+        L.marker([d.pusat.lat, d.pusat.lng], {
+          interactive: true,
+          icon: L.divIcon({
+            className: 'dukuh-map-label',
+            html: `<span style="display:inline-block;padding:2px 7px;border-radius:999px;font-size:${isFokus ? '11.5px' : '10.5px'};font-weight:800;white-space:nowrap;background:${isFokus ? d.warna : 'rgba(255,255,255,0.88)'};color:${isFokus ? '#FFFFFF' : '#1E293B'};border:1px solid ${isFokus ? '#FFFFFF' : 'rgba(180,83,9,0.35)'};box-shadow:0 2px 6px rgba(0,0,0,0.15);transform:translate(-50%,-50%);">${d.nama}</span>`,
+            iconSize: [0, 0]
+          })
+        })
+          .addTo(map)
+          .on('click', () => poly.openPopup());
+
+        dukuhLayers[d.slug] = poly;
+      });
+
+      map.fitBounds(kalurahanLayer.getBounds(), { padding: [18, 18] });
+
+      // 3. Layer Titik Wisata & Homestay (Aktif)
+      const poiGroup = L.layerGroup().addTo(map);
+      poiList.forEach((p) => {
+        const isWisata = p.tipe === 'Wisata';
+        const marker = L.circleMarker([p.lat, p.lng], {
+          radius: 7,
+          color: '#FFFFFF',
+          weight: 2,
+          fillColor: isWisata ? '#0284C7' : '#D97706',
+          fillOpacity: 0.95
+        });
+        marker.bindPopup(`
+          <div style="min-width:200px;font-family:system-ui,sans-serif;">
+            <div style="font-size:11px;font-weight:800;color:${isWisata ? '#0369A1' : '#B45309'};">
+              ${isWisata ? '🏞️ Daya Tarik Wisata' : '🏡 Homestay Warga'} · ${p.padukuhan}
+            </div>
+            <div style="font-size:15px;font-weight:800;color:#0F172A;margin-top:2px;">${p.nama}</div>
+            <div style="font-size:12px;color:#475569;margin:4px 0 8px;">${p.harga || ''}</div>
+            <a href="${p.url}" style="display:inline-block;padding:5px 11px;border-radius:999px;background:#215746;color:#fff;font-size:12px;font-weight:700;text-decoration:none;">
+              Lihat Detail →
+            </a>
+          </div>
+        `);
+        poiGroup.addLayer(marker);
+      });
+
+      // 4. Layer Sebaran Konservasi TOGA (115 Petak dari TOGA.PDF — Dimuat hanya saat dicentang!)
+      const togaGroup = L.layerGroup();
+      let togaBuilt = false;
+      function ensureTogaLayer() {
+        if (togaBuilt) return;
+        togaBuilt = true;
+        (peta.zona_toga || []).forEach((z) => {
+          const p = L.polygon(z.polygon, {
+            color: '#1E293B',
+            weight: 1,
+            fillColor: z.warna,
+            fillOpacity: 0.72
+          });
+          p.bindPopup(`
+            <div style="font-family:system-ui,sans-serif;">
+              <div style="font-size:11px;font-weight:800;color:#215746;">🌿 Zona Konservasi TOGA (Peta 2025)</div>
+              <div style="font-size:15px;font-weight:800;color:#0F172A;">Tanaman: ${z.jenis}</div>
+              <div style="font-size:12px;color:#475569;">Wilayah: Padukuhan ${z.padukuhan}</div>
+            </div>
+          `);
+          togaGroup.addLayer(p);
         });
       }
-    })();
+
+      // Event Tombol Kontrol
+      document.getElementById('btn-zoom-purwosari')?.addEventListener('click', () => {
+        map.fitBounds(kalurahanLayer.getBounds(), { padding: [18, 18] });
+      });
+
+      document.getElementById('btn-zoom-duadukuh')?.addEventListener('click', () => {
+        if (boundsDuaDukuh.isValid()) map.fitBounds(boundsDuaDukuh, { padding: [28, 28] });
+      });
+
+      const btnStreet = document.getElementById('btn-base-street');
+      const btnSat = document.getElementById('btn-base-sat');
+      btnStreet?.addEventListener('click', () => {
+        if (map.hasLayer(satTiles)) map.removeLayer(satTiles);
+        if (!map.hasLayer(streetTiles)) map.addLayer(streetTiles);
+        btnStreet.className = 'px-3 py-1 rounded-full bg-slate-800 text-white text-xs font-bold';
+        if (btnSat) btnSat.className = 'px-3 py-1 rounded-full text-slate-700 hover:bg-slate-100 text-xs font-bold';
+      });
+      btnSat?.addEventListener('click', () => {
+        if (map.hasLayer(streetTiles)) map.removeLayer(streetTiles);
+        if (!map.hasLayer(satTiles)) map.addLayer(satTiles);
+        btnSat.className = 'px-3 py-1 rounded-full bg-slate-800 text-white text-xs font-bold';
+        if (btnStreet) btnStreet.className = 'px-3 py-1 rounded-full text-slate-700 hover:bg-slate-100 text-xs font-bold';
+      });
+
+      document.getElementById('chk-layer-poi')?.addEventListener('change', (e) => {
+        const target = e.target;
+        if (target && 'checked' in target && target.checked) map.addLayer(poiGroup);
+        else map.removeLayer(poiGroup);
+      });
+
+      document.getElementById('chk-layer-toga')?.addEventListener('change', (e) => {
+        const target = e.target;
+        if (target && 'checked' in target && target.checked) {
+          ensureTogaLayer();
+          map.addLayer(togaGroup);
+        } else {
+          map.removeLayer(togaGroup);
+        }
+      });
+
+      // Tombol "Lihat Batas di Peta" dari daftar 13 padukuhan di bawah
+      document.querySelectorAll('.focus-dukuh-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const slug = btn.getAttribute('data-focus-dukuh') || '';
+          const poly = dukuhLayers[slug];
+          if (poly) {
+            document.getElementById('tab-map-batas')?.click();
+            document.getElementById('panel-map-batas')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            map.fitBounds(poly.getBounds(), { padding: [40, 40] });
+            poly.openPopup();
+          }
+        });
+      });
+
+      // Tab Switcher: Peta Batas vs WebGIS QGIS Rekan (Lazy Load)
+      const tabBatas = document.getElementById('tab-map-batas');
+      const tabWebgis = document.getElementById('tab-map-webgis');
+      const panelBatas = document.getElementById('panel-map-batas');
+      const panelWebgis = document.getElementById('panel-map-webgis');
+      const iframe = document.getElementById('webgis-iframe');
+
+      tabBatas?.addEventListener('click', () => {
+        panelBatas?.classList.remove('hidden');
+        panelWebgis?.classList.add('hidden');
+        tabBatas.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold bg-primary text-white shadow-sm transition';
+        if (tabWebgis) tabWebgis.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/85 text-slate-700 hover:bg-white border border-slate-200 transition';
+        setTimeout(() => map.invalidateSize(), 60);
+      });
+
+      tabWebgis?.addEventListener('click', () => {
+        panelWebgis?.classList.remove('hidden');
+        panelBatas?.classList.add('hidden');
+        tabWebgis.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold bg-primary text-white shadow-sm transition';
+        if (tabBatas) tabBatas.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/85 text-slate-700 hover:bg-white border border-slate-200 transition';
+        if (iframe && !iframe.getAttribute('src')) {
+          const dataSrc = iframe.getAttribute('data-src');
+          if (dataSrc) iframe.setAttribute('src', dataSrc);
+        }
+      });
+
+      // Layar Penuh
+      document.getElementById('btn-map-fullscreen')?.addEventListener('click', () => {
+        const activePanel = panelWebgis && !panelWebgis.classList.contains('hidden') ? panelWebgis : panelBatas;
+        if (!document.fullscreenElement) {
+          activePanel?.requestFullscreen?.();
+        } else {
+          document.exitFullscreen?.();
+        }
+      });
+    }
   </script>
 </BaseLayout>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import pengaturan from '../data/pengaturan.json';
+import petaPurwosari from '../data/peta_purwosari.json';
 import wisataList from '../data/wisata.json';
 import homestayList from '../data/homestay.json';
 import beritaList from '../data/berita.json';
@@ -10,37 +11,46 @@ import galeriData from '../data/galeri.json';
 import publikasiList from '../data/publikasi.json';
 import { formatRupiah, formatTanggal } from '../utils/helpers.js';
 
-const wisataUnggulan = wisataList.filter((w) => w.unggulan).slice(0, 4);
-const homestayUnggulan = homestayList.filter((h) => h.unggulan).slice(0, 3);
+// Wisata Tegalsari (3 Fokus Utama Warga: TOGA, Anggrek, Burung) + Sabrang Kidul
+const wisataSorotan = wisataList;
+const homestayUnggulan = homestayList.slice(0, 3);
 const beritaTerbaru = [...beritaList]
   .filter((b) => !b.draf)
   .sort((a, b) => new Date(b.tanggal).getTime() - new Date(a.tanggal).getTime())
   .slice(0, 3);
-const tanamanSorotan = tanamanList.slice(0, 4);
+
+const countToga = tanamanList.filter((t) => t.kategori === 'TOGA').length;
+const countAnggrek = tanamanList.filter((t) => t.kategori === 'Anggrek').length;
+const countBurung = tanamanList.filter((t) => t.kategori === 'Burung').length;
+
+// Ambil perwakilan seimbang dari ke-3 Bab Buku Saku Tegalsari
+const bukuSakuSorotan = [
+  ...tanamanList.filter((t) => t.kategori === 'TOGA').slice(0, 2),
+  ...tanamanList.filter((t) => t.kategori === 'Anggrek').slice(0, 1),
+  ...tanamanList.filter((t) => t.kategori === 'Burung').slice(0, 1)
+];
+
 const hasilBumiSorotan = hasilBumiList.filter((h) => h.aktif !== false).slice(0, 3);
 const fotoPilihan = (galeriData.foto || []).slice(0, 6);
-const publikasiUtama = publikasiList.slice(0, 2);
+const publikasiUtama = publikasiList.slice(0, 3);
 ---
 
 <BaseLayout title={pengaturan.nama_situs} description={pengaturan.deskripsi_meta}>
-  <!-- 1. IMMERSIVE HERO BERGAYA FEED @geloragirimulyo (Foto Menoreh Asli + Langit Kabut Biru + Frosted Glass + Bunga Bokeh) -->
+  <!-- 1. IMMERSIVE HERO BERGAYA FEED @geloragirimulyo (Ringan GPU 60/120 FPS) -->
   <section class="relative overflow-hidden pt-8 pb-16 sm:pt-12 sm:pb-24 lg:pt-16 lg:pb-28">
-    <!-- Foto Lanskap Perbukitan Menoreh Penuh -->
     <img
       src={pengaturan.foto_hero}
-      alt={`Bentang Alam ${pengaturan.nama_situs}, Girimulyo`}
+      alt={`Bentang Alam ${pengaturan.nama_situs}, Kalurahan Purwosari, Girimulyo`}
       decoding="async"
       fetchpriority="high"
       class="absolute inset-0 w-full h-full object-cover object-center"
     />
 
-    <!-- Gradasi Atmosferik Langit Biru Girimulyo -> Kabut Bukit -> Menyatu Halus ke Kanvas Halaman -->
     <div
       class="absolute inset-0"
       style="background: linear-gradient(180deg, rgba(92, 164, 216, 0.72) 0%, rgba(72, 134, 168, 0.46) 42%, rgba(44, 88, 72, 0.48) 74%, #F2F7F5 100%);"
     ></div>
 
-    <!-- Watermark Lambang UGM Halus di Latar seperti Baris 1 Feed @geloragirimulyo -->
     <img
       src="/images/gelora/lambang-ugm.png"
       alt=""
@@ -49,7 +59,7 @@ const publikasiUtama = publikasiList.slice(0, 2);
       class="pointer-events-none select-none absolute left-1/2 -translate-x-1/2 bottom-10 w-[340px] sm:w-[440px] opacity-[0.07] invert"
     />
 
-    <!-- Ornamen Bunga Bokeh 6-Kelopak Murni Radial Gradient (0ms Filter Cost, Scroll 60/120 FPS Mulus!) -->
+    <!-- Ornamen Bunga Bokeh 6-Kelopak Murni Radial Gradient (0ms Filter Cost) -->
     <svg aria-hidden="true" viewBox="0 0 220 220" class="pointer-events-none select-none absolute -left-14 top-20 w-52 sm:w-72 opacity-85">
       <defs>
         <radialGradient id="heroSoft1" cx="50%" cy="50%" r="50%">
@@ -94,7 +104,6 @@ const publikasiUtama = publikasiList.slice(0, 2);
 
     <!-- Isi Utama Hero -->
     <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 text-center space-y-7">
-      <!-- Pill Frosted 3 Logo Resmi Persis Postingan @geloragirimulyo -->
       <div class="inline-flex items-center gap-2.5 sm:gap-3 px-4 py-2 rounded-full glass-pill">
         <img src="/images/gelora/lambang-ugm.png" alt="Logo UGM" class="w-6 h-6 sm:w-7 sm:h-7 object-contain" />
         <span class="text-[11px] sm:text-xs font-extrabold tracking-wide text-slate-800 uppercase">
@@ -104,43 +113,40 @@ const publikasiUtama = publikasiList.slice(0, 2);
         <img src="/images/gelora/logo-gelora-transparan.png" alt="Emblem Gelora Girimulyo" class="w-7 h-7 sm:w-8 sm:h-8 object-contain" />
       </div>
 
-      <!-- Judul Display Swash Serif dengan Kilau Bintang -->
       <div class="space-y-2 max-w-4xl mx-auto">
-        <div class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.2em] text-white text-glow-dark">
-          ✦ {pengaturan.subjudul_wilayah} · Kulon Progo ✦
+        <div class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.18em] text-white text-glow-dark">
+          ✦ {pengaturan.subjudul_wilayah} ✦
         </div>
         <div class="relative inline-block">
           <span aria-hidden="true" class="hidden sm:inline-block absolute -left-10 top-1 text-white text-2xl text-glow-dark">✻</span>
-          <h1 class="swash-hero text-4xl sm:text-6xl lg:text-[68px] leading-[1.12] py-1">
+          <h1 class="swash-hero text-4xl sm:text-6xl lg:text-[64px] leading-[1.12] py-1">
             {pengaturan.nama_situs}
           </h1>
           <span aria-hidden="true" class="hidden sm:inline-block absolute -right-9 bottom-2 text-amber-100 text-2xl text-glow-dark">✻</span>
         </div>
       </div>
 
-      <!-- Kartu Frosted Glassmorphism (Persis Kartu Rilis Tema @geloragirimulyo!) -->
       <div class="max-w-3xl mx-auto glass-card rounded-[28px] p-6 sm:p-8 space-y-6">
         <p class="text-slate-800 text-base sm:text-lg font-medium leading-relaxed">
           {pengaturan.tagline}
         </p>
 
-        <div class="flex flex-wrap items-center justify-center gap-3.5">
-          <a href={pengaturan.cta_utama_link} class="btn-primary text-base">
-            <span>{pengaturan.cta_utama_teks}</span>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href={pengaturan.cta_utama_link} class="btn-primary text-sm sm:text-base">
+            <span>📗 {pengaturan.cta_utama_teks}</span>
             <span aria-hidden="true">→</span>
           </a>
-          <a href="/peta" class="btn-outline text-base">
-            <span>🗺️ Peta Interaktif (WebGIS)</span>
+          <a href="/wisata" class="btn-outline text-sm sm:text-base">
+            <span>🏞️ Wisata &amp; Pricelist Jadesta</span>
           </a>
-          <a href="/tanaman" class="btn-outline text-base">
-            <span>🌿 Katalog Flora &amp; TOGA</span>
+          <a href="/peta" class="btn-outline text-sm sm:text-base">
+            <span>🗺️ Peta Batas 13 Padukuhan</span>
           </a>
         </div>
 
-        <!-- Statistik Menyatu Lembut di Dalam Kartu Kaca -->
         <div class="pt-5 border-t border-slate-900/10 grid grid-cols-2 sm:grid-cols-4 gap-3">
           {(pengaturan.statistik || []).map((st) => (
-            <div class="rounded-2xl bg-white/75 px-3 py-3 border border-white/90 shadow-sm">
+            <div class="rounded-2xl bg-white/80 px-3 py-3 border border-white/95 shadow-sm">
               <div class="font-heading font-extrabold text-2xl sm:text-3xl text-primary">
                 <span class="stat-counter" data-target={st.angka}>{st.angka}</span>{st.satuan}
               </div>
@@ -152,10 +158,9 @@ const publikasiUtama = publikasiList.slice(0, 2);
     </div>
   </section>
 
-  <!-- 2. SAMBUTAN WILAYAH + GELEMBUNG KACA (GLASS ORB) EMBLEM & WEBGIS (Inspirasi Baris 2 & 3 Feed IG) -->
+  <!-- 2. SINERGI DUA PADUKUHAN + PRATINJAU PETA VEKTOR RINGAN 13 PADUKUHAN PURWOSARI (0 BEBAN IFRAME!) -->
   <section class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 reveal">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
-      <!-- Kartu Editorial Sambutan -->
       <div class="lg:col-span-7 editorial-card rounded-[30px] p-7 sm:p-10 flex flex-col justify-between space-y-6 relative overflow-hidden">
         <div
           aria-hidden="true"
@@ -166,7 +171,7 @@ const publikasiUtama = publikasiList.slice(0, 2);
         <div class="space-y-4 relative z-10">
           <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary-soft text-primary-dark text-xs font-extrabold uppercase tracking-wider">
             <span class="w-2 h-2 rounded-full bg-gelora-maroon"></span>
-            <span>Mengenal Wilayah Kami</span>
+            <span>Lingkup Terpadu · Siap Se-Kalurahan Purwosari</span>
           </div>
 
           <h2 class="swash-section text-3xl sm:text-4xl text-primary-dark leading-snug">
@@ -176,75 +181,229 @@ const publikasiUtama = publikasiList.slice(0, 2);
           <p class="text-slate-700 leading-relaxed text-base">
             {pengaturan.sambutan_isi}
           </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div class="p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200/80">
+              <div class="text-xs font-extrabold text-primary-dark">★ Padukuhan Tegalsari</div>
+              <p class="text-xs text-slate-600 mt-1">Fokus utama warga: <strong>Buku Saku 3 Bab</strong> (TOGA Berkhasiat, Anggrek, &amp; Burung) + Arumdalu Homestay.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-rose-50/70 border border-rose-200/80">
+              <div class="text-xs font-extrabold text-gelora-maroon">★ Padukuhan Sabrang Kidul</div>
+              <p class="text-xs text-slate-600 mt-1">Panorama <strong>Ayunan Langit Watu Jaran</strong>, Susur Goa Kidang, Budaya Dusun + Mirisewu Homestay.</p>
+            </div>
+          </div>
         </div>
 
         <div class="flex flex-wrap gap-3 pt-2 relative z-10">
           <a href="/profil" class="btn-primary text-sm">
-            Baca Profil Wilayah →
+            Baca Profil Dua Padukuhan →
           </a>
-          <a href="/publikasi" class="btn-outline text-sm">
-            📖 Baca Guidebook &amp; Photomagazine
+          <a href={pengaturan.link_maps} target="_blank" rel="noopener noreferrer" class="btn-outline text-sm">
+            📍 Google Maps Purwosari ↗
           </a>
         </div>
       </div>
 
-      <!-- Kartu Lanskap Sawah Bukit Menoreh + Glass Orb Logo Kuda Lumping & Peta WebGIS -->
-      <div class="lg:col-span-5 relative rounded-[30px] overflow-hidden shadow-glass min-h-[340px] flex flex-col justify-between p-6 sm:p-8 text-white">
+      <!-- Kartu Peta Vektor Ringan Batas 13 Padukuhan Purwosari (0 KB JS, Langsung Tampil Tanpa Tersendat!) -->
+      <div class="lg:col-span-5 relative rounded-[30px] overflow-hidden shadow-glass min-h-[360px] flex flex-col justify-between p-6 sm:p-7 text-white">
         <img
           src="/images/gelora/sawah-bukit-menoreh.jpg"
-          alt="Lembah Bukit Menoreh Girimulyo"
+          alt="Lembah Bukit Menoreh Purwosari Girimulyo"
           class="absolute inset-0 w-full h-full object-cover"
           loading="lazy"
           decoding="async"
         />
         <div
           class="absolute inset-0"
-          style="background: linear-gradient(165deg, rgba(28, 72, 92, 0.55) 0%, rgba(26, 66, 48, 0.82) 100%);"
+          style="background: linear-gradient(165deg, rgba(22, 60, 78, 0.80) 0%, rgba(20, 56, 42, 0.90) 100%);"
         ></div>
 
-        <!-- Gelembung Kaca 3D (Glass Orb) Persis Postingan Filosofi Logo @geloragirimulyo -->
-        <div class="relative z-10 flex items-center gap-4">
-          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full glass-orb p-3 shrink-0 flex items-center justify-center">
+        <div class="relative z-10 flex items-center gap-3.5">
+          <div class="w-16 h-16 rounded-full glass-orb p-2.5 shrink-0 flex items-center justify-center">
             <img src="/images/gelora/logo-gelora-transparan.png" alt="Logo Gelora Girimulyo" class="w-full h-full object-contain" decoding="async" />
           </div>
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-200">✦ Pemetaan Digital QGIS</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-200">✦ Peta Batas Aktual 13 Padukuhan</span>
             <h3 class="swash-section text-2xl text-white mt-0.5 leading-snug">
-              Peta Interaktif Wilayah
+              Kalurahan Purwosari
             </h3>
           </div>
         </div>
 
-        <div class="relative z-10 glass-card rounded-2xl p-4 sm:p-5 text-slate-800 space-y-3 mt-6">
-          <p class="text-sm font-medium text-slate-700 leading-relaxed">
-            Telusuri sebaran pohon, vegetasi, dan titik potensi wilayah di Kecamatan Girimulyo melalui peta WebGIS interaktif.
-          </p>
-          <a href="/peta" class="btn-primary w-full text-sm">
-            🗺️ Buka Peta WebGIS Sekarang →
+        <!-- Miniatur Vektor Aktual Batas 13 Padukuhan Purwosari -->
+        <a href="/peta" class="relative z-10 my-3 block rounded-2xl bg-white/95 p-3 border border-white shadow-md hover:scale-[1.01] transition-transform" aria-label="Buka Peta Batas Padukuhan Purwosari">
+          <svg viewBox={petaPurwosari.svg_viewbox} class="w-full h-40">
+            {petaPurwosari.padukuhan.map((p) => (
+              <path
+                d={p.svg_path}
+                fill={p.slug === 'tegalsari' ? '#215746' : p.slug === 'sabrang-kidul' ? '#8C1C38' : '#DCEBE4'}
+                stroke={p.fokus_utama ? '#FFFFFF' : '#767551'}
+                stroke-width={p.fokus_utama ? '2.4' : '1.1'}
+              />
+            ))}
+            <path d={petaPurwosari.batas_kalurahan_svg} fill="none" stroke="#0891B2" stroke-width="2.2" />
+            {petaPurwosari.padukuhan.filter((p) => p.fokus_utama).map((p) => (
+              <text
+                x={p.svg_label.x}
+                y={p.svg_label.y}
+                text-anchor="middle"
+                dominant-baseline="middle"
+                font-size="16"
+                font-weight="800"
+                fill="#FFFFFF"
+              >
+                {p.nama}
+              </text>
+            ))}
+          </svg>
+        </a>
+
+        <div class="relative z-10 flex flex-wrap gap-2">
+          <a href="/peta" class="btn-primary flex-1 text-xs sm:text-sm">
+            🗺️ Buka Peta Interaktif &amp; Batas Dusun →
           </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. DAYA TARIK WISATA UNGGULAN (Kartu Foto Majalah Berlapis Gradasi) -->
+  <!-- 3. FOKUS UTAMA PERMINTAAN WARGA TEGALSARI: BUKU SAKU 3 BAB (TOGA, ANGGREK, & BURUNG) -->
+  <section class="relative overflow-hidden py-16 my-4 reveal">
+    <img
+      src="/images/gelora/persawahan-kulonprogo.jpg"
+      alt=""
+      aria-hidden="true"
+      decoding="async"
+      class="absolute inset-0 w-full h-full object-cover object-center"
+      loading="lazy"
+    />
+    <div
+      class="absolute inset-0"
+      style="background: linear-gradient(180deg, #F2F7F5 0%, rgba(224, 238, 230, 0.88) 18%, rgba(218, 233, 224, 0.88) 82%, #F2F7F5 100%);"
+    ></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full glass-pill text-primary-dark text-xs font-extrabold uppercase tracking-wider">
+            📗 Fokus Utama Padukuhan Tegalsari
+          </span>
+          <h2 class="swash-section text-3xl sm:text-4xl text-primary-dark mt-2">
+            Buku Saku Biodiversitas Tegalsari
+          </h2>
+          <p class="text-sm sm:text-base text-slate-700 mt-1 max-w-2xl">
+            Disusun berdasarkan aspirasi warga Padukuhan Tegalsari dalam tiga bab utama untuk panduan wisata edukasi, pelajar, serta rujukan pindai QR di lapangan.
+          </p>
+        </div>
+        <a href="/tanaman" class="btn-primary text-sm">Buka Buku Saku Lengkap →</a>
+      </div>
+
+      <!-- 3 Kartu Bab Utama Buku Saku -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <a href="/tanaman?bab=TOGA" class="group glass-card rounded-[26px] p-6 hover:-translate-y-1 transition-transform duration-200 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-3xl" aria-hidden="true">🌿</span>
+              <span class="px-3 py-1 rounded-full bg-primary-soft text-primary-dark text-xs font-extrabold">
+                Bab 1 · {countToga} Spesies
+              </span>
+            </div>
+            <h3 class="font-heading font-extrabold text-xl text-slate-900 group-hover:text-primary">
+              TOGA (Tanaman Berkhasiat)
+            </h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Seluruh tanaman obat keluarga &amp; rempah berkhasiat di Tegalsari (jahe merah, kunyit, temulawak, kencur, serai, brotowali, kelor, bunga telang, dll.) beserta pengolahan aman FROTI Kemenkes.
+            </p>
+          </div>
+          <span class="text-xs font-extrabold text-primary inline-flex items-center gap-1">
+            <span>Buka Bab 1: TOGA</span><span>→</span>
+          </span>
+        </a>
+
+        <a href="/tanaman?bab=Anggrek" class="group glass-card rounded-[26px] p-6 hover:-translate-y-1 transition-transform duration-200 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-3xl" aria-hidden="true">🌸</span>
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-950 text-xs font-extrabold">
+                Bab 2 · {countAnggrek} Spesies
+              </span>
+            </div>
+            <h3 class="font-heading font-extrabold text-xl text-slate-900 group-hover:text-primary">
+              Koleksi Anggrek Lokal
+            </h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Panduan pengenalan &amp; perawatan anggrek bulan, anggrek merpati, anggrek lintang endemik Jawa, serta anggrek pegunungan Menoreh yang dilestarikan warga.
+            </p>
+          </div>
+          <span class="text-xs font-extrabold text-primary inline-flex items-center gap-1">
+            <span>Buka Bab 2: Anggrek</span><span>→</span>
+          </span>
+        </a>
+
+        <a href="/tanaman?bab=Burung" class="group glass-card rounded-[26px] p-6 hover:-translate-y-1 transition-transform duration-200 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-3xl" aria-hidden="true">🐦</span>
+              <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-950 text-xs font-extrabold">
+                Bab 3 · {countBurung} Spesies
+              </span>
+            </div>
+            <h3 class="font-heading font-extrabold text-xl text-slate-900 group-hover:text-primary">
+              Burung Liar Perbukitan
+            </h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Panduan identifikasi burung liar Tegalsari (Raja-Udang Meninting, Sikatan Cacing, Cekakak Sungai, Madu Sriganti, Kucica) beserta titik &amp; etika pengamatan.
+            </p>
+          </div>
+          <span class="text-xs font-extrabold text-primary inline-flex items-center gap-1">
+            <span>Buka Bab 3: Burung</span><span>→</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- Cuplikan Lembar Spesies Buku Saku -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-2">
+        {bukuSakuSorotan.map((t) => (
+          <a href={`/tanaman/${t.slug}`} class="group glass-card rounded-[24px] p-4 hover:-translate-y-1 transition-transform duration-200 flex flex-col justify-between">
+            <div>
+              <div class="relative rounded-2xl overflow-hidden mb-3.5 h-36">
+                <img src={t.foto_utama} alt={t.nama_lokal} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 to-transparent"></div>
+                <span class="absolute top-2.5 left-2.5 px-3 py-0.5 rounded-full glass-pill text-primary-dark text-xs font-extrabold">
+                  Bab {t.kategori}
+                </span>
+              </div>
+              <h3 class="font-heading font-extrabold text-base text-slate-900 group-hover:text-primary transition">{t.nama_lokal}</h3>
+              <p class="text-xs italic font-semibold text-gelora-moss">{t.nama_ilmiah}</p>
+              <p class="text-xs text-slate-700 mt-1.5 line-clamp-2 leading-relaxed">{t.manfaat_utama}</p>
+            </div>
+            <span class="text-xs font-extrabold text-primary mt-3 inline-flex items-center gap-1">
+              <span>Baca Lembar Saku</span><span>→</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. DAYA TARIK WISATA DUA PADUKUHAN (3 PILAR TEGALSARI + WISATA SABRANG KIDUL SESUAI JADESTA) -->
   <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 reveal">
     <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
       <div>
         <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white shadow-sm border border-emerald-100 text-primary-dark text-xs font-extrabold uppercase tracking-wider">
-          <span class="text-gelora-maroon">✦</span> Wisata Alam &amp; Edukasi
+          <span class="text-gelora-maroon">✦</span> Tegalsari &amp; Sabrang Kidul · Rujukan Jadesta Purwosari
         </span>
         <h2 class="swash-section text-3xl sm:text-4xl text-slate-900 mt-2">
-          Jelajahi Pesona Alam
+          Daya Tarik Wisata &amp; Paket
         </h2>
       </div>
-      <a href="/wisata" class="btn-outline text-sm">Lihat Semua Wisata →</a>
+      <a href="/wisata" class="btn-outline text-sm">Lihat Semua &amp; Tabel Pricelist →</a>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      {wisataUnggulan.map((w) => (
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {wisataSorotan.map((w) => (
         <article class="group editorial-card rounded-[26px] overflow-hidden flex flex-col">
-          <a href={`/wisata/${w.slug}`} class="block relative h-56 overflow-hidden">
+          <a href={`/wisata/${w.slug}`} class="block relative h-52 overflow-hidden">
             <img
               src={w.foto_sampul}
               alt={w.nama}
@@ -254,16 +413,21 @@ const publikasiUtama = publikasiList.slice(0, 2);
             />
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-900/15 to-transparent"></div>
             <span class="absolute top-3.5 left-3.5 px-3.5 py-1 rounded-full glass-pill text-primary-dark text-xs font-extrabold">
-              {w.kategori}
+              📍 {w.padukuhan} · {w.kategori}
             </span>
             <h3 class="absolute bottom-3.5 left-4 right-4 font-heading font-extrabold text-lg text-white leading-snug text-glow-dark">
               {w.nama}
             </h3>
           </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-            <p class="text-sm text-slate-600 line-clamp-3 leading-relaxed">{w.ringkasan}</p>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3.5">
+            <div class="space-y-2">
+              <div class="text-xs font-extrabold text-primary-dark bg-primary-soft/75 px-3 py-1 rounded-xl">
+                🎟️ {w.harga}
+              </div>
+              <p class="text-sm text-slate-600 line-clamp-3 leading-relaxed">{w.ringkasan}</p>
+            </div>
             <a href={`/wisata/${w.slug}`} class="inline-flex items-center gap-1.5 text-sm font-extrabold text-primary hover:text-gelora-maroon transition">
-              <span>Selengkapnya</span>
+              <span>Detail &amp; Reservasi</span>
               <span aria-hidden="true">→</span>
             </a>
           </div>
@@ -272,146 +436,93 @@ const publikasiUtama = publikasiList.slice(0, 2);
     </div>
   </section>
 
-  <!-- 4. BENTANG LANSKAP PERSAWAHAN KULON PROGO: KATALOG FLORA & HASIL BUMI (Bukan Blok Abu-Abu!) -->
-  <section class="relative overflow-hidden py-20 my-6 reveal">
-    <!-- Foto Asli Persawahan & Perbukitan Kulon Progo Sebagai Kanvas Atmosferik -->
-    <img
-      src="/images/gelora/persawahan-kulonprogo.jpg"
-      alt=""
-      aria-hidden="true"
-      decoding="async"
-      class="absolute inset-0 w-full h-full object-cover object-center"
-      loading="lazy"
-    />
-    <!-- Kabut Lembut Menyatu Halus di Atas & Bawah Tanpa Garis Potong -->
-    <div
-      class="absolute inset-0"
-      style="background: linear-gradient(180deg, #F2F7F5 0%, rgba(226, 238, 231, 0.86) 18%, rgba(218, 233, 224, 0.85) 82%, #F2F7F5 100%);"
-    ></div>
-
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 space-y-16">
-      <!-- Katalog Tanaman Lokal & TOGA -->
-      <div>
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
-          <div>
-            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full glass-pill text-primary-dark text-xs font-extrabold uppercase tracking-wider">
-              🌿 Biodiversity &amp; Edukasi TOGA
-            </span>
-            <h2 class="swash-section text-3xl sm:text-4xl text-primary-dark mt-2">
-              Koleksi Tanaman &amp; Anggrek
-            </h2>
-          </div>
-          <a href="/tanaman" class="btn-primary text-sm">Buka Katalog Tanaman →</a>
+  <!-- 5. HOMESTAY WARGA (ARUMDALU TEGALSARI & MIRISEWU SABRANG KIDUL) + PRODUK LOKAL JADESTA -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-14 reveal">
+    <div>
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white shadow-sm border border-emerald-100 text-primary-dark text-xs font-extrabold uppercase tracking-wider">
+            🏡 Akomodasi Resmi Jadesta Purwosari
+          </span>
+          <h2 class="swash-section text-3xl sm:text-4xl text-slate-900 mt-2">
+            Homestay Warga Dua Padukuhan
+          </h2>
         </div>
+        <a href="/homestay" class="btn-outline text-sm">Lihat Semua Homestay →</a>
+      </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {tanamanSorotan.map((t) => (
-            <a href={`/tanaman/${t.slug}`} class="group glass-card rounded-[24px] p-4 hover:-translate-y-1 transition-transform duration-200 flex flex-col justify-between">
-              <div>
-                <div class="relative rounded-2xl overflow-hidden mb-3.5 h-40">
-                  <img src={t.foto_utama} alt={t.nama_lokal} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
-                  <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 to-transparent"></div>
-                  <span class="absolute top-2.5 left-2.5 px-3 py-0.5 rounded-full glass-pill text-primary-dark text-xs font-extrabold">
-                    {t.kategori}
-                  </span>
-                </div>
-                <h3 class="font-heading font-extrabold text-lg text-slate-900 group-hover:text-primary transition">{t.nama_lokal}</h3>
-                <p class="text-xs italic font-semibold text-gelora-moss">{t.nama_ilmiah}</p>
-                <p class="text-sm text-slate-700 mt-2 line-clamp-2 leading-relaxed">{t.manfaat_utama}</p>
-              </div>
-              <span class="text-xs font-extrabold text-primary mt-3.5 inline-flex items-center gap-1">
-                <span>Baca Manfaat &amp; Rujukan</span>
-                <span>→</span>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {homestayUnggulan.map((h) => (
+          <article class="group editorial-card rounded-[28px] overflow-hidden flex flex-col">
+            <a href={`/homestay/${h.slug}`} class="block relative h-52 overflow-hidden">
+              <img src={h.foto_sampul} alt={h.nama} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></div>
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full glass-pill text-primary-dark text-xs font-extrabold">
+                📍 {h.padukuhan}
+              </span>
+              <span class="absolute bottom-3.5 left-3.5 px-3.5 py-1.5 rounded-full glass-pill text-slate-900 text-xs font-extrabold">
+                Mulai {formatRupiah(h.harga_per_malam)} / malam
               </span>
             </a>
-          ))}
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <h3 class="font-heading font-extrabold text-lg text-slate-900">
+                  <a href={`/homestay/${h.slug}`} class="hover:text-primary">{h.nama}</a>
+                </h3>
+                <p class="text-xs font-semibold text-gelora-moss mt-1">
+                  {h.jumlah_kamar} Kamar · Kapasitas hingga {h.kapasitas} Tamu
+                </p>
+                <p class="text-sm text-slate-600 mt-2.5 line-clamp-2 leading-relaxed">{h.ringkasan}</p>
+              </div>
+              <a href={`/homestay/${h.slug}`} class="btn-primary w-full text-sm">
+                Detail &amp; Reservasi WhatsApp
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <!-- Produk Unggulan & Kuliner Khas -->
+    <div>
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white shadow-sm border border-emerald-100 text-slate-800 text-xs font-extrabold uppercase tracking-wider">
+            ☕ Suvenir, Kuliner, &amp; Hasil Kebun
+          </span>
+          <h2 class="swash-section text-3xl sm:text-4xl text-slate-900 mt-2">
+            Produk Lokal Masyarakat
+          </h2>
         </div>
+        <a href="/hasil-bumi" class="btn-outline text-sm">Lihat Semua Produk →</a>
       </div>
 
-      <!-- Hasil Bumi & Agrikultur Lokal -->
-      <div>
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
-          <div>
-            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full glass-pill text-slate-800 text-xs font-extrabold uppercase tracking-wider">
-              🌾 Agrikultur &amp; Potensi Kebun
-            </span>
-            <h2 class="swash-section text-3xl sm:text-4xl text-primary-dark mt-2">
-              Hasil Bumi Masyarakat
-            </h2>
-          </div>
-          <a href="/hasil-bumi" class="btn-outline text-sm">Lihat Semua Hasil Bumi →</a>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {hasilBumiSorotan.map((item) => (
-            <div class="group glass-card rounded-[26px] overflow-hidden flex flex-col">
-              <div class="relative h-44 overflow-hidden">
-                <img src={item.foto} alt={item.nama} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
-                <span class="absolute top-3 left-3 px-3 py-1 rounded-full glass-pill text-primary-dark text-xs font-extrabold">
-                  {item.kategori}
-                </span>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {hasilBumiSorotan.map((item) => (
+          <div class="group editorial-card rounded-[26px] overflow-hidden flex flex-col">
+            <div class="relative h-44 overflow-hidden">
+              <img src={item.foto} alt={item.nama} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full glass-pill text-primary-dark text-xs font-extrabold">
+                {item.kategori}
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+              <div>
+                <h3 class="font-heading font-extrabold text-lg text-slate-900">{item.nama}</h3>
+                <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">{item.ringkasan}</p>
               </div>
-              <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-                <div>
-                  <h3 class="font-heading font-extrabold text-lg text-slate-900">{item.nama}</h3>
-                  <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">{item.ringkasan}</p>
-                </div>
-                <div class="pt-3 border-t border-slate-900/10 flex items-center justify-between text-xs font-bold text-primary-dark">
-                  <span>🌱 {item.musim_panen}</span>
-                  <a href="/hasil-bumi" class="text-gelora-maroon font-extrabold hover:underline">Detail →</a>
-                </div>
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs font-bold text-primary-dark">
+                <span class="truncate">📌 {item.status_ketersediaan}</span>
+                <a href="/hasil-bumi" class="text-gelora-maroon font-extrabold hover:underline shrink-0">Detail →</a>
               </div>
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- 5. HOMESTAY WARGA ASRI -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 reveal">
-    <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
-      <div>
-        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white shadow-sm border border-emerald-100 text-primary-dark text-xs font-extrabold uppercase tracking-wider">
-          🏡 Akomodasi Warga
-        </span>
-        <h2 class="swash-section text-3xl sm:text-4xl text-slate-900 mt-2">
-          Menginap di Lereng Menoreh
-        </h2>
-      </div>
-      <a href="/homestay" class="btn-outline text-sm">Lihat Semua Homestay →</a>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {homestayUnggulan.map((h) => (
-        <article class="group editorial-card rounded-[28px] overflow-hidden flex flex-col">
-          <a href={`/homestay/${h.slug}`} class="block relative h-52 overflow-hidden">
-            <img src={h.foto_sampul} alt={h.nama} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></div>
-            <span class="absolute bottom-3.5 left-3.5 px-3.5 py-1.5 rounded-full glass-pill text-slate-900 text-xs font-extrabold">
-              Mulai {formatRupiah(h.harga_per_malam)} / malam
-            </span>
-          </a>
-          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
-            <div>
-              <h3 class="font-heading font-extrabold text-lg text-slate-900">
-                <a href={`/homestay/${h.slug}`} class="hover:text-primary">{h.nama}</a>
-              </h3>
-              <p class="text-xs font-semibold text-gelora-moss mt-1">
-                {h.jumlah_kamar} Kamar · Kapasitas hingga {h.kapasitas} Tamu
-              </p>
-              <p class="text-sm text-slate-600 mt-2.5 line-clamp-2 leading-relaxed">{h.ringkasan}</p>
-            </div>
-            <a href={`/homestay/${h.slug}`} class="btn-primary w-full text-sm">
-              Detail &amp; Reservasi WhatsApp
-            </a>
-          </div>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <!-- 6. KABAR KEGIATAN & PUBLIKASI MAJALAH DIGITAL -->
+  <!-- 6. KABAR KEGIATAN & PUBLIKASI DIGITAL -->
   <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 reveal">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
       <div class="lg:col-span-8">
@@ -432,6 +543,7 @@ const publikasiUtama = publikasiList.slice(0, 2);
               <div class="flex-1">
                 <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
                   <span class="px-3 py-0.5 rounded-full bg-primary-soft text-primary-dark">{b.kategori}</span>
+                  {b.padukuhan && <span class="text-gelora-moss">📍 {b.padukuhan}</span>}
                   <span class="text-slate-500">{formatTanggal(b.tanggal)}</span>
                 </div>
                 <h3 class="font-heading font-extrabold text-base sm:text-lg text-slate-900 mt-1.5 leading-snug">
@@ -447,22 +559,22 @@ const publikasiUtama = publikasiList.slice(0, 2);
       <div class="lg:col-span-4">
         <div class="mb-6">
           <span class="text-xs font-extrabold uppercase tracking-wider text-primary">✦ Bacaan Digital</span>
-          <h2 class="swash-section text-3xl text-slate-900 mt-1">Guidebook &amp; Flipbook</h2>
+          <h2 class="swash-section text-3xl text-slate-900 mt-1">Buku Saku &amp; Flipbook</h2>
         </div>
 
         <div class="space-y-4">
           {publikasiUtama.map((pub) => (
             <a href={`/publikasi/${pub.slug}`} class="block editorial-card rounded-[24px] p-4">
               <div class="flex gap-4 items-center">
-                <img src={pub.sampul} alt={pub.judul} class="w-20 h-28 object-cover rounded-xl border border-stone-200 shadow-sm shrink-0" loading="lazy" decoding="async" />
+                <img src={pub.sampul} alt={pub.judul} class="w-16 h-24 object-cover rounded-xl border border-stone-200 shadow-sm shrink-0" loading="lazy" decoding="async" />
                 <div>
                   <span class="px-2.5 py-0.5 rounded-full bg-amber-100/80 text-amber-950 text-xs font-extrabold">
                     {pub.jenis}
                   </span>
-                  <h3 class="font-heading font-bold text-sm sm:text-base text-slate-900 mt-1.5 leading-snug">
+                  <h3 class="font-heading font-bold text-sm text-slate-900 mt-1.5 leading-snug">
                     {pub.judul}
                   </h3>
-                  <p class="text-xs text-primary font-extrabold mt-2">Buka Majalah Flipbook →</p>
+                  <p class="text-xs text-primary font-extrabold mt-1.5">Buka Publikasi →</p>
                 </div>
               </div>
             </a>
@@ -472,12 +584,12 @@ const publikasiUtama = publikasiList.slice(0, 2);
     </div>
   </section>
 
-  <!-- 7. MOSAIK GALERI FOTO BENTO-GRID (Bergaya Editorial Majalah, Bukan Kotak Kecil Kaku!) -->
+  <!-- 7. MOSAIK GALERI FOTO BENTO-GRID -->
   <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 reveal">
     <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
       <div>
         <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white shadow-sm border border-emerald-100 text-primary-dark text-xs font-extrabold uppercase tracking-wider">
-          📸 Potret Lanskap Girimulyo
+          📸 Potret Lanskap Purwosari · Girimulyo
         </span>
         <h2 class="swash-section text-3xl sm:text-4xl text-slate-900 mt-2">Galeri Alam &amp; Pedesaan</h2>
       </div>

@@ -11,10 +11,11 @@ export function getStaticPaths() {
 }
 
 const { item } = Astro.props;
+const wilayahHs = item.padukuhan ? `${item.padukuhan}, Kalurahan Purwosari` : 'Desa Wisata Purwosari';
 const waClean = normalizeWa(item.whatsapp_pemilik);
 const urlWaCepat = waLink(
   waClean,
-  `Halo ${item.nama_pemilik}, saya melihat informasi ${item.nama} di website Padukuhan Tegalsari dan ingin menanyakan ketersediaan kamar.`
+  `Halo ${item.nama_pemilik}, saya melihat informasi ${item.nama} (${wilayahHs}) di website dan ingin menanyakan ketersediaan kamar.`
 );
 const paragraf = String(item.deskripsi || '').split('\n\n').filter(Boolean);
 
@@ -48,7 +49,7 @@ const schemaData = {
         <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 space-y-4">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-3 py-1 rounded-full bg-primary-soft text-primary-dark text-xs font-extrabold">
-              Pemilik: {item.nama_pemilik}
+              📍 Wilayah: {item.padukuhan || 'Purwosari'}
             </span>
             <span class="px-3 py-1 rounded-full bg-primary-soft text-primary-deep text-xs font-bold">
               {item.jumlah_kamar} Kamar · Maks. {item.kapasitas} Tamu
@@ -95,7 +96,7 @@ const schemaData = {
             <div class="text-xs font-semibold text-gray-600 mt-0.5">{item.satuan_harga || 'per malam'}</div>
           </div>
 
-          <form id="form-wa-homestay" class="space-y-3.5" data-wa={waClean} data-nama={item.nama} data-pemilik={item.nama_pemilik}>
+          <form id="form-wa-homestay" class="space-y-3.5" data-wa={waClean} data-nama={item.nama} data-pemilik={item.nama_pemilik} data-wilayah={wilayahHs}>
             <div class="text-sm font-extrabold text-gray-900">
               Susun Pesan Tanya / Reservasi WhatsApp:
             </div>
@@ -157,13 +158,14 @@ const schemaData = {
         var wa = form.getAttribute('data-wa');
         var homestay = form.getAttribute('data-nama');
         var pemilik = form.getAttribute('data-pemilik');
+        var wilayah = form.getAttribute('data-wilayah') || 'Desa Wisata Purwosari';
         var namaTamu = document.getElementById('hs-nama-tamu').value.trim();
         var tgl = document.getElementById('hs-checkin').value;
         var malam = document.getElementById('hs-malam').value;
         var jml = document.getElementById('hs-tamu').value;
 
         var teks = 'Halo ' + pemilik + ', saya' + (namaTamu ? ' ' + namaTamu : '') +
-          ' tertarik menginap di *' + homestay + '* (Padukuhan Tegalsari).\n\n' +
+          ' tertarik menginap di *' + homestay + '* (' + wilayah + ').\n\n' +
           (tgl ? '- Rencana Check-in: ' + tgl + '\n' : '') +
           '- Durasi: ' + malam + '\n' +
           '- Jumlah Tamu: ' + jml + ' orang\n\n' +

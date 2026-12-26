@@ -4,6 +4,7 @@ import pengaturan from '../../data/pengaturan.json';
 import menu from '../../data/menu.json';
 import profil from '../../data/profil.json';
 import wisata from '../../data/wisata.json';
+import paket_wisata from '../../data/paket_wisata.json';
 import homestay from '../../data/homestay.json';
 import area_denah from '../../data/area_denah.json';
 import titik_peta from '../../data/titik_peta.json';
@@ -20,6 +21,7 @@ const snapshot = {
   menu,
   profil,
   wisata,
+  paket_wisata,
   homestay,
   area_denah,
   titik_peta,
@@ -214,19 +216,19 @@ const snapshot = {
                 <span>🏠</span><span>Ringkasan</span>
               </button>
               <button type="button" data-tab="tanaman" class="admin-nav-btn shrink-0">
-                <span>🌿</span><span>Tanaman &amp; Link QR</span>
+                <span>📗</span><span>Buku Saku &amp; QR</span>
+              </button>
+              <button type="button" data-tab="wisata" class="admin-nav-btn shrink-0">
+                <span>🏞️</span><span>Wisata, Paket &amp; Homestay</span>
               </button>
               <button type="button" data-tab="webgis" class="admin-nav-btn shrink-0">
-                <span>🗺️</span><span>Peta WebGIS (QGIS)</span>
+                <span>🗺️</span><span>Peta &amp; WebGIS</span>
+              </button>
+              <button type="button" data-tab="hasil_bumi" class="admin-nav-btn shrink-0">
+                <span>🧺</span><span>Produk &amp; Kuliner</span>
               </button>
               <button type="button" data-tab="berita" class="admin-nav-btn shrink-0">
                 <span>📰</span><span>Berita Kegiatan</span>
-              </button>
-              <button type="button" data-tab="wisata" class="admin-nav-btn shrink-0">
-                <span>🏞️</span><span>Wisata &amp; Homestay</span>
-              </button>
-              <button type="button" data-tab="hasil_bumi" class="admin-nav-btn shrink-0">
-                <span>🧺</span><span>Hasil Bumi</span>
               </button>
               <button type="button" data-tab="galeri" class="admin-nav-btn shrink-0">
                 <span>🖼️</span><span>Galeri Foto</span>

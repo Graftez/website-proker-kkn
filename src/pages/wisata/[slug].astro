@@ -14,8 +14,8 @@ const { item } = Astro.props;
 const wisataLain = wisataList.filter((w) => w.slug !== item.slug).slice(0, 3);
 const paragraf = String(item.deskripsi || '').split('\n\n').filter(Boolean);
 
-// Pesan otomatis sesuai kriteria penerimaan FR-W04
-const pesanWa = `Halo, saya tertarik dengan wisata ${item.nama} di Tegalsari. Boleh minta info lebih lanjut?`;
+const wilayahLabel = item.padukuhan ? `Padukuhan ${item.padukuhan}` : 'Tegalsari & Sabrang Kidul';
+const pesanWa = `Halo, saya tertarik dengan wisata ${item.nama} (${wilayahLabel}, Desa Wisata Purwosari). Boleh minta info ketersediaan dan paketnya?`;
 const urlWa = waLink(item.whatsapp_pengelola, pesanWa);
 
 const schemaData = {
@@ -23,7 +23,7 @@ const schemaData = {
   '@type': 'TouristAttraction',
   name: item.nama,
   description: item.ringkasan,
-  address: 'Padukuhan Tegalsari, Purwosari'
+  address: `${wilayahLabel}, Kalurahan Purwosari, Girimulyo, Kulon Progo`
 };
 ---
 
@@ -153,13 +153,13 @@ const schemaData = {
     <!-- Rekomendasi Wisata Lain (FR-W05) -->
     {wisataLain.length > 0 && (
       <section class="pt-6 border-t border-stone-200">
-        <h2 class="font-heading font-extrabold text-2xl text-gray-950 mb-5">Wisata Lain di Tegalsari</h2>
+        <h2 class="font-heading font-extrabold text-2xl text-gray-950 mb-5">Wisata Lain di Tegalsari &amp; Sabrang Kidul</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           {wisataLain.map((w) => (
             <a href={`/wisata/${w.slug}`} class="bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-primary shadow-sm transition block">
-              <img src={w.foto_sampul} alt={w.nama} class="w-full h-40 object-cover" loading="lazy" />
+              <img src={w.foto_sampul} alt={w.nama} class="w-full h-40 object-cover" loading="lazy" decoding="async" />
               <div class="p-4">
-                <span class="text-xs font-extrabold text-primary-dark">{w.kategori}</span>
+                <span class="text-xs font-extrabold text-primary-dark">📍 {w.padukuhan} · {w.kategori}</span>
                 <h3 class="font-heading font-bold text-base text-gray-950 mt-0.5">{w.nama}</h3>
               </div>
             </a>

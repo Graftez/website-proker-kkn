@@ -1,50 +1,108 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import pengaturan from '../../data/pengaturan.json';
 import wisataList from '../../data/wisata.json';
+import paketWisata from '../../data/paket_wisata.json';
+import { formatRupiah, waLink } from '../../utils/helpers.js';
 
+const padukuhanSet = ['Semua Wilayah', 'Tegalsari', 'Sabrang Kidul'];
 const kategoriSet = ['Semua', ...Array.from(new Set(wisataList.map((w) => w.kategori).filter(Boolean)))];
+const urlTanyaPaket = waLink(
+  pengaturan.whatsapp_utama,
+  'Halo Pengelola Desa Wisata Purwosari (Tegalsari & Sabrang Kidul), saya ingin menanyakan ketersediaan dan rincian paket wisata.'
+);
 ---
 
-<BaseLayout title="Daya Tarik Wisata" description="Daftar objek wisata alam, edukasi TOGA, konservasi anggrek, birdwatching, dan agrowisata petik salak di Padukuhan Tegalsari.">
+<BaseLayout
+  title="Daya Tarik Wisata & Pricelist Paket"
+  description="Daftar wisata unggulan Padukuhan Tegalsari (TOGA, Anggrek, & Birdwatching) serta Padukuhan Sabrang Kidul (Ayunan Langit Watu Jaran, Goa Kidang, & Budaya) beserta pricelist paket rujukan Jadesta Kemenparekraf."
+>
   <PageHeader
-    badge="Pariwisata Berkelanjutan · Girimulyo"
-    title="Daya Tarik Wisata"
-    subtitle="Nikmati keteduhan kebun Tanaman Obat Keluarga (TOGA), pesona bunga anggrek, pengamatan burung liar pagi hari, hingga agrowisata kebun warga di lereng Menoreh."
+    badge="Tegalsari & Sabrang Kidul · Desa Wisata Purwosari"
+    title="Wisata & Pricelist"
+    subtitle="Menyatukan 3 pilar wisata edukasi biodiversitas Padukuhan Tegalsari (TOGA, Anggrek, & Burung) dengan wisata panorama tebing, susur goa, dan budaya Padukuhan Sabrang Kidul."
     bgImage="/images/gelora/menoreh.jpg"
     variant="sky"
   />
 
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-20 pb-12 space-y-8">
-    <!-- Filter Kategori dalam Bar Kaca -->
-    <div class="glass-card rounded-full p-2 inline-flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter Kategori Wisata">
-      {kategoriSet.map((kat, idx) => (
-        <button
-          type="button"
-          data-filter={kat}
-          class={`wisata-filter-btn min-h-[42px] px-5 py-2 rounded-full text-sm font-bold transition ${
-            idx === 0
-              ? 'bg-primary text-white shadow-sm'
-              : 'text-slate-700 hover:bg-white/80'
-          }`}
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-20 pb-14 space-y-10">
+    <!-- Catatan Transparan Rujukan Jadesta Kemenparekraf -->
+    <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm text-slate-700">
+      <div class="flex items-start gap-3">
+        <span class="text-xl shrink-0" aria-hidden="true">ℹ️</span>
+        <div>
+          <strong>Acuan Data &amp; Harga Sementara (Jadesta Kemenparekraf):</strong> Daftar daya tarik, paket wisata, dan kisaran biaya di bawah ini diselaraskan sementara dengan profil resmi <strong>Desa Wisata Purwosari</strong> di Kementerian Pariwisata dan sedang dalam tahap pemastian ketersediaan bersama pengelola kedua padukuhan.
+        </div>
+      </div>
+      {pengaturan.link_jadesta && (
+        <a
+          href={pengaturan.link_jadesta}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-outline !min-h-[38px] !px-4 !py-1.5 text-xs shrink-0"
         >
-          {kat}
-        </button>
-      ))}
+          Lihat Jadesta Purwosari ↗
+        </a>
+      )}
     </div>
 
-    <!-- Grid Kartu Wisata Editorial -->
+    <!-- Filter Ganda: Berdasarkan Padukuhan & Kategori -->
+    <div class="glass-card rounded-3xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter Wilayah Padukuhan">
+        <span class="text-xs font-extrabold text-slate-500 uppercase px-2">Wilayah:</span>
+        {padukuhanSet.map((dukuh, idx) => (
+          <button
+            type="button"
+            data-dukuh={dukuh}
+            class={`wisata-dukuh-btn min-h-[40px] px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition ${
+              idx === 0
+                ? 'bg-primary text-white shadow-sm'
+                : 'bg-white/80 text-slate-700 hover:bg-white'
+            }`}
+          >
+            {dukuh === 'Semua Wilayah' ? 'Semua (2 Dukuh)' : `Dukuh ${dukuh}`}
+          </button>
+        ))}
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter Kategori Wisata">
+        <span class="text-xs font-extrabold text-slate-500 uppercase px-2">Kategori:</span>
+        {kategoriSet.map((kat, idx) => (
+          <button
+            type="button"
+            data-filter={kat}
+            class={`wisata-filter-btn min-h-[40px] px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition ${
+              idx === 0
+                ? 'bg-gelora-maroon text-white shadow-sm'
+                : 'bg-white/80 text-slate-700 hover:bg-white'
+            }`}
+          >
+            {kat}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Grid Kartu Wisata Dua Padukuhan -->
     <div id="wisata-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
       {wisataList.map((w) => (
         <article
           data-kategori={w.kategori}
+          data-padukuhan={w.padukuhan}
           class="wisata-card group editorial-card rounded-[28px] overflow-hidden flex flex-col"
         >
           <a href={`/wisata/${w.slug}`} class="block relative h-56 overflow-hidden">
-            <img src={w.foto_sampul} alt={w.nama} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></div>
+            <img
+              src={w.foto_sampul}
+              alt={w.nama}
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent"></div>
             <span class="absolute top-3.5 left-3.5 px-3.5 py-1 rounded-full glass-pill text-primary-dark text-xs font-extrabold">
-              {w.kategori}
+              📍 {w.padukuhan} · {w.kategori}
             </span>
             {w.unggulan && (
               <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-slate-950/85 text-amber-200 text-xs font-bold">
@@ -54,10 +112,13 @@ const kategoriSet = ['Semua', ...Array.from(new Set(wisataList.map((w) => w.kate
           </a>
           <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
             <div>
-              <h2 class="font-heading font-extrabold text-xl text-slate-900">
+              <h2 class="font-heading font-extrabold text-xl text-slate-900 leading-snug">
                 <a href={`/wisata/${w.slug}`} class="hover:text-primary">{w.nama}</a>
               </h2>
-              <p class="text-xs font-bold text-gelora-moss mt-1">🕒 {w.jam_operasional}</p>
+              <p class="text-xs font-bold text-gelora-moss mt-1.5">🕒 {w.jam_operasional}</p>
+              <div class="mt-2 px-3 py-1.5 rounded-xl bg-primary-soft/75 text-primary-dark text-xs font-extrabold">
+                🎟️ {w.harga}
+              </div>
               <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">{w.ringkasan}</p>
             </div>
             <div class="pt-3 border-t border-slate-100">
@@ -69,23 +130,94 @@ const kategoriSet = ['Semua', ...Array.from(new Set(wisataList.map((w) => w.kate
         </article>
       ))}
     </div>
+
+    <!-- TABEL PRICELIST PAKET WISATA RESMI (RUJUKAN JADESTA KEMENPAREKRAF DESA WISATA PURWOSARI) -->
+    <section class="editorial-card rounded-[30px] p-6 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-gelora-maroon">
+            ✦ Pricelist Sementara Rujukan Jadesta Kemenparekraf
+          </span>
+          <h2 class="swash-section text-2xl sm:text-3xl text-slate-900 mt-1">
+            Daftar Paket Wisata Desa Wisata Purwosari
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Kisaran harga paket kegiatan dan kunjungan rombongan sesuai direktori <code>jadesta.kemenpar.go.id/desa/purwosari</code>.
+          </p>
+        </div>
+        <a href={urlTanyaPaket} target="_blank" rel="noopener noreferrer" class="btn-wa text-xs sm:text-sm">
+          💬 Konfirmasi Paket via WhatsApp
+        </a>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-slate-200">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-primary-soft/80 text-primary-dark font-extrabold text-xs uppercase tracking-wider">
+              <th class="py-3.5 px-4">Nama Paket / Wahana</th>
+              <th class="py-3.5 px-4">Cakupan Wilayah</th>
+              <th class="py-3.5 px-4">Harga Mulai</th>
+              <th class="py-3.5 px-4">Keterangan</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200/80 bg-white">
+            {paketWisata.map((pk) => (
+              <tr class="hover:bg-emerald-50/40">
+                <td class="py-3.5 px-4 font-heading font-bold text-slate-900">{pk.nama_paket}</td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-stone-100 text-slate-700 text-xs font-bold">
+                    {pk.wilayah}
+                  </span>
+                </td>
+                <td class="py-3.5 px-4 font-extrabold text-primary-dark whitespace-nowrap">
+                  {formatRupiah(pk.harga_mulai)}
+                  <div class="text-[11px] font-medium text-slate-500">{pk.satuan}</div>
+                </td>
+                <td class="py-3.5 px-4 text-xs sm:text-sm text-slate-600 leading-relaxed">{pk.keterangan}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
   </section>
 
   <script is:inline>
     (function () {
-      var btns = document.querySelectorAll('.wisata-filter-btn');
+      var activeDukuh = 'Semua Wilayah';
+      var activeKat = 'Semua';
+      var dukuhBtns = document.querySelectorAll('.wisata-dukuh-btn');
+      var katBtns = document.querySelectorAll('.wisata-filter-btn');
       var cards = document.querySelectorAll('.wisata-card');
-      btns.forEach(function (btn) {
+
+      function applyWisataFilter() {
+        cards.forEach(function (card) {
+          var matchDukuh = activeDukuh === 'Semua Wilayah' || card.getAttribute('data-padukuhan') === activeDukuh;
+          var matchKat = activeKat === 'Semua' || card.getAttribute('data-kategori') === activeKat;
+          if (matchDukuh && matchKat) card.classList.remove('hidden');
+          else card.classList.add('hidden');
+        });
+      }
+
+      dukuhBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var target = btn.getAttribute('data-filter');
-          btns.forEach(function (b) {
-            b.className = 'wisata-filter-btn min-h-[42px] px-5 py-2 rounded-full text-sm font-bold transition text-slate-700 hover:bg-white/80';
+          activeDukuh = btn.getAttribute('data-dukuh') || 'Semua Wilayah';
+          dukuhBtns.forEach(function (b) {
+            b.className = 'wisata-dukuh-btn min-h-[40px] px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition bg-white/80 text-slate-700 hover:bg-white';
           });
-          btn.className = 'wisata-filter-btn min-h-[42px] px-5 py-2 rounded-full text-sm font-bold transition bg-primary text-white shadow-sm';
-          cards.forEach(function (card) {
-            if (target === 'Semua' || card.getAttribute('data-kategori') === target) card.classList.remove('hidden');
-            else card.classList.add('hidden');
+          btn.className = 'wisata-dukuh-btn min-h-[40px] px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition bg-primary text-white shadow-sm';
+          applyWisataFilter();
+        });
+      });
+
+      katBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeKat = btn.getAttribute('data-filter') || 'Semua';
+          katBtns.forEach(function (b) {
+            b.className = 'wisata-filter-btn min-h-[40px] px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition bg-white/80 text-slate-700 hover:bg-white';
           });
+          btn.className = 'wisata-filter-btn min-h-[40px] px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition bg-gelora-maroon text-white shadow-sm';
+          applyWisataFilter();
         });
       });
     })();

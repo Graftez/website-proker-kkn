@@ -204,8 +204,26 @@ async function saveCollection(collection, newData) {
   showToast('✓ Tersimpan ke GitHub! Website online akan diperbarui dalam ±1 menit.');
 }
 
+const DAFTAR_PADUKUHAN = [
+  'Tegalsari',
+  'Sabrang Kidul',
+  'Tegalsari & Sabrang Kidul',
+  'Purwosari',
+  'Prangkokan',
+  'Patihombo',
+  'Wonosari',
+  'Gedong',
+  'Ngroto',
+  'Ngaglik',
+  'Karangrejo',
+  'Kedungtawang',
+  'Ponces',
+  'Penggung',
+  'Nogosari'
+];
+
 function generateNextQrCode(kategori) {
-  const prefix = kategori === 'Anggrek' ? 'ANG' : kategori === 'Salak' ? 'SLK' : 'TOGA';
+  const prefix = kategori === 'Anggrek' ? 'ANG' : kategori === 'Burung' ? 'BRG' : 'TOGA';
   const usedNumbers = [];
   for (const t of state.data.tanaman || []) {
     for (const l of t.lokasi_tanam || []) {
@@ -308,9 +326,9 @@ function renderRingkasan(el) {
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
         <button type="button" data-goto="tanaman" class="goto-btn glass-card p-4 rounded-[22px] hover:-translate-y-1 transition text-left">
           <div class="flex items-center gap-1.5 text-xs font-bold text-slate-600">
-            <span class="w-2 h-2 rounded-full bg-primary"></span><span>Halaman Tanaman</span>
+            <span class="w-2 h-2 rounded-full bg-primary"></span><span>Buku Saku 3 Bab</span>
           </div>
-          <div class="font-heading font-extrabold text-2xl text-primary-dark mt-1.5">${tanaman.length} Jenis</div>
+          <div class="font-heading font-extrabold text-2xl text-primary-dark mt-1.5">${tanaman.length} Spesies</div>
         </button>
         <button type="button" data-goto="berita" class="goto-btn glass-card p-4 rounded-[22px] hover:-translate-y-1 transition text-left">
           <div class="flex items-center gap-1.5 text-xs font-bold text-slate-600">
@@ -382,17 +400,17 @@ function renderTanaman(el) {
         <div class="glass-card rounded-[28px] p-6 space-y-4">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 class="swash-section text-2xl sm:text-3xl text-primary-dark">🌿 Halaman Rujukan Tanaman (Tujuan Scan QR)</h2>
+              <h2 class="swash-section text-2xl sm:text-3xl text-primary-dark">📗 Buku Saku Tegalsari &amp; Link QR (TOGA, Anggrek, Burung)</h2>
               <p class="text-sm text-slate-600 mt-1">
-                Kelola informasi tanaman yang akan tampil saat pengunjung memindai QR. Anda dapat menyalin link tiap halaman atau mengunduh daftar lengkapnya untuk diserahkan kepada rekan pembuat QR.
+                Kelola ketiga bab Buku Saku Padukuhan Tegalsari: <strong>Bab 1: TOGA (Tanaman Berkhasiat)</strong>, <strong>Bab 2: Anggrek</strong>, dan <strong>Bab 3: Burung</strong>. Setiap entri memiliki link siap pakai untuk pindai QR.
               </p>
             </div>
             <div class="flex flex-wrap gap-2">
               <button id="btn-export-qr-csv" type="button" class="btn-outline text-xs">
-                📊 Unduh Daftar Link untuk Pembuat QR (.CSV)
+                📊 Unduh Daftar Link QR (.CSV)
               </button>
               <button id="btn-new-tanaman" type="button" class="btn-primary text-xs">
-                + Tambah Tanaman Baru
+                + Tambah Isi Buku Saku
               </button>
             </div>
           </div>
@@ -538,13 +556,13 @@ function renderTanaman(el) {
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lokal Tanaman *</label>
-          <input id="t-nama" type="text" required value="${esc(item.nama_lokal)}" placeholder="Contoh: Kencur" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lokal Spesies (TOGA / Anggrek / Burung) *</label>
+          <input id="t-nama" type="text" required value="${esc(item.nama_lokal)}" placeholder="Contoh: Kencur / Raja-Udang Meninting" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Kategori *</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Bab Buku Saku *</label>
           <select id="t-kat" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm bg-white font-semibold">
-            ${['TOGA', 'Anggrek', 'Salak', 'Tanaman Hias', 'Pohon'].map((k) => `<option value="${k}" ${item.kategori === k ? 'selected' : ''}>${k}</option>`).join('')}
+            ${['TOGA', 'Anggrek', 'Burung'].map((k) => `<option value="${k}" ${item.kategori === k ? 'selected' : ''}>Bab ${k === 'TOGA' ? '1: TOGA (Tanaman Berkhasiat)' : k === 'Anggrek' ? '2: Anggrek' : '3: Burung'}</option>`).join('')}
           </select>
         </div>
         <div>
@@ -911,8 +929,84 @@ function renderBerita(el) {
   });
 }
 
-// 5. TAB WISATA & HOMESTAY
+// 5. TAB WISATA, PRICELIST PAKET, & HOMESTAY
 function renderWisataHomestay(el) {
+  if (state.subTabWisata === 'paket') {
+    const paketList = JSON.parse(JSON.stringify(state.data.paket_wisata || []));
+    el.innerHTML = `
+      <div class="space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="sub-wisata" class="px-4 py-2.5 rounded-xl font-bold text-sm bg-white border border-stone-300">
+              🏞️ Objek Wisata (${(state.data.wisata || []).length})
+            </button>
+            <button type="button" id="sub-paket" class="px-4 py-2.5 rounded-xl font-bold text-sm bg-primary text-white">
+              🎟️ Pricelist Paket (${paketList.length})
+            </button>
+            <button type="button" id="sub-homestay" class="px-4 py-2.5 rounded-xl font-bold text-sm bg-white border border-stone-300">
+              🏡 Homestay Warga (${(state.data.homestay || []).length})
+            </button>
+          </div>
+          <button id="btn-add-paket" type="button" class="btn-primary text-xs">+ Tambah Baris Paket</button>
+        </div>
+
+        <div class="glass-card rounded-[28px] p-6 space-y-4">
+          <div>
+            <h2 class="swash-section text-2xl text-primary-dark">🎟️ Tabel Pricelist Paket Wisata (Rujukan Jadesta)</h2>
+            <p class="text-xs text-slate-600 mt-1">Sesuaikan nama paket, wilayah padukuhan, dan harga mulai kapan saja setelah diverifikasi bersama pengelola warga.</p>
+          </div>
+
+          <div id="paket-rows" class="space-y-3">
+            ${paketList.map((pk, idx) => `
+              <div class="p-4 rounded-2xl bg-white/85 border border-slate-200 space-y-2.5">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                  <input type="text" data-pidx="${idx}" data-pf="nama_paket" value="${esc(pk.nama_paket)}" placeholder="Nama Paket" class="pk-inp sm:col-span-5 px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold bg-white" />
+                  <input type="text" data-pidx="${idx}" data-pf="wilayah" value="${esc(pk.wilayah)}" placeholder="Wilayah (mis. Padukuhan Tegalsari)" class="pk-inp sm:col-span-3 px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
+                  <input type="number" data-pidx="${idx}" data-pf="harga_mulai" value="${pk.harga_mulai || 0}" placeholder="Harga (Rp)" class="pk-inp sm:col-span-2 px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold bg-white" />
+                  <input type="text" data-pidx="${idx}" data-pf="satuan" value="${esc(pk.satuan || 'per orang')}" placeholder="Satuan" class="pk-inp sm:col-span-2 px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
+                </div>
+                <div class="flex items-center gap-2">
+                  <input type="text" data-pidx="${idx}" data-pf="keterangan" value="${esc(pk.keterangan || '')}" placeholder="Keterangan singkat paket..." class="pk-inp flex-1 px-3 py-1.5 rounded-xl border border-stone-300 text-xs bg-white" />
+                  <button type="button" data-pdel="${idx}" class="pk-del px-3 py-1.5 rounded-xl bg-red-50 text-red-800 text-xs font-bold shrink-0">Hapus</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button id="btn-save-paket" type="button" class="btn-primary text-sm">💾 Simpan Tabel Pricelist</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('sub-wisata')?.addEventListener('click', () => { state.subTabWisata = 'wisata'; renderApp(); });
+    document.getElementById('sub-homestay')?.addEventListener('click', () => { state.subTabWisata = 'homestay'; renderApp(); });
+    document.getElementById('btn-add-paket')?.addEventListener('click', async () => {
+      paketList.push({ nama_paket: 'Paket Wisata Baru', wilayah: 'Tegalsari & Sabrang Kidul', harga_mulai: 50000, satuan: 'per orang', keterangan: '' });
+      await saveCollection('paket_wisata', paketList);
+      renderApp();
+    });
+    el.querySelectorAll('.pk-del').forEach((b) => {
+      b.addEventListener('click', async () => {
+        paketList.splice(parseInt(b.getAttribute('data-pdel'), 10), 1);
+        await saveCollection('paket_wisata', paketList);
+        renderApp();
+      });
+    });
+    document.getElementById('btn-save-paket')?.addEventListener('click', async () => {
+      el.querySelectorAll('.pk-inp').forEach((inp) => {
+        const i = parseInt(inp.getAttribute('data-pidx'), 10);
+        const f = inp.getAttribute('data-pf');
+        if (paketList[i] && f) {
+          paketList[i][f] = f === 'harga_mulai' ? Number(inp.value || 0) : inp.value.trim();
+        }
+      });
+      await saveCollection('paket_wisata', paketList);
+    });
+    return;
+  }
+
   const isWisata = state.subTabWisata === 'wisata';
   const colName = isWisata ? 'wisata' : 'homestay';
   const list = state.data[colName] || [];
@@ -921,9 +1015,12 @@ function renderWisataHomestay(el) {
     el.innerHTML = `
       <div class="space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex gap-2">
+          <div class="flex flex-wrap gap-2">
             <button type="button" id="sub-wisata" class="px-4 py-2.5 rounded-xl font-bold text-sm ${isWisata ? 'bg-primary text-white' : 'bg-white border border-stone-300'}">
               🏞️ Objek Wisata (${(state.data.wisata || []).length})
+            </button>
+            <button type="button" id="sub-paket" class="px-4 py-2.5 rounded-xl font-bold text-sm bg-white border border-stone-300">
+              🎟️ Pricelist Paket (${(state.data.paket_wisata || []).length})
             </button>
             <button type="button" id="sub-homestay" class="px-4 py-2.5 rounded-xl font-bold text-sm ${!isWisata ? 'bg-primary text-white' : 'bg-white border border-stone-300'}">
               🏡 Homestay Warga (${(state.data.homestay || []).length})
@@ -940,9 +1037,12 @@ function renderWisataHomestay(el) {
               <div class="flex items-center gap-3 min-w-0">
                 <img src="${esc(it.foto_sampul)}" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-stone-200" />
                 <div class="min-w-0">
-                  ${it.unggulan ? '<span class="px-2 py-0.5 rounded bg-primary-soft text-primary-dark text-[11px] font-bold">Tampil di Beranda</span>' : ''}
-                  <h3 class="font-heading font-bold text-base text-slate-900 truncate">${esc(it.nama)}</h3>
-                  <p class="text-xs text-slate-500 truncate">${isWisata ? esc(it.kategori + ' · ' + it.jam_operasional) : esc('Rp ' + Number(it.harga_per_malam).toLocaleString('id-ID') + '/malam · ' + it.nama_pemilik)}</p>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded bg-stone-100 text-slate-700 text-[11px] font-bold">📍 ${esc(it.padukuhan || 'Tegalsari')}</span>
+                    ${it.unggulan ? '<span class="px-2 py-0.5 rounded bg-primary-soft text-primary-dark text-[11px] font-bold">Unggulan</span>' : ''}
+                  </div>
+                  <h3 class="font-heading font-bold text-base text-slate-900 truncate mt-0.5">${esc(it.nama)}</h3>
+                  <p class="text-xs text-slate-500 truncate">${isWisata ? esc(it.kategori + ' · ' + it.harga) : esc('Rp ' + Number(it.harga_per_malam).toLocaleString('id-ID') + '/malam · ' + it.nama_pemilik)}</p>
                 </div>
               </div>
               <button type="button" data-edit="${idx}" class="edit-wh-btn px-3.5 py-2 rounded-xl bg-primary-soft text-primary-dark hover:bg-primary hover:text-white font-bold text-xs shrink-0 transition">Edit</button>
@@ -952,6 +1052,7 @@ function renderWisataHomestay(el) {
       </div>
     `;
     document.getElementById('sub-wisata')?.addEventListener('click', () => { state.subTabWisata = 'wisata'; renderApp(); });
+    document.getElementById('sub-paket')?.addEventListener('click', () => { state.subTabWisata = 'paket'; renderApp(); });
     document.getElementById('sub-homestay')?.addEventListener('click', () => { state.subTabWisata = 'homestay'; renderApp(); });
     document.getElementById('btn-new-wh')?.addEventListener('click', () => { state.editingIndex = -2; renderApp(); });
     el.querySelectorAll('.edit-wh-btn').forEach((b) => {
@@ -974,10 +1075,16 @@ function renderWisataHomestay(el) {
         <button type="button" id="cancel-wh" class="px-4 py-2 rounded-xl bg-stone-100 font-semibold text-xs">← Kembali</button>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Nama ${isWisata ? 'Wisata' : 'Homestay'} *</label>
           <input id="wh-nama" type="text" required value="${esc(item.nama)}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Wilayah Padukuhan (se-Purwosari)</label>
+          <select id="wh-dukuh" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm bg-white font-semibold">
+            ${DAFTAR_PADUKUHAN.map((d) => `<option value="${d}" ${(item.padukuhan || 'Tegalsari') === d ? 'selected' : ''}>${d}</option>`).join('')}
+          </select>
         </div>
         ${isWisata ? `
           <div>
@@ -988,7 +1095,7 @@ function renderWisataHomestay(el) {
           </div>
         ` : `
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Pemilik Homestay *</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Pemilik / Pengelola *</label>
             <input id="wh-pemilik" type="text" required value="${esc(item.nama_pemilik)}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
           </div>
         `}
@@ -1107,6 +1214,7 @@ function renderWisataHomestay(el) {
     const base = {
       ...item,
       slug: item.slug || slugify(nama),
+      padukuhan: document.getElementById('wh-dukuh')?.value || item.padukuhan || 'Tegalsari',
       nama,
       foto_sampul: foto,
       galeri: item.galeri?.length ? [foto, ...item.galeri.slice(1)] : [foto],
@@ -1198,7 +1306,7 @@ function renderHasilBumi(el) {
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Kelompok</label>
           <select id="hb-kat" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm bg-white font-semibold">
-            ${['Hasil Bumi & Kebun', 'Tanaman Lokal', 'Olahan Warga'].map((k) => `<option value="${k}" ${item.kategori === k ? 'selected' : ''}>${k}</option>`).join('')}
+            ${['Produk Unggulan Jadesta', 'Kuliner & Oleh-Oleh', 'Herbal & TOGA', 'Hasil Bumi & Kebun', 'Tanaman Lokal', 'Olahan Warga'].map((k) => `<option value="${k}" ${item.kategori === k ? 'selected' : ''}>${k}</option>`).join('')}
           </select>
         </div>
         <div>
@@ -1441,7 +1549,7 @@ function renderPublikasi(el) {
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Jenis</label>
           <select id="p-jenis" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm bg-white font-semibold">
-            ${['Guidebook', 'Photomagazine', 'Leaflet', 'Laporan'].map((j) => `<option value="${j}" ${item.jenis === j ? 'selected' : ''}>${j}</option>`).join('')}
+            ${['Buku Saku', 'Guidebook', 'Photomagazine', 'Leaflet', 'Laporan'].map((j) => `<option value="${j}" ${item.jenis === j ? 'selected' : ''}>${j}</option>`).join('')}
           </select>
         </div>
       </div>

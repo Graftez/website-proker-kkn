@@ -9,51 +9,56 @@
   },
   {
     "id": "profil",
-    "label": "Profil",
+    "label": "Profil Wilayah",
     "tautan": "/profil",
     "urutan": 2,
     "aktif": true,
     "submenu": []
   },
   {
-    "id": "jelajah",
-    "label": "Jelajah",
-    "tautan": "/wisata",
+    "id": "buku-saku",
+    "label": "Buku Saku",
+    "tautan": "/tanaman",
     "urutan": 3,
     "aktif": true,
     "submenu": [
-      { "label": "Wisata Unggulan", "tautan": "/wisata", "aktif": true },
-      { "label": "Peta Interaktif (WebGIS)", "tautan": "/peta", "aktif": true },
-      { "label": "Katalog Tanaman", "tautan": "/tanaman", "aktif": true },
-      { "label": "Hasil Bumi & Potensi", "tautan": "/hasil-bumi", "aktif": true }
+      { "label": "📗 Semua Isi Buku Saku", "tautan": "/tanaman", "aktif": true },
+      { "label": "🌿 Bab 1: TOGA (Tanaman Berkhasiat)", "tautan": "/tanaman?bab=TOGA", "aktif": true },
+      { "label": "🌸 Bab 2: Anggrek Lokal", "tautan": "/tanaman?bab=Anggrek", "aktif": true },
+      { "label": "🐦 Bab 3: Burung Liar", "tautan": "/tanaman?bab=Burung", "aktif": true }
+    ]
+  },
+  {
+    "id": "jelajah",
+    "label": "Wisata & Peta",
+    "tautan": "/wisata",
+    "urutan": 4,
+    "aktif": true,
+    "submenu": [
+      { "label": "Wisata & Pricelist Paket", "tautan": "/wisata", "aktif": true },
+      { "label": "Peta Wilayah & Batas Padukuhan", "tautan": "/peta", "aktif": true },
+      { "label": "Produk Lokal & Kuliner", "tautan": "/hasil-bumi", "aktif": true }
     ]
   },
   {
     "id": "homestay",
     "label": "Homestay",
     "tautan": "/homestay",
-    "urutan": 4,
+    "urutan": 5,
     "aktif": true,
     "submenu": []
   },
   {
     "id": "kabar",
-    "label": "Kabar",
+    "label": "Kabar & Publikasi",
     "tautan": "/berita",
-    "urutan": 5,
-    "aktif": true,
-    "submenu": [
-      { "label": "Berita Kegiatan", "tautan": "/berita", "aktif": true },
-      { "label": "Galeri Foto", "tautan": "/galeri", "aktif": true },
-      { "label": "Program & Arsip", "tautan": "/program", "aktif": true }
-    ]
-  },
-  {
-    "id": "publikasi",
-    "label": "Publikasi",
-    "tautan": "/publikasi",
     "urutan": 6,
     "aktif": true,
-    "submenu": []
+    "submenu": [
+      { "label": "Berita Kegiatan Warga", "tautan": "/berita", "aktif": true },
+      { "label": "Publikasi & Flipbook", "tautan": "/publikasi", "aktif": true },
+      { "label": "Galeri Dokumentasi", "tautan": "/galeri", "aktif": true },
+      { "label": "Program & Arsip", "tautan": "/program", "aktif": true }
+    ]
   }
 ]

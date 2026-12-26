@@ -10,6 +10,18 @@ export function getStaticPaths() {
 }
 
 const { item } = Astro.props;
+const isBurung = item.kategori === 'Burung';
+const isAnggrek = item.kategori === 'Anggrek';
+const isToga = item.kategori === 'TOGA';
+
+const babBadge = isToga
+  ? '🌿 Buku Saku Bab 1 · TOGA Berkhasiat'
+  : isAnggrek
+    ? '🌸 Buku Saku Bab 2 · Anggrek Lokal'
+    : isBurung
+      ? '🐦 Buku Saku Bab 3 · Burung Liar'
+      : `📗 Buku Saku · ${item.kategori}`;
+
 const lokasiAktif = (item.lokasi_tanam || []).filter((l) => l.aktif !== false);
 const lokasiUtama = lokasiAktif[0] || item.lokasi_tanam?.[0] || null;
 
@@ -26,14 +38,16 @@ const semuaLokasiJson = JSON.stringify(
 );
 ---
 
-<BaseLayout title={`${item.nama_lokal} (${item.nama_ilmiah})`} description={item.manfaat_utama} ogImage={item.foto_utama}>
-  <!-- Halaman Rujukan Scan QR: Bersih, Huruf Jelas & Nyaman Dibaca Segala Usia (Termasuk Lansia) -->
+<BaseLayout title={`${item.nama_lokal} (${item.nama_ilmiah}) – Buku Saku Tegalsari`} description={item.manfaat_utama} ogImage={item.foto_utama}>
+  <!-- Lembar Detail Buku Saku & Tujuan Scan QR: Bersih, Huruf Jelas & Nyaman Dibaca Segala Usia -->
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
     <!-- Navigasi Ringkas -->
-    <nav class="text-sm font-medium text-slate-500 flex items-center gap-2">
+    <nav class="text-sm font-medium text-slate-500 flex flex-wrap items-center gap-2">
       <a href="/" class="hover:text-primary">Beranda</a>
       <span>/</span>
-      <a href="/tanaman" class="hover:text-primary">Katalog Tanaman</a>
+      <a href="/tanaman" class="hover:text-primary">Buku Saku Tegalsari</a>
+      <span>/</span>
+      <a href={`/tanaman?bab=${encodeURIComponent(item.kategori)}`} class="hover:text-primary">Bab {item.kategori}</a>
       <span>/</span>
       <span class="text-slate-800 font-semibold">{item.nama_lokal}</span>
     </nav>
@@ -41,19 +55,19 @@ const semuaLokasiJson = JSON.stringify(
     <!-- Sambutan Halus Bila Dibuka dari Scan QR -->
     <div id="qr-welcome-banner" class="hidden rounded-2xl p-4 bg-primary-soft border border-emerald-200 text-slate-800">
       <div class="flex items-start gap-3">
-        <span class="text-xl" aria-hidden="true">🌿</span>
+        <span class="text-xl" aria-hidden="true">{isBurung ? '🐦' : isAnggrek ? '🌸' : '🌿'}</span>
         <div class="text-sm sm:text-base">
           <div id="qr-welcome-title" class="font-heading font-bold text-primary-dark">
-            Informasi Tanaman Padukuhan Tegalsari
+            Buku Saku Biodiversitas Padukuhan Tegalsari
           </div>
           <p id="qr-welcome-desc" class="text-slate-600 mt-0.5">
-            Selamat membaca keterangan manfaat dan pemanfaatan tanaman ini.
+            Selamat membaca lembar informasi {isBurung ? 'satwa burung liar' : 'flora lokal'} Padukuhan Tegalsari, Kalurahan Purwosari.
           </p>
         </div>
       </div>
     </div>
 
-    <!-- KARTU UTAMA: INFO INTI JELAS TANPA HARUS SCROLL JAUH -->
+    <!-- KARTU UTAMA BUKU SAKU -->
     <section class="bg-white rounded-3xl p-5 sm:p-8 border border-stone-200 shadow-card">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
         <div class="md:col-span-5">
@@ -61,11 +75,17 @@ const semuaLokasiJson = JSON.stringify(
             <img
               src={item.foto_utama}
               alt={`${item.nama_lokal} (${item.nama_ilmiah})`}
-              class="w-full h-48 sm:h-60 object-cover"
+              class="w-full h-52 sm:h-64 object-cover"
+              decoding="async"
             />
-            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-primary-dark text-xs font-bold shadow-sm">
-              {item.kategori}
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-primary-dark text-xs font-extrabold shadow-sm">
+              {babBadge}
             </span>
+            {lokasiUtama?.kode_label && (
+              <span class="absolute bottom-3 right-3 px-2.5 py-0.5 rounded-full bg-slate-900/85 text-amber-200 font-mono text-xs font-bold">
+                {lokasiUtama.kode_label}
+              </span>
+            )}
           </div>
         </div>
 
@@ -84,7 +104,9 @@ const semuaLokasiJson = JSON.stringify(
           </div>
 
           <div class="p-4 rounded-2xl bg-primary-soft/80 border border-emerald-200">
-            <div class="text-xs font-bold uppercase text-primary-dark tracking-wide">Manfaat / Keunggulan Utama</div>
+            <div class="text-xs font-bold uppercase text-primary-dark tracking-wide">
+              {isBurung ? 'Ciri & Keistimewaan Utama' : isAnggrek ? 'Keunggulan & Nilai Konservasi' : 'Khasiat / Manfaat Utama'}
+            </div>
             <p class="text-base font-medium text-slate-800 mt-1 leading-relaxed">
               {item.manfaat_utama}
             </p>
@@ -92,33 +114,45 @@ const semuaLokasiJson = JSON.stringify(
 
           {lokasiUtama?.nama_area && (
             <div class="text-sm text-slate-600">
-              📍 Area Tanam: <strong class="text-slate-800">{lokasiUtama.nama_area}</strong>
+              📍 {isBurung ? 'Habitat Pengamatan:' : 'Lokasi di Tegalsari:'} <strong class="text-slate-800">{lokasiUtama.nama_area}</strong>
             </div>
           )}
         </div>
       </div>
     </section>
 
-    <!-- DISCLAIMER MEDIS TENANG NAMUN JELAS UNTUK TANAMAN OBAT -->
-    {item.kategori === 'TOGA' && (
+    <!-- CATATAN EDUKASI SESUAI BAB -->
+    {isToga && (
       <div class="rounded-2xl p-4 sm:p-5 bg-stone-100 border border-stone-300 text-sm sm:text-base text-slate-700 flex items-start gap-3">
         <span class="text-lg shrink-0" aria-hidden="true">⚕️</span>
         <p>
-          <strong>Catatan Edukasi Kesehatan:</strong> <em>“Informasi ini bersifat edukatif dan bukan pengganti pemeriksaan maupun nasihat tenaga medis.”</em>
+          <strong>Catatan Edukasi Kesehatan:</strong> <em>“Informasi pada Buku Saku TOGA ini bersifat edukatif dan bukan pengganti pemeriksaan maupun nasihat tenaga medis.”</em>
+        </p>
+      </div>
+    )}
+    {isBurung && (
+      <div class="rounded-2xl p-4 sm:p-5 bg-sky-50 border border-sky-200 text-sm sm:text-base text-slate-800 flex items-start gap-3">
+        <span class="text-lg shrink-0" aria-hidden="true">🦅</span>
+        <p>
+          <strong>Komitmen Konservasi Warga Tegalsari:</strong> <em>Seluruh jenis burung liar di kawasan perbukitan Tegalsari &amp; Purwosari dilindungi oleh kesepakatan warga dari segala bentuk perburuan maupun penangkapan.</em>
         </p>
       </div>
     )}
 
-    <!-- URAIAN LENGKAP DENGAN HURUF NYAMAN DIBACA -->
+    <!-- URAIAN LENGKAP BUKU SAKU -->
     <section class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6">
       <div class="space-y-2">
-        <h2 class="font-heading font-bold text-xl text-slate-900">Mengenal Tanaman Ini</h2>
+        <h2 class="font-heading font-bold text-xl text-slate-900">
+          {isBurung ? 'Deskripsi & Identifikasi Spesies' : 'Mengenal Spesies Ini'}
+        </h2>
         <p class="text-base text-slate-700 leading-relaxed">{item.deskripsi}</p>
       </div>
 
       {item.bagian_dimanfaatkan?.length > 0 && (
         <div class="space-y-2">
-          <h3 class="font-heading font-bold text-base text-slate-900">Bagian yang Dimanfaatkan</h3>
+          <h3 class="font-heading font-bold text-base text-slate-900">
+            {isBurung ? 'Ciri Lapangan & Habitat' : isAnggrek ? 'Peran & Pemanfaatan Lestari' : 'Bagian yang Dimanfaatkan'}
+          </h3>
           <div class="flex flex-wrap gap-2">
             {item.bagian_dimanfaatkan.map((b) => (
               <span class="px-3.5 py-1.5 rounded-xl bg-primary-soft text-primary-dark text-sm font-semibold">{b}</span>
@@ -128,14 +162,16 @@ const semuaLokasiJson = JSON.stringify(
       )}
 
       <div class="space-y-2">
-        <h3 class="font-heading font-bold text-base text-slate-900">Penjelasan Manfaat</h3>
+        <h3 class="font-heading font-bold text-base text-slate-900">
+          {isBurung ? 'Peran Ekologis di Alam Tegalsari' : isAnggrek ? 'Nilai Ekologi & Estetika' : 'Penjelasan Khasiat & Manfaat'}
+        </h3>
         <p class="text-base text-slate-700 leading-relaxed">{item.manfaat}</p>
       </div>
 
       {item.cara_pengolahan && (
         <div class="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-1.5">
           <h3 class="font-heading font-bold text-base text-primary-dark">
-            🍵 {item.kategori === 'TOGA' ? 'Cara Pengolahan Sederhana' : 'Cara Perawatan / Pemanfaatan'}
+            {isToga ? '🍵 Cara Pengolahan Sederhana' : isAnggrek ? '🌸 Panduan Perawatan Lestari' : '🔭 Tips & Waktu Pengamatan (Birdwatching)'}
           </h3>
           <p class="text-base text-slate-700 leading-relaxed">{item.cara_pengolahan}</p>
         </div>
@@ -143,17 +179,17 @@ const semuaLokasiJson = JSON.stringify(
 
       {item.info_musim && (
         <p class="text-sm text-slate-600">
-          🌱 <strong>Waktu Panen / Mekar:</strong> {item.info_musim}
+          {isBurung ? '🌤️' : '🌱'} <strong>{isBurung ? 'Waktu Aktif / Keberadaan:' : 'Waktu Panen / Mekar:'}</strong> {item.info_musim}
         </p>
       )}
     </section>
 
-    <!-- PERINGATAN / KONTRAINDIKASI (Lembut tapi jelas terbaca) -->
+    <!-- PERINGATAN / ETIKA KONSERVASI -->
     {item.peringatan && (
       <section class="bg-amber-50/70 rounded-3xl p-6 border border-amber-200 space-y-2">
         <h2 class="font-heading font-bold text-lg text-amber-950 flex items-center gap-2">
           <span aria-hidden="true">⚠️</span>
-          <span>Hal yang Perlu Diperhatikan</span>
+          <span>{isBurung ? 'Etika Pengamatan & Pelestarian' : 'Hal yang Perlu Diperhatikan'}</span>
         </h2>
         <p class="text-base text-slate-800 leading-relaxed">{item.peringatan}</p>
       </section>
@@ -169,19 +205,21 @@ const semuaLokasiJson = JSON.stringify(
       </section>
     )}
 
-    <!-- Tautan ke Peta WebGIS & Tanaman Sejenis -->
+    <!-- Navigasi Kembali ke Buku Saku & Peta -->
     <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-      <a href="/tanaman" class="btn-outline text-sm">← Lihat Koleksi Tanaman Lainnya</a>
-      <a href="/peta" class="btn-primary text-sm">🗺️ Buka Peta Interaktif WebGIS</a>
+      <a href={`/tanaman?bab=${encodeURIComponent(item.kategori)}`} class="btn-outline text-sm">
+        ← Kembali ke Bab {item.kategori}
+      </a>
+      <a href="/peta" class="btn-primary text-sm">🗺️ Lihat Peta Wilayah Purwosari</a>
     </div>
 
     {tanamanLain.length > 0 && (
       <section class="pt-6 border-t border-stone-200 space-y-4">
-        <h2 class="font-heading font-bold text-xl text-slate-900">Tanaman Sejenis</h2>
+        <h2 class="font-heading font-bold text-xl text-slate-900">Spesies Lain pada Bab {item.kategori}</h2>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {tanamanLain.map((ts) => (
             <a href={`/tanaman/${ts.slug}`} class="bg-white rounded-2xl p-4 border border-stone-200 hover:border-primary transition flex items-center gap-3">
-              <img src={ts.foto_utama} alt={ts.nama_lokal} class="w-14 h-14 rounded-xl object-cover shrink-0" loading="lazy" />
+              <img src={ts.foto_utama} alt={ts.nama_lokal} class="w-14 h-14 rounded-xl object-cover shrink-0" loading="lazy" decoding="async" />
               <div class="min-w-0">
                 <div class="font-heading font-bold text-sm text-slate-900 truncate">{ts.nama_lokal}</div>
                 <div class="text-xs italic text-slate-500 truncate">{ts.nama_ilmiah}</div>
@@ -201,14 +239,13 @@ const semuaLokasiJson = JSON.stringify(
       if (src === 'qr' || kode) {
         var banner = document.getElementById('qr-welcome-banner');
         var titleEl = document.getElementById('qr-welcome-title');
-        var descEl = document.getElementById('qr-welcome-desc');
         var list = [];
         try { list = JSON.parse(semuaLokasiJson); } catch (e) {}
         var found = list.find(function (x) { return x.kode === kode; });
         if (banner) {
           banner.classList.remove('hidden');
-          if (found && found.area) {
-            titleEl.textContent = 'Selamat datang! Anda memindai tanaman di ' + found.area;
+          if (found && found.area && titleEl) {
+            titleEl.textContent = 'Buku Saku Tegalsari — Lokasi: ' + found.area;
           }
         }
       }

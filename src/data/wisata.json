@@ -2,76 +2,46 @@
   {
     "slug": "taman-edukasi-toga-tegalsari",
     "padukuhan": "Tegalsari",
-    "nama": "Taman Edukasi TOGA & Jamu Segar",
+    "nama": "Wisata Edukasi TOGA & Tanaman Berkhasiat Tegalsari",
     "kategori": "Edukasi",
     "unggulan": true,
-    "ringkasan": "Jelajahi kebun Tanaman Obat Keluarga berlabel QR interaktif. Pelajari khasiat ilmiah rimpang dan daun herbal langsung dari kebunnya.",
-    "deskripsi": "Taman Edukasi TOGA Padukuhan Tegalsari dirancang sebagai laboratorium alam terbuka yang menyenangkan bagi pelajar, keluarga, maupun pencinta herbal. Setiap bedeng tanaman dilengkapi papan QR Code yang ketika dipindai dengan kamera HP akan langsung menampilkan nama ilmiah, bagian yang dimanfaatkan, cara pengolahan sederhana, hingga sumber rujukan resmi Kementerian Kesehatan.\n\nPengunjung juga dapat beristirahat di Gazebo Edukasi sambil melihat denah interaktif kebun dan mengenal tradisi pemanfaatan empon-empon segar oleh warga setempat.",
+    "sumber_referensi": "Fokus Utama Tegalsari & Paket Tegalsari Village (Jadesta Purwosari)",
+    "ringkasan": "Pilar pertama wisata edukasi Tegalsari: pelajari puluhan tanaman obat keluarga (TOGA) berkhasiat langsung di kebun warga dengan panduan Buku Saku & QR.",
+    "deskripsi": "Sebagai bagian dari konsep Mountain Botanical Living Museum di Desa Wisata Purwosari, Padukuhan Tegalsari mengembangkan wisata edukasi Tanaman Obat Keluarga (TOGA) yang merangkum beragam rimpang dan herba berkhasiat seperti jahe merah, kunyit, temulawak, kencur, serai, brotowali, kelor, hingga bunga telang.\n\nPengunjung dapat menelusuri kebun warga sambil membuka Buku Saku Digital TOGA Tegalsari (atau memindai QR tanaman) untuk mempelajari nama ilmiah, bagian tanaman yang digunakan, serta cara pengolahan tradisional yang aman sesuai rujukan Kementerian Kesehatan RI.",
     "foto_sampul": "/images/gelora/crop-kanopi-hutan.jpg",
     "galeri": [
       "/images/gelora/crop-kanopi-hutan.jpg",
       "/images/gelora/menoreh.jpg",
       "/images/gelora/persawahan-kulonprogo.jpg"
     ],
-    "jam_operasional": "Setiap hari, 07.30 – 17.00 WIB",
-    "harga": "Gratis / Donasi perawatan kebun (Paket edukasi kelompok: hubungi pengelola)",
+    "jam_operasional": "Setiap hari, 07.30 – 16.30 WIB (Paket rombongan dengan reservasi)",
+    "harga": "Mulai Rp 50.000 / orang (Mengacu Paket Tegalsari Village – Jadesta Kemenparekraf)",
     "fasilitas": [
-      "Label QR Edukasi",
-      "Gazebo Istirahat",
-      "Pemandu Warga",
-      "Toilet Umum",
+      "Buku Saku Digital & QR TOGA",
+      "Pendamping Warga / KWT",
+      "Area Edukasi Kebun",
+      "Toilet & Mushola",
       "Area Parkir"
     ],
-    "waktu_terbaik": "Pagi hari pukul 07.30 – 10.30 WIB saat udara segar dan pencahayaan foto terbaik.",
-    "tips": "Bawa ponsel dengan baterai cukup untuk memindai QR di tiap bedeng tanaman, serta kenakan alas kaki yang nyaman untuk berjalan di jalur kebun.",
+    "waktu_terbaik": "Pagi hari pukul 07.30 – 10.30 WIB saat udara perbukitan masih sejuk dan segar.",
+    "tips": "Buka menu Buku Saku (Bab 1: TOGA) di ponsel Anda selama berkeliling untuk membaca khasiat dan takaran pengolahan tiap tanaman.",
     "koordinat": {
-      "lat": -7.7421,
-      "lng": 110.1622
+      "lat": -7.7253,
+      "lng": 110.1358
     },
-    "link_maps": "https://maps.google.com/?q=-7.7421,110.1622",
-    "whatsapp_pengelola": "6281234567890",
-    "nama_pengelola": "Kelompok Wanita Tani & Pokdarwis Tegalsari"
-  },
-  {
-    "slug": "jalur-birdwatching-bukit-tegalsari",
-    "padukuhan": "Tegalsari",
-    "nama": "Jalur Birdwatching Perbukitan Tegalsari",
-    "kategori": "Alam",
-    "unggulan": true,
-    "ringkasan": "Amati langsung aktivitas burung-burung liar di tajuk pepohonan hijau Tegalsari pada pagi hari yang berkabut sejuk.",
-    "deskripsi": "Kombinasi kebun campuran, rumpun bambu, dan pepohonan besar yang masih terjaga di Padukuhan Tegalsari menciptakan koridor alami bagi beragam jenis burung liar. Warga menjaga kawasan ini bebas dari perburuan burung, sehingga burung-burung cukup jinak untuk diamati dari jalur setapak.\n\nBeberapa jenis burung yang kerap dijumpai antara lain Cekakak Jawa, Madu Sriganti, Kutilang, Cipoh Kacat, Takur Ungkut-ungkut, hingga Elang Ular Bido yang sesekali melintas di atas bukit.",
-    "foto_sampul": "/images/gelora/crop-puncak-kabut.jpg",
-    "galeri": [
-      "/images/gelora/crop-puncak-kabut.jpg",
-      "/images/gelora/menoreh.jpg",
-      "/images/gelora/persawahan-kulonprogo.jpg"
-    ],
-    "jam_operasional": "Pagi 05.30 – 09.30 WIB & Sore 15.30 – 17.30 WIB",
-    "harga": "Hubungi pengelola untuk pendampingan jalur lokal",
-    "fasilitas": [
-      "Jalur Setapak Alami",
-      "Pemandu Lokal",
-      "Titik Pantau Bukit",
-      "Dekat Homestay"
-    ],
-    "waktu_terbaik": "Pukul 06.00 – 08.30 WIB di musim kemarau atau pagi cerah ketika burung aktif mencari makan.",
-    "tips": "Gunakan pakaian berwarna kalem/alami (hijau tua, cokelat, krem), bawa teropong binokular atau kamera tele, dan jaga ketenangan suara selama pengamatan.",
-    "koordinat": {
-      "lat": -7.7408,
-      "lng": 110.1609
-    },
-    "link_maps": "https://maps.google.com/?q=-7.7408,110.1609",
-    "whatsapp_pengelola": "6281234567890",
-    "nama_pengelola": "Komunitas Pemandu Alam Tegalsari"
+    "link_maps": "https://www.google.com/maps/search/?api=1&query=-7.7253,110.1358",
+    "whatsapp_pengelola": "6281327963350",
+    "nama_pengelola": "Kelompok Warga Tegalsari & Pokdarwis Desa Wisata Purwosari"
   },
   {
     "slug": "kampung-konservasi-anggrek-tegalsari",
     "padukuhan": "Tegalsari",
-    "nama": "Rumah Teduh & Koleksi Anggrek Tegalsari",
+    "nama": "Konservasi & Koleksi Anggrek Lokal Tegalsari",
     "kategori": "Edukasi",
     "unggulan": true,
-    "ringkasan": "Nikmati keanggunan anggrek bulan, anggrek merpati, dan anggrek spesies yang dirawat warga di rumah teduh dan pepohonan pekarangan.",
-    "deskripsi": "Kelembapan alami perbukitan Purwosari membuat berbagai jenis anggrek epifit maupun terestrial tumbuh subur di Padukuhan Tegalsari. Warga tidak hanya menanam anggrek di Rumah Teduh (shade house) kebun bersama, tetapi juga menempelkannya secara alami di batang pohon halaman rumah.\n\nSetiap koleksi unggulan dilengkapi kode QR yang memuat informasi spesies, karakter bunga, musim mekar, serta panduan merawat anggrek tanpa merusak habitat aslinya.",
+    "sumber_referensi": "Fokus Utama Tegalsari & Eco-Edu Desa Wisata Purwosari",
+    "ringkasan": "Pilar kedua wisata Tegalsari: mengenal keanggunan anggrek bulan, anggrek merpati, hingga anggrek spesies Jawa yang dirawat lestari di pekarangan warga.",
+    "deskripsi": "Iklim lembap dan sejuk di punggungan Perbukitan Menoreh membuat berbagai spesies anggrek epifit maupun terestrial tumbuh subur di Padukuhan Tegalsari. Warga melestarikan anggrek lokal di rumah teduh (shade house) dan batang pepohonan pekarangan tanpa merusak populasi hutan liar.\n\nMelalui panduan Buku Saku Bab 2 (Anggrek), pengunjung dan pelajar diajak mengenal ciri bunga, musim mekar, hingga teknik perawatan dan perbanyakan anggrek ramah lingkungan.",
     "foto_sampul": "/images/gelora/sawah-bukit-menoreh.jpg",
     "galeri": [
       "/images/gelora/sawah-bukit-menoreh.jpg",
@@ -79,53 +49,152 @@
       "/images/gelora/persawahan-kulonprogo.jpg"
     ],
     "jam_operasional": "Setiap hari, 08.00 – 16.30 WIB",
-    "harga": "Gratis melihat koleksi (Bibit hasil budidaya tersedia terbatas sesuai musim)",
+    "harga": "Mulai Rp 50.000 / paket kunjungan edukasi (Mengacu Paket Tegalsari Village – Jadesta)",
     "fasilitas": [
-      "Rumah Teduh Anggrek",
-      "Label QR Spesies",
-      "Spot Foto Bunga",
-      "Edukasi Perawatan"
+      "Rumah Teduh & Koleksi Pekarangan",
+      "Buku Saku Digital Anggrek",
+      "Edukasi Perawatan Anggrek",
+      "Spot Foto Flora"
     ],
-    "waktu_terbaik": "Sepanjang tahun; puncak mekarnya beberapa spesies umumnya pada peralihan musim hujan ke kemarau.",
-    "tips": "Jangan menyentuh kelopak bunga atau akar muda secara langsung agar bunga tidak cepat layu.",
+    "waktu_terbaik": "Sepanjang tahun, terutama pagi hari saat kelopak anggrek tampak segar.",
+    "tips": "Hindari menyentuh kuntum bunga dan akar muda secara langsung agar tanaman anggrek tidak stres atau cepat layu.",
     "koordinat": {
-      "lat": -7.7423,
-      "lng": 110.1628
+      "lat": -7.7258,
+      "lng": 110.1364
     },
-    "link_maps": "https://maps.google.com/?q=-7.7423,110.1628",
-    "whatsapp_pengelola": "6281234567890",
-    "nama_pengelola": "Kelompok Pecinta Anggrek Tegalsari"
+    "link_maps": "https://www.google.com/maps/search/?api=1&query=-7.7258,110.1364",
+    "whatsapp_pengelola": "6281327963350",
+    "nama_pengelola": "Kelompok Pelestari Anggrek Tegalsari"
   },
   {
-    "slug": "agrowisata-petik-salak-kebun-warga",
+    "slug": "jalur-birdwatching-bukit-tegalsari",
     "padukuhan": "Tegalsari",
-    "nama": "Agrowisata Petik Salak Kebun Warga",
-    "kategori": "Agro",
+    "nama": "Pengamatan Burung Liar (Birdwatching) Tegalsari",
+    "kategori": "Alam",
     "unggulan": true,
-    "ringkasan": "Rasakan pengalaman memetik dan mencicipi buah salak segar nan renyah langsung dari rumpun kebun warga Tegalsari.",
-    "deskripsi": "Rumpun salak merupakan salah satu tanaman hasil bumi kebanggaan warga Padukuhan Tegalsari. Di kebun agrowisata warga, pengunjung diajak mengenal cara penyerbukan bunga salak secara tradisional, memilih tandan buah yang matang sempurna, hingga memetik dan mencicipi manis-segarnya salak langsung di bawah keteduhan kebun.\n\nPengunjung juga bisa membawa pulang buah salak segar hasil panen langsung dari petani dengan harga bersahabat.",
-    "foto_sampul": "/images/gelora/crop-lembah-hijau.jpg",
+    "sumber_referensi": "Fokus Utama Tegalsari & Konservasi Avifauna Menoreh",
+    "ringkasan": "Pilar ketiga wisata Tegalsari: telusuri koridor hijau perbukitan untuk mengamati burung raja-udang meninting, sikatan cacing, hingga madu sriganti di habitat alaminya.",
+    "deskripsi": "Tutupan pohon rindang, aliran air jernih, dan komitmen warga menjaga lingkungan bebas perburuan menjadikan Padukuhan Tegalsari rumah yang aman bagi puluhan spesies burung liar Pegunungan Menoreh — termasuk burung ikonik Raja-Udang Meninting dan Sikatan Cacing.\n\nDidukung Buku Saku Bab 3 (Burung), pengunjung, fotografer satwa, maupun pelajar dapat mengenali ciri bulu, suara kicauan, serta etika pengamatan burung berwawasan konservasi.",
+    "foto_sampul": "/images/gelora/crop-puncak-kabut.jpg",
     "galeri": [
-      "/images/gelora/crop-lembah-hijau.jpg",
+      "/images/gelora/crop-puncak-kabut.jpg",
       "/images/gelora/menoreh.jpg",
       "/images/gelora/persawahan-kulonprogo.jpg"
     ],
-    "jam_operasional": "08.00 – 16.00 WIB (Konfirmasi ketersediaan panen via WhatsApp)",
-    "harga": "Tiket masuk kebun terjangkau + bayar buah salak sesuai timbangan petik",
+    "jam_operasional": "Sesi Pagi 05.30 – 09.30 WIB & Sesi Sore 15.30 – 17.30 WIB",
+    "harga": "Mulai Rp 50.000 / orang (Pendampingan jalur lokal & akses Buku Saku Burung)",
     "fasilitas": [
-      "Pendamping Petani",
-      "Alat Petik Aman",
-      "Gazebo Kebun",
-      "Beli Langsung Hasil Panen"
+      "Jalur Pengamatan Alami",
+      "Buku Saku Identifikasi Burung",
+      "Pemandu Lokal",
+      "Dekat Arumdalu Homestay"
     ],
-    "waktu_terbaik": "Musim panen raya salak (sekitar November–Februari & Mei–Juli), meski buah sela tersedia hampir sepanjang tahun.",
-    "tips": "Kenakan celana panjang dan sepatu tertutup karena pelepah pohon salak memiliki duri alami; ikuti arahan petani pendamping saat memetik.",
+    "waktu_terbaik": "Pagi hari pukul 06.00 – 08.30 WIB saat burung aktif keluar mencari makan di tajuk pohon.",
+    "tips": "Kenakan pakaian berwarna menyatu dengan alam (hijau lumut, cokelat, abu-abu), bawa binokular/kamera tele, dan jaga ketenangan suara.",
     "koordinat": {
-      "lat": -7.7434,
-      "lng": 110.1636
+      "lat": -7.7245,
+      "lng": 110.1345
     },
-    "link_maps": "https://maps.google.com/?q=-7.7434,110.1636",
-    "whatsapp_pengelola": "6281234567890",
-    "nama_pengelola": "Kelompok Tani Salak Tegalsari"
+    "link_maps": "https://www.google.com/maps/search/?api=1&query=-7.7245,110.1345",
+    "whatsapp_pengelola": "6281327963350",
+    "nama_pengelola": "Pemandu Ekowisata Tegalsari & Pokdarwis Purwosari"
+  },
+  {
+    "slug": "ayunan-langit-watu-jaran-sabrang-kidul",
+    "padukuhan": "Sabrang Kidul",
+    "nama": "Ayunan Langit Watu Jaran",
+    "kategori": "Alam",
+    "unggulan": true,
+    "sumber_referensi": "Atraksi Resmi Desa Wisata Purwosari (Jadesta Kemenparekraf)",
+    "ringkasan": "Ikon wisata panorama & adrenalin di Padukuhan Sabrang Kidul pada ketinggian ±800 mdpl dengan hamparan hijau Pegunungan Menoreh.",
+    "deskripsi": "Terletak di Padukuhan Sabrang Kidul, Kalurahan Purwosari, Ayunan Langit Watu Jaran merupakan salah satu daya tarik unggulan yang tercatat pada profil Desa Wisata Purwosari di Jadesta Kemenparekraf. Pengunjung dapat menikmati udara sejuk tebing ketinggian sekitar 800 mdpl dengan panorama lembah hijau Perbukitan Menoreh yang membentang luas.\n\nWahana ayunan dilengkapi perangkat keselamatan standar (safety harness) dan didampingi operator berpengalaman, serta tersedia gardu pandang bagi pengunjung yang ingin bersantai menikmati lanskap tanpa harus menaiki wahana ekstrem.",
+    "foto_sampul": "/images/gelora/menoreh.jpg",
+    "galeri": [
+      "/images/gelora/menoreh.jpg",
+      "/images/gelora/crop-puncak-kabut.jpg",
+      "/images/gelora/sawah-bukit-menoreh.jpg"
+    ],
+    "jam_operasional": "08.00 – 17.00 WIB (Konfirmasi operasional pengelola sebelum berkunjung)",
+    "harga": "Tiket kawasan ± Rp 10.000 · Wahana Ayunan ± Rp 30.000 (Rujukan sementara Jadesta / Pokdarwis)",
+    "fasilitas": [
+      "Gardu Pandang Menoreh",
+      "Wahana Berpengaman Standar",
+      "Spot Swafoto",
+      "Warung Warga & Toilet",
+      "Area Parkir"
+    ],
+    "waktu_terbaik": "Pagi hari pukul 08.00 – 10.30 WIB atau sore pukul 15.00 – 17.00 WIB saat cuaca cerah tidak berkabut tebal.",
+    "tips": "Pastikan kondisi kendaraan prima karena jalur menuju perbukitan Sabrang Kidul memiliki tanjakan khas Menoreh.",
+    "koordinat": {
+      "lat": -7.7358,
+      "lng": 110.1335
+    },
+    "link_maps": "https://www.google.com/maps/place/Sebrangkidul,+Purwosari,+Girimulyo,+Kulon+Progo+Regency,+Special+Region+of+Yogyakarta/@-7.7390956,110.1301815,1913m/data=!3m1!1e3!4m10!1m2!2m1!1ssabrang+kidul+purwosari!3m6!1s0x2e7aee1c7247b799:0xa6ed8bab0cc8b4f4!8m2!3d-7.7340754!4d110.1357922!15sChdzYWJyYW5nIGtpZHVsIHB1cndvc2FyaZIBFGFkbWluaXN0cmF0aXZlX2FyZWE14AEA!16s%2Fg%2F11ghndjbh3?entry=ttu",
+    "whatsapp_pengelola": "6281327963350",
+    "nama_pengelola": "Pokdarwis Sabrang Kidul & Desa Wisata Purwosari"
+  },
+  {
+    "slug": "susur-goa-kidang-kencono-sabrang-kidul",
+    "padukuhan": "Sabrang Kidul",
+    "nama": "Wisata Susur Goa Kidang Kencono",
+    "kategori": "Alam",
+    "unggulan": false,
+    "sumber_referensi": "Kawasan Wisata Sabrang Kidul – Desa Wisata Purwosari",
+    "ringkasan": "Petualangan susur goa karst alami sepanjang ±350 meter di kawasan Sabrang Kidul dengan ornamen stalaktit dan stalagmit purba.",
+    "deskripsi": "Kawasan perbukitan karst di sekitar Padukuhan Sabrang Kidul menyimpan keunikan geologi berupa Goa Kidang Kencono. Lorong goa horizontal sepanjang kurang lebih 350 meter ini menyuguhkan formasi stalaktit, stalagmit, dan tirai batuan kapur alami yang terbentuk selama ribuan tahun.\n\nPenelusuran goa wajib didampingi pemandu lokal yang mengenal seluk-beluk lorong goa demi keamanan wisatawan sekaligus menjaga kelestarian ornamen batuan di dalamnya.",
+    "foto_sampul": "/images/gelora/crop-lembah-hijau.jpg",
+    "galeri": [
+      "/images/gelora/crop-lembah-hijau.jpg",
+      "/images/gelora/menoreh.jpg"
+    ],
+    "jam_operasional": "08.00 – 16.00 WIB (Reservasi pemandu lokal terlebih dahulu)",
+    "harga": "Mulai Rp 30.000 – Rp 50.000 / orang (Termasuk pemandu & perlengkapan dasar – konfirmasi pengelola)",
+    "fasilitas": [
+      "Pemandu Susur Goa",
+      "Helm & Penerangan",
+      "Area Bilas & Toilet",
+      "Parkir Kendaraan"
+    ],
+    "waktu_terbaik": "Musim kemarau atau pagi hingga siang hari dengan cuaca cerah.",
+    "tips": "Gunakan pakaian lapangan yang nyaman dan sepatu anti-selip, serta jangan menyentuh ujung stalaktit aktif.",
+    "koordinat": {
+      "lat": -7.7372,
+      "lng": 110.1318
+    },
+    "link_maps": "https://www.google.com/maps/place/Sebrangkidul,+Purwosari,+Girimulyo,+Kulon+Progo+Regency,+Special+Region+of+Yogyakarta/@-7.7390956,110.1301815,1913m/data=!3m1!1e3!4m10!1m2!2m1!1ssabrang+kidul+purwosari!3m6!1s0x2e7aee1c7247b799:0xa6ed8bab0cc8b4f4!8m2!3d-7.7340754!4d110.1357922!15sChdzYWJyYW5nIGtpZHVsIHB1cndvc2FyaZIBFGFkbWluaXN0cmF0aXZlX2FyZWE14AEA!16s%2Fg%2F11ghndjbh3?entry=ttu",
+    "whatsapp_pengelola": "6281327963350",
+    "nama_pengelola": "Pengelola Wisata Goa & Pokdarwis Sabrang Kidul"
+  },
+  {
+    "slug": "wisata-budaya-panembromo-sabrang-kidul",
+    "padukuhan": "Sabrang Kidul",
+    "nama": "Atraksi Budaya, Panembromo, & Tradisi Dusun",
+    "kategori": "Budaya",
+    "unggulan": false,
+    "sumber_referensi": "Paket Culture & Nuk Santri – Jadesta Desa Wisata Purwosari",
+    "ringkasan": "Pengalaman wisata budaya hidup di Sabrang Kidul & Purwosari: kesenian tembang Panembromo, gamelan, kirab gunungan hasil bumi, hingga edukasi kopi & teh lokal.",
+    "deskripsi": "Masyarakat Sabrang Kidul dan Desa Wisata Purwosari menjaga erat warisan budaya Jawa pegunungan, mulai dari kesenian vokal tradisional Panembromo, karawitan gamelan, tradisi merti/bersih dusun dengan kirab gunungan hasil bumi, hingga workshop pengolahan Kopi Tumpang Sari dan Teh Gumilir.\n\nMelalui paket wisata budaya yang terdaftar di Jadesta Kemenparekraf, rombongan studi maupun wisatawan dapat mengikuti kegiatan kebudayaan dan keseharian masyarakat desa secara langsung.",
+    "foto_sampul": "/images/gelora/crop-dusun-lereng.jpg",
+    "galeri": [
+      "/images/gelora/crop-dusun-lereng.jpg",
+      "/images/gelora/persawahan-kulonprogo.jpg"
+    ],
+    "jam_operasional": "Berdasarkan reservasi paket rombongan / jadwal agenda budaya dusun",
+    "harga": "Paket Nuk Santri mulai Rp 25.000 · Paket Kopi Tumpang Sari Rp 50.000 · Paket Culture Rp 285.000 (Rujukan Jadesta)",
+    "fasilitas": [
+      "Pendopo Pertunjukan & Workshop",
+      "Instruktur Seni & Budaya Lokal",
+      "Suguhan Kuliner Tradisional",
+      "Dekat Mirisewu Homestay"
+    ],
+    "waktu_terbaik": "Reservasi minimal H-7 untuk penyambutan rombongan, atau saat agenda tahunan bersih dusun Sabrang Kidul.",
+    "tips": "Hubungi Pokdarwis melalui WhatsApp untuk menyesuaikan jumlah peserta dan susunan acara budaya.",
+    "koordinat": {
+      "lat": -7.7341,
+      "lng": 110.1355
+    },
+    "link_maps": "https://www.google.com/maps/place/Sebrangkidul,+Purwosari,+Girimulyo,+Kulon+Progo+Regency,+Special+Region+of+Yogyakarta/@-7.7390956,110.1301815,1913m/data=!3m1!1e3!4m10!1m2!2m1!1ssabrang+kidul+purwosari!3m6!1s0x2e7aee1c7247b799:0xa6ed8bab0cc8b4f4!8m2!3d-7.7340754!4d110.1357922!15sChdzYWJyYW5nIGtpZHVsIHB1cndvc2FyaZIBFGFkbWluaXN0cmF0aXZlX2FyZWE14AEA!16s%2Fg%2F11ghndjbh3?entry=ttu",
+    "whatsapp_pengelola": "6281327963350",
+    "nama_pengelola": "Pokdarwis Dewi Puri & Masyarakat Sabrang Kidul"
   }
 ]
