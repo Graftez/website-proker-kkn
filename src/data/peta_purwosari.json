@@ -5,8 +5,8 @@
   "provinsi": "Daerah Istimewa Yogyakarta",
   "sumber_spasial": "Peta Biodiversitas Konservasi TOGA Kel. Purwosari (2025) — Badan Informasi Geospasial, Data Spasial Pemprov DIY, & Data Spasial Desa",
   "pusat_kalurahan": {
-    "lat": -7.7265,
-    "lng": 110.1558,
+    "lat": -7.7232337,
+    "lng": 110.1452569,
     "zoom": 14
   },
   "pusat_dua_dukuh": {
@@ -505,7 +505,7 @@
         "lng": 110.13608
       },
       "link_gmaps": "https://www.google.com/maps/search/?api=1&query=-7.7248,110.1355",
-      "ringkasan": "Fokus utama wisata edukasi & Buku Saku Biodiversitas (TOGA, Anggrek, & Pengamatan Burung) serta Arumdalu Homestay.",
+      "ringkasan": "Salah satu dari 3 eks-kelurahan pembentuk Purwosari (RT 05–08/RW 03–04). Lokasi Buku Saku TOGA, Green House Anggrek, Bird Watching, Sanggar Sari Budhoyo, olahan kopi & teh, serta 7 homestay warga.",
       "svg_label": {
         "x": 197.4,
         "y": 210.2
@@ -629,7 +629,7 @@
         "lng": 110.13322
       },
       "link_gmaps": "https://www.google.com/maps/place/Sebrangkidul,+Purwosari,+Girimulyo,+Kulon+Progo+Regency,+Special+Region+of+Yogyakarta/@-7.7390956,110.1301815,1913m/data=!3m1!1e3!4m10!1m2!2m1!1ssabrang+kidul+purwosari!3m6!1s0x2e7aee1c7247b799:0xa6ed8bab0cc8b4f4!8m2!3d-7.7340754!4d110.1357922!15sChdzYWJyYW5nIGtpZHVsIHB1cndvc2FyaZIBFGFkbWluaXN0cmF0aXZlX2FyZWE14AEA!16s%2Fg%2F11ghndjbh3?entry=ttu",
-      "ringkasan": "Fokus utama wisata alam & budaya: Ayunan Langit Watu Jaran, Susur Goa Kidang, Tradisi Budaya Dusun, serta Mirisewu Homestay.",
+      "ringkasan": "Wilayah barat daya Purwosari (RT 09 dst.). Lokasi Goa Kidang Kencana, tebing pandang Ayunan Langit, Sanggar Seni Tirta Laras, Pendopo Selo Utomo, kebun edukasi salak, dan Pondok Dahar Menoreh.",
       "svg_label": {
         "x": 169,
         "y": 314.7
@@ -727,7 +727,7 @@
         "lng": 110.13614
       },
       "link_gmaps": "https://www.google.com/maps/search/?api=1&query=Prangkokan%2C%20Purwosari%2C%20Girimulyo%2C%20Kulon%20Progo",
-      "ringkasan": "Padukuhan di sisi barat laut Kalurahan Purwosari (kawasan wisata alam Curug Glimpang & perkebunan perbukitan).",
+      "ringkasan": "Sisi barat laut Purwosari (RT 01–03/RW 01–02). Lokasi Curug Glimpang, Glimpang Glamping by Kampung Pramuka Purwosari, dan Lapangan Voli Prangkokan.",
       "svg_label": {
         "x": 198.1,
         "y": 88.8
@@ -908,7 +908,7 @@
         "lng": 110.14673
       },
       "link_gmaps": "https://www.google.com/maps/search/?api=1&query=Patihombo%2C%20Purwosari%2C%20Girimulyo%2C%20Kulon%20Progo",
-      "ringkasan": "Padukuhan di timur Tegalsari dengan potensi kebun rakyat, TOGA, dan lanskap lereng Menoreh.",
+      "ringkasan": "Dipimpin Dukuh Yohanes Herudatin. Pusat pemerintahan tempat berdirinya Balai Kalurahan Purwosari, Puskesmas Pembantu, serta wisata religi Goa Maria Lawangsih.",
       "svg_label": {
         "x": 303.4,
         "y": 173.6
@@ -1021,7 +1021,7 @@
         "lng": 110.15487
       },
       "link_gmaps": "https://www.google.com/maps/search/?api=1&query=Wonosari%2C%20Purwosari%2C%20Girimulyo%2C%20Kulon%20Progo",
-      "ringkasan": "Padukuhan di jantung wilayah Kalurahan Purwosari dengan kebun campuran dan lahan konservasi tanaman obat.",
+      "ringkasan": "Bagian tengah Purwosari; lokasi Komplek Benjaran (pusat acara Hari Jadi Kalurahan) serta lahan kebun campuran dan tanaman obat.",
       "svg_label": {
         "x": 384.2,
         "y": 239.5
@@ -1102,7 +1102,7 @@
         "lng": 110.15887
       },
       "link_gmaps": "https://www.google.com/maps/search/?api=1&query=Gedong%2C%20Purwosari%2C%20Girimulyo%2C%20Kulon%20Progo",
-      "ringkasan": "Padukuhan tengah-utara Kalurahan Purwosari yang dikelilingi perbukitan hijau dan perkebunan warga.",
+      "ringkasan": "Dipimpin Dukuh Nanang Setyawan. Kawasan permukiman dan kebun rakyat di sisi tengah-utara Kalurahan Purwosari.",
       "svg_label": {
         "x": 424,
         "y": 186.3
@@ -1182,7 +1182,7 @@
         "lng": 110.15631
       },
       "link_gmaps": "https://www.google.com/maps/search/?api=1&query=Ngroto%2C%20Purwosari%2C%20Girimulyo%2C%20Kulon%20Progo",
-      "ringkasan": "Padukuhan di sisi selatan Purwosari yang berbatasan langsung dengan kawasan Jatimulyo.",
+      "ringkasan": "Sisi selatan Purwosari (RT 24). Aktif dengan Sanggar Seni Jathilan Ngroto serta kegiatan Kelompok Tani Ngroto (pertanian, ternak, perikanan).",
       "svg_label": {
         "x": 398.5,
         "y": 291.1
@@ -1254,7 +1254,7 @@
         "lng": 110.16451
       },
       "link_gmaps": "https://www.google.com/maps/search/?api=1&query=Ngaglik%2C%20Purwosari%2C%20Girimulyo%2C%20Kulon%20Progo",
-      "ringkasan": "Padukuhan di bagian selatan-tengah Kalurahan Purwosari dengan potensi pertanian dan tanaman herbal.",
+      "ringkasan": "Termasuk wilayah bekas Kelurahan Jatiroto di selatan Purwosari (RT 027/RW 014) dengan perkebunan rakyat perbukitan.",
       "svg_label": {
         "x": 480.1,
         "y": 276.1
@@ -1342,7 +1342,7 @@
         "lng": 110.16487
       },
       "link_gmaps": "https://www.google.com/maps/search/?api=1&query=Karangrejo%2C%20Purwosari%2C%20Girimulyo%2C%20Kulon%20Progo",
-      "ringkasan": "Padukuhan di koridor tengah Kalurahan Purwosari dengan akses jalur penghubung antar-dusun.",
+      "ringkasan": "Padukuhan penghubung di koridor tengah Kalurahan Purwosari dengan kebun campuran dan sebaran tanaman obat.",
       "svg_label": {
         "x": 483.6,
         "y": 162.3
@@ -1406,7 +1406,7 @@
         "lng": 110.17073
       },
       "link_gmaps": "https://www.google.com/maps/search/?api=1&query=Kedungtawang%2C%20Purwosari%2C%20Girimulyo%2C%20Kulon%20Progo",
-      "ringkasan": "Padukuhan di bagian timur laut Kalurahan Purwosari yang berbatasan dengan Banjarsari.",
+      "ringkasan": "Padukuhan timur laut Kalurahan Purwosari yang berbatasan langsung dengan Desa Banjarsari, Kapanewon Samigaluh.",
       "svg_label": {
         "x": 541.8,
         "y": 124.2
@@ -1513,7 +1513,7 @@
         "lng": 110.17551
       },
       "link_gmaps": "https://www.google.com/maps/search/?api=1&query=Ponces%2C%20Purwosari%2C%20Girimulyo%2C%20Kulon%20Progo",
-      "ringkasan": "Padukuhan luas di bagian timur Kalurahan Purwosari dengan ladang rempah dan perkebunan rakyat.",
+      "ringkasan": "Termasuk wilayah bekas Kelurahan Promasan di sisi timur Purwosari dengan ladang rempah dan perkebunan warga.",
       "svg_label": {
         "x": 589.4,
         "y": 191.9
@@ -1593,7 +1593,7 @@
         "lng": 110.17263
       },
       "link_gmaps": "https://www.google.com/maps/search/?api=1&query=Penggung%2C%20Purwosari%2C%20Girimulyo%2C%20Kulon%20Progo",
-      "ringkasan": "Padukuhan di sisi tenggara Kalurahan Purwosari dengan potensi agroforestri dan TOGA.",
+      "ringkasan": "Sisi tenggara Kalurahan Purwosari; lokasi Kampung Wisata Penggung, Lumbung Mataram Dewi Sri, dan Terasering Dewi Sri.",
       "svg_label": {
         "x": 560.8,
         "y": 277.7
@@ -1721,7 +1721,7 @@
         "lng": 110.18418
       },
       "link_gmaps": "https://www.google.com/maps/search/?api=1&query=Nogosari%2C%20Purwosari%2C%20Girimulyo%2C%20Kulon%20Progo",
-      "ringkasan": "Padukuhan ujung timur Kalurahan Purwosari yang terintegrasi dalam jejaring Desa Wisata Purwosari.",
+      "ringkasan": "Padukuhan ujung timur Purwosari (RT 034–035/RW 017–018); lokasi wisata perbukitan dan area kemah Puncak Njagang.",
       "svg_label": {
         "x": 675.6,
         "y": 195
@@ -3730,5 +3730,15 @@
         [-7.73551,110.1693]
       ]
     }
-  ]
+  ],
+  "kantor_kalurahan": {
+    "nama": "Balai Desa / Kantor Kalurahan Purwosari",
+    "padukuhan": "Patihombo",
+    "alamat": "Patihombo, Kalurahan Purwosari, Kapanewon Girimulyo, Kulon Progo",
+    "telepon": "0813-2555-3142",
+    "email": "kalurahanpurwosari@gmail.com",
+    "lat": -7.7232337,
+    "lng": 110.1452569,
+    "link_gmaps": "https://www.google.com/maps/place/Balai+Desa+Purwosari/@-7.7256461,110.1334946,2005m/data=!3m1!1e3!4m6!3m5!1s0x2e7af2019343fd71:0x8096e4d861278879!8m2!3d-7.7232337!4d110.1452569!16s%2Fg%2F11cn7x39bc?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+  }
 }

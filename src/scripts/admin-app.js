@@ -1042,7 +1042,7 @@ function renderWisataHomestay(el) {
                     ${it.unggulan ? '<span class="px-2 py-0.5 rounded bg-primary-soft text-primary-dark text-[11px] font-bold">Unggulan</span>' : ''}
                   </div>
                   <h3 class="font-heading font-bold text-base text-slate-900 truncate mt-0.5">${esc(it.nama)}</h3>
-                  <p class="text-xs text-slate-500 truncate">${isWisata ? esc(it.kategori + ' · ' + it.harga) : esc('Rp ' + Number(it.harga_per_malam).toLocaleString('id-ID') + '/malam · ' + it.nama_pemilik)}</p>
+                  <p class="text-xs text-slate-500 truncate">${isWisata ? esc(it.kategori + ' · ' + it.harga) : esc((Number(it.harga_per_malam) > 0 ? 'Rp ' + Number(it.harga_per_malam).toLocaleString('id-ID') + '/malam · ' : 'Tanpa info harga · ') + (it.nama_pemilik || ''))}</p>
                 </div>
               </div>
               <button type="button" data-edit="${idx}" class="edit-wh-btn px-3.5 py-2 rounded-xl bg-primary-soft text-primary-dark hover:bg-primary hover:text-white font-bold text-xs shrink-0 transition">Edit</button>
@@ -1115,8 +1115,8 @@ function renderWisataHomestay(el) {
       ` : `
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Harga per Malam (Rupiah) *</label>
-            <input id="wh-harga-num" type="number" required value="${item.harga_per_malam}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
+            <label class="block text-xs font-bold text-slate-700 mb-1">Harga per Malam (Rp · Isi 0 jika disembunyikan)</label>
+            <input id="wh-harga-num" type="number" value="${item.harga_per_malam || 0}" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200/90 bg-white/95 shadow-inner text-sm" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Jumlah Kamar</label>
@@ -1232,7 +1232,7 @@ function renderWisataHomestay(el) {
       base.whatsapp_pengelola = wa;
     } else {
       base.nama_pemilik = document.getElementById('wh-pemilik').value.trim();
-      base.harga_per_malam = Number(document.getElementById('wh-harga-num').value || 150000);
+      base.harga_per_malam = Number(document.getElementById('wh-harga-num').value || 0);
       base.jumlah_kamar = Number(document.getElementById('wh-kamar').value || 1);
       base.kapasitas = Number(document.getElementById('wh-kap').value || 2);
       base.aturan_rumah = document.getElementById('wh-aturan').value.split('\n').map((s) => s.trim()).filter(Boolean);

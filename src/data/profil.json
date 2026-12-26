@@ -1,68 +1,142 @@
 {
-  "padukuhan": "Tegalsari & Sabrang Kidul (Kalurahan Purwosari)",
-  "sejarah": "Padukuhan Tegalsari dan Padukuhan Sabrang Kidul merupakan dua padukuhan berdampingan di sisi barat Kalurahan Purwosari, Kapanewon Girimulyo, Kabupaten Kulon Progo, yang berada tepat di bentang puncak Perbukitan Menoreh (Cagar Biosfer Merapi–Menoreh–Merbabu UNESCO). Kalurahan Purwosari sendiri dikenal sebagai Desa Wisata Purwosari dengan tagline “Alam, Budaya, Mempesona” dan berhasil menembus jajaran 300 Besar Anugerah Desa Wisata Indonesia (ADWI) Kemenparekraf.\n\nDi Padukuhan Tegalsari, masyarakat secara turun-temurun merawat kekayaan biodiversitas pekarangan dan kebun perbukitan — mulai dari puluhan jenis Tanaman Obat Keluarga (TOGA), budidaya anggrek lokal, hingga pelestarian habitat burung liar — yang kini dirangkum dalam Buku Saku Biodiversitas Tegalsari. Sementara tepat di sebelah selatannya, Padukuhan Sabrang Kidul menghadirkan pesona lanskap tebing Menoreh yang ikonik seperti kawasan Ayunan Langit Watu Jaran, Goa Kidang, tradisi budaya dusun, serta keramahtamahan homestay warga.\n\nPortal digital ini mengintegrasikan kedua padukuhan tersebut dalam satu rumah informasi yang mudah dikelola warga, sekaligus menyiapkan fondasi terbuka untuk diperluas ke seluruh 13 padukuhan di Kalurahan Purwosari.",
-  "geografis": "Kawasan Padukuhan Tegalsari dan Sabrang Kidul terletak di bagian barat Kalurahan Purwosari, Kapanewon Girimulyo, Kabupaten Kulon Progo, pada ketinggian ± 550 – 800 mdpl di punggungan Perbukitan Menoreh. Hawa pegunungan yang sejuk berkabut, tutupan tajuk pohon yang rapat, serta tanah subur menjadikannya koridor alami bagi burung endemik Jawa, tanaman anggrek epifit, dan perkebunan rempah TOGA.",
+  "padukuhan": "Kalurahan Purwosari (Fokus Padukuhan Tegalsari & Sabrang Kidul)",
+  "sejarah": "Berdasarkan arsip resmi Kalurahan Purwosari (purwosari-kulonprogo.desa.id), wilayah Kalurahan Purwosari terbentuk pada tanggal 1 Januari 1947 dari penggabungan tiga kelurahan lama, yaitu Kelurahan Tegalsari, Jatiroto, dan Promasan. Tanggal 1 Januari hingga kini rutin diperingati warga sebagai Hari Jadi Kalurahan Purwosari dengan melibatkan seluruh 13 padukuhan.\n\nPada Januari 2020, mengikuti penyesuaian kelembagaan di Daerah Istimewa Yogyakarta, status Pemerintah Desa resmi berubah menjadi Pemerintah Kalurahan Purwosari. Pelantikan pembaruan struktur Pamong Kalurahan saat itu dilaksanakan pada 30 Januari 2020 di Sanggar Seni Tirto Laras, Padukuhan Sabrang Kidul.\n\nSelain pertanian dan perkebunan perbukitan, sejak tahun 2014 warga mengembangkan Desa Wisata Purwosari (Dewi Puri) dan menyandang status Rintisan Desa Budaya. Berbagai kesenian seperti Reog Topeng Purwosari, Tari Angguk Putri Sekar Kencono, karawitan, serta upacara adat Suranan masih aktif dijaga oleh masyarakat.",
+  "geografis": "Kalurahan Purwosari berada di kawasan Perbukitan Menoreh, Kapanewon Girimulyo, Kabupaten Kulon Progo, Daerah Istimewa Yogyakarta (Kode Kemendagri 34.01.09.2004). Pusat pemerintahan berada di Balai Kalurahan Purwosari yang berlokasi di Padukuhan Patihombo (-7.7232337, 110.1452569). Kontur wilayahnya berupa perbukitan dengan jalan menanjak dan berkelok; panjang jaringan jalan di seluruh kalurahan tercatat sekitar 56,60 km yang terdiri atas jalan provinsi (4,17 km), jalan kabupaten (21,68 km), jalan lingkungan (27,97 km), dan jalan usaha tani (2,77 km).",
   "batas_wilayah": {
-    "utara": "Padukuhan Prangkokan (Purwosari) & Kapanewon Samigaluh (Kebonharjo / Banjarsari)",
-    "selatan": "Kalurahan Jatimulyo & Kalurahan Giripurwo (Kapanewon Girimulyo)",
-    "timur": "Padukuhan Patihombo, Wonosari, & jajaran padukuhan tengah–timur Kalurahan Purwosari",
-    "barat": "Perbatasan Provinsi Jawa Tengah (Kab. Purworejo: Pandanrejo & Tlogoguwo)"
+    "utara": "Desa Kebonharjo dan Desa Banjarsari (Kapanewon Samigaluh)",
+    "selatan": "Kalurahan Jatimulyo dan sebagian Kalurahan Giripurwo (Kapanewon Girimulyo)",
+    "timur": "Kalurahan Banjararum (Kapanewon Kalibawang) dan Kalurahan Pendoworejo (Kapanewon Girimulyo)",
+    "barat": "Desa Pandanrejo, Tlogoguwo, dan Tawangsari (Kabupaten Purworejo, Jawa Tengah)"
   },
   "data_wilayah": {
-    "luas_wilayah": "2 Dukuh Fokus (13 Dukuh se-Purwosari)",
-    "jumlah_penduduk": 980,
-    "jumlah_kk": 310,
-    "jumlah_rt": 8,
-    "ketinggian": "550 – 800 mdpl"
+    "luas_wilayah": "13 Padukuhan",
+    "jumlah_penduduk": 5000,
+    "jumlah_kk": 1500,
+    "jumlah_rt": "56,60 km Jalan",
+    "ketinggian": "1 Jan 1947"
   },
+  "info_ringkas_kartu": [
+    { "label": "Hari Jadi Kalurahan", "nilai": "1 Januari 1947" },
+    { "label": "Wilayah Administrasi", "nilai": "13 Padukuhan" },
+    { "label": "Asal Gabungan", "nilai": "3 Eks-Kelurahan" },
+    { "label": "Jaringan Jalan", "nilai": "56,60 km" },
+    { "label": "Kantor Kalurahan", "nilai": "Patihombo" }
+  ],
   "profil_dua_dukuh": [
     {
       "nama": "Padukuhan Tegalsari",
-      "fokus": "Buku Saku & Eco-Edu Biodiversity (TOGA, Anggrek, & Burung)",
-      "koordinat_teks": "-7.72557, 110.13608",
+      "fokus": "Fokus Utama 1 · Buku Saku (TOGA, Anggrek, Burung) & Sentra Homestay",
+      "koordinat_teks": "-7.72557, 110.13608 (RT 05–08 / RW 03–04)",
       "link_gmaps": "https://www.google.com/maps/search/?api=1&query=-7.725275,110.134411",
-      "deskripsi": "Berfokus pada pengembangan Buku Saku Digital & Edukasi Lapangan yang terbagi dalam 3 pilar utama permintaan warga: (1) Tanaman Obat Keluarga / TOGA berkhasiat, (2) Koleksi & Konservasi Anggrek, serta (3) Pengamatan Burung Liar (Birdwatching), didukung penginapan Arumdalu Homestay."
+      "deskripsi": "Merupakan salah satu dari tiga bekas kelurahan pembentuk Purwosari. Warga mengembangkan Kampung Wisata Tegalsari dan Lestari Purwosari Biodiversity Tourism (pengamatan burung liar, fotografi alam, dan Green House Anggrek), budidaya TOGA, Sanggar Sari Budhoyo, pengolahan kopi (Kopi Tumpang Sari, Sikembang, Gumilir) dan teh (Teh Gumilir, Teh Koppen, Go Drill), anyaman serat alam, budidaya lebah madu/klanceng, serta 7 homestay warga yang terpetakan di website ini."
     },
     {
       "nama": "Padukuhan Sabrang Kidul",
-      "fokus": "Wisata Panorama Tebing Menoreh, Susur Goa, & Budaya Dusun",
-      "koordinat_teks": "-7.73408, 110.13579",
+      "fokus": "Fokus Utama 2 · Goa Kidang Kencana, Panorama Tebing, & Sanggar Budaya",
+      "koordinat_teks": "-7.73408, 110.13579 (RT 09 dst.)",
       "link_gmaps": "https://www.google.com/maps/place/Sebrangkidul,+Purwosari,+Girimulyo,+Kulon+Progo+Regency,+Special+Region+of+Yogyakarta/@-7.7390956,110.1301815,1913m/data=!3m1!1e3!4m10!1m2!2m1!1ssabrang+kidul+purwosari!3m6!1s0x2e7aee1c7247b799:0xa6ed8bab0cc8b4f4!8m2!3d-7.7340754!4d110.1357922!15sChdzYWJyYW5nIGtpZHVsIHB1cndvc2FyaZIBFGFkbWluaXN0cmF0aXZlX2FyZWE14AEA!16s%2Fg%2F11ghndjbh3?entry=ttu",
-      "deskripsi": "Berada di sisi barat daya Kalurahan Purwosari dengan bentang tebing ~800 mdpl yang menaungi ikon wisata Ayunan Langit Watu Jaran, petualangan Susur Goa Kidang, pelestarian tradisi budaya bersih dusun & Panembromo, serta akomodasi Mirisewu Homestay."
+      "deskripsi": "Berada di barat daya Kalurahan Purwosari. Memiliki objek susur Goa Kidang Kencana, kawasan tebing pemandangan Ayunan Langit (wahana ayunannya saat ini sudah tidak beroperasi, namun area pandangnya tetap terbuka untuk menikmati lanskap perbukitan), pusat kesenian Sanggar Seni Tirta Laras, Pendopo Selo Utomo, edukasi kebun salak, Kopi Puncak Menoreh, serta Pondok Dahar Menoreh."
     }
   ],
-  "visi": "Terwujudnya sinergi wisata edukasi biodiversitas, panorama alam, dan budaya masyarakat Padukuhan Tegalsari & Sabrang Kidul yang lestari, mandiri, serta siap berkembang bagi seluruh padukuhan di Kalurahan Purwosari.",
+  "profil_13_padukuhan": [
+    {
+      "nama": "Tegalsari",
+      "status": "Fokus Aktif Website",
+      "keterangan": "Bekas Kelurahan Tegalsari (RT 05–08 / RW 03–04). Lokasi Lestari Purwosari Biodiversity Tourism (Bird Watching & Green House Anggrek), pemetaan TOGA, Sanggar Sari Budhoyo, olahan kopi & teh rakyat, anyaman serat alam, serta 7 homestay warga."
+    },
+    {
+      "nama": "Sabrang Kidul",
+      "status": "Fokus Aktif Website",
+      "keterangan": "Kawasan barat daya Purwosari. Lokasi Goa Kidang Kencana, area pandang tebing Ayunan Langit, Sanggar Seni Tirta Laras, Pendopo Selo Utomo, kebun edukasi salak, Kopi Puncak Menoreh, dan Pondok Dahar Menoreh."
+    },
+    {
+      "nama": "Patihombo",
+      "status": "Pusat Pemerintahan Kalurahan",
+      "keterangan": "Dipimpin Dukuh Yohanes Herudatin. Lokasi Balai / Kantor Kalurahan Purwosari, Puskesmas Pembantu Purwosari, serta destinasi wisata religi Goa Maria Lawangsih."
+    },
+    {
+      "nama": "Prangkokan",
+      "status": "Padukuhan se-Purwosari",
+      "keterangan": "Sisi barat laut Kalurahan Purwosari (mencakup RT 01–03 / RW 01–02). Lokasi kawasan Curug Glimpang, Glimpang Glamping by Kampung Pramuka Purwosari, dan Lapangan Voli Prangkokan."
+    },
+    {
+      "nama": "Wonosari",
+      "status": "Padukuhan se-Purwosari",
+      "keterangan": "Bagian tengah Kalurahan Purwosari; lokasi Komplek Benjaran yang kerap menjadi pusat kegiatan peringatan Hari Jadi Kalurahan serta lahan pertanian dan TOGA warga."
+    },
+    {
+      "nama": "Gedong",
+      "status": "Padukuhan se-Purwosari",
+      "keterangan": "Dipimpin Dukuh Nanang Setyawan. Wilayah permukiman dan kebun perbukitan di tengah-utara Kalurahan Purwosari."
+    },
+    {
+      "nama": "Ngroto",
+      "status": "Padukuhan se-Purwosari",
+      "keterangan": "Sisi selatan Purwosari (mencakup RT 24). Aktif dengan Sanggar Seni Jathilan Ngroto serta kegiatan Kelompok Tani Ngroto di bidang pertanian, peternakan, dan perikanan."
+    },
+    {
+      "nama": "Ngaglik",
+      "status": "Padukuhan se-Purwosari",
+      "keterangan": "Termasuk wilayah bekas Kelurahan Jatiroto di bagian selatan-tengah Purwosari (mencakup RT 027/RW 014) dengan lahan perkebunan rakyat."
+    },
+    {
+      "nama": "Karangrejo",
+      "status": "Padukuhan se-Purwosari",
+      "keterangan": "Padukuhan di koridor tengah Kalurahan Purwosari yang memiliki sebaran kebun campuran dan tanaman obat keluarga."
+    },
+    {
+      "nama": "Kedungtawang",
+      "status": "Padukuhan se-Purwosari",
+      "keterangan": "Padukuhan di sisi timur laut Kalurahan Purwosari yang berbatasan langsung dengan wilayah Banjarsari, Kapanewon Samigaluh."
+    },
+    {
+      "nama": "Ponces",
+      "status": "Padukuhan se-Purwosari",
+      "keterangan": "Termasuk wilayah bekas Kelurahan Promasan di bagian timur Kalurahan Purwosari dengan ladang tanaman rempah dan perkebunan warga."
+    },
+    {
+      "nama": "Penggung",
+      "status": "Padukuhan se-Purwosari",
+      "keterangan": "Bagian tenggara Kalurahan Purwosari; lokasi Kampung Wisata Penggung, Lumbung Mataram Dewi Sri, dan kawasan persawahan Terasering Dewi Sri."
+    },
+    {
+      "nama": "Nogosari",
+      "status": "Padukuhan se-Purwosari",
+      "keterangan": "Padukuhan paling timur di Kalurahan Purwosari (mencakup RT 034–035 / RW 017–018); lokasi wisata alam dan perkemahan Puncak Njagang."
+    }
+  ],
+  "visi": "PURWOSARI BERSERI — Mewujudkan Kalurahan Purwosari yang Beriman, Sejahtera, Ramah, dan Inovatif.",
   "misi": [
-    "Menghadirkan Buku Saku Digital Biodiversitas Tegalsari (TOGA, Anggrek, dan Burung) yang edukatif, ilmiah, dan mudah diakses pengunjung maupun warga.",
-    "Mempromosikan daya tarik wisata, paket kegiatan, dan homestay warga Tegalsari & Sabrang Kidul selaras dengan jejaring Desa Wisata Purwosari (Jadesta Kemenparekraf).",
-    "Menyediakan pemetaan wilayah yang ringan, akurat dengan batas aktual 13 padukuhan di Kalurahan Purwosari, serta ramah dikembangkan tanpa koding."
+    "Mendokumentasikan potensi tanaman obat keluarga (TOGA), anggrek, dan burung liar di Padukuhan Tegalsari secara ilmiah dan mudah dipahami masyarakat.",
+    "Menyediakan informasi wisata, budaya, dan lokasi homestay warga di Tegalsari serta Sabrang Kidul secara jujur dan mudah dihubungi.",
+    "Menghadirkan peta batas 13 padukuhan di Kalurahan Purwosari yang ringan diakses serta mudah dikembangkan oleh warga dan pengelola desa."
   ],
   "potensi": [
     {
-      "judul": "Buku Saku 3 Bab Tegalsari (TOGA, Anggrek, Burung)",
-      "kategori": "Padukuhan Tegalsari",
-      "deskripsi": "Dokumentasi ringkas dan terstruktur mengenai seluruh tanaman berkhasiat (TOGA), ragam anggrek lokal, dan panduan burung liar di Tegalsari lengkap dengan QR rujukan."
+      "judul": "Buku Saku TOGA, Anggrek, & Burung (Tegalsari)",
+      "kategori": "Edukasi & Konservasi",
+      "deskripsi": "Rangkuman 18 tanaman obat keluarga yang tercatat di Peta TOGA Purwosari 2025, koleksi Green House Anggrek, serta jenis burung liar di jalur Bird Watching Tegalsari."
     },
     {
-      "judul": "Panorama Tebing & Goa Karst Sabrang Kidul",
-      "kategori": "Padukuhan Sabrang Kidul",
-      "deskripsi": "Bentang tebing ketinggian Menoreh di Sabrang Kidul dengan wahana Ayunan Langit Watu Jaran, susur Goa Kidang, dan pemandangan lembah hijau."
+      "judul": "Goa Kidang Kencana & Lanskap Menoreh (Sabrang Kidul)",
+      "kategori": "Wisata Alam",
+      "deskripsi": "Penelusuran goa kapur alami Goa Kidang Kencana, area pandang perbukitan Ayunan Langit, serta edukasi kebun salak warga Sabrang Kidul."
     },
     {
-      "judul": "Homestay Warga & Paket Desa Wisata Purwosari",
-      "kategori": "Akomodasi & Budaya",
-      "deskripsi": "Rumah warga yang nyaman seperti Arumdalu Homestay (Tegalsari), Mirisewu Homestay (Sabrang Kidul), dan Suwaryo Homestay sesuai standar Desa Wisata Purwosari."
+      "judul": "Kesenian Desa Budaya & Sanggar Warga",
+      "kategori": "Seni & Tradisi",
+      "deskripsi": "Pelestarian Reog Topeng Purwosari, Tari Angguk Putri Sekar Kencono, Panembromo, Sanggar Seni Tirta Laras (Sabrang Kidul), dan Sanggar Sari Budhoyo (Tegalsari)."
     },
     {
-      "judul": "Kopi Tumpang Sari, Teh Gumilir, & Olahan Lokal",
-      "kategori": "Agrikultur & Kuliner",
-      "deskripsi": "Kekayaan produk perkebunan dan kuliner khas perbukitan Purwosari mulai dari Kopi Tumpang Sari, Teh Gumilir, Pie Salak, Geblek, hingga rimpang jamu."
+      "judul": "Kopi, Teh Pegunungan, & Homestay Warga",
+      "kategori": "Ekonomi Masyarakat",
+      "deskripsi": "Pengolahan Kopi Tumpang Sari, Teh Gumilir, Teh Koppen, anyaman serat alam, serta 7 homestay rumah penduduk di Padukuhan Tegalsari."
     }
   ],
   "pengurus": [
-    { "jabatan": "Pemerintah Kalurahan & Desa Wisata", "nama": "Kalurahan Purwosari & Pokdarwis Dewi Puri" },
-    { "jabatan": "Wilayah Padukuhan Tegalsari", "nama": "Kepala Dukuh & Kelompok Warga Tegalsari" },
-    { "jabatan": "Wilayah Padukuhan Sabrang Kidul", "nama": "Kepala Dukuh & Pengelola Wisata Sabrang Kidul" },
-    { "jabatan": "Kolaborasi Pengembangan Digital", "nama": "Masyarakat bersama KKN-PPM UGM Gelora Girimulyo" }
+    { "jabatan": "Lurah Purwosari (2021–2027)", "nama": "Sri Murtini, A.Md." },
+    { "jabatan": "Kantor Kalurahan Purwosari", "nama": "Patihombo, Purwosari · Telp. 0813-2555-3142" },
+    { "jabatan": "Pamong & Dukuh Tercatat (Website Desa)", "nama": "Rustap (Jagabaya) · Yohanes Herudatin (Dukuh Patihombo) · Nanang Setyawan (Dukuh Gedong)" },
+    { "jabatan": "Pengelola Wisata & Biodiversitas", "nama": "Pokdarwis Dewi Puri · Lestari Purwosari Biodiversity Tourism (Tegalsari & Sabrang Kidul)" }
   ]
 }

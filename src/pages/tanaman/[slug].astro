@@ -87,6 +87,11 @@ const semuaLokasiJson = JSON.stringify(
               </span>
             )}
           </div>
+          {item.kredit_foto && (
+            <p class="text-[11px] text-slate-500 mt-1.5 text-center truncate">
+              Foto gratis: {item.kredit_foto}
+            </p>
+          )}
         </div>
 
         <div class="md:col-span-7 space-y-3.5">

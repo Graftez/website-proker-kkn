@@ -2,35 +2,37 @@
   {
     "slug": "jahe-merah",
     "padukuhan": "Tegalsari",
-    "nama_lokal": "Jahe Merah",
-    "nama_lain": ["Jae Abang (Jawa)", "Halia Merah", "Sunti"],
-    "nama_ilmiah": "Zingiber officinale var. rubrum",
+    "nama_lokal": "Jahe (Jahe Emprit & Jahe Merah)",
+    "nama_lain": ["Jae (Jawa)", "Jae Abang", "Ginger"],
+    "nama_ilmiah": "Zingiber officinale Roscoe",
     "famili": "Zingiberaceae",
     "kategori": "TOGA",
-    "foto_utama": "/images/gelora/crop-kanopi-hutan.jpg",
-    "galeri": ["/images/gelora/crop-kanopi-hutan.jpg"],
-    "manfaat_utama": "Menghangatkan tubuh, meredakan masuk angin/mual ringan, dan melegakan tenggorokan.",
-    "deskripsi": "Rimpang jahe berkulit kemerahan dengan kandungan minyak atsiri dan gingerol tinggi. Tumbuh subur dan menjadi salah satu komoditas utama yang terpetakan pada zona konservasi TOGA Padukuhan Tegalsari.",
-    "bagian_dimanfaatkan": ["Rimpang segar", "Rimpang kering"],
-    "manfaat": "Berdasarkan Formularium Ramuan Obat Tradisional Indonesia (FROTI), jahe digunakan untuk membantu meredakan masuk angin, perut kembung, mual ringan, serta menghangatkan tubuh di hawa sejuk perbukitan.",
-    "cara_pengolahan": "Cuci bersih 1–2 ruas rimpang (10–15 gram), memarkan, lalu rebus dalam 2 gelas air hingga tersisa 1 gelas selama 10–15 menit. Saring dan minum selagi hangat.",
-    "peringatan": "Gunakan secara wajar; hati-hati pada penderita iritasi lambung akut (maag berat) atau gangguan pembekuan darah.",
+    "foto_utama": "/images/spesies/jahe-merah.jpg",
+    "galeri": ["/images/spesies/jahe-merah.jpg"],
+    "kredit_foto": "Wikimedia Commons (CC / Public Domain)",
+    "manfaat_utama": "Membantu meredakan mual ringan, perut kembung, masuk angin, dan menghangatkan badan.",
+    "deskripsi": "Jahe merupakan terna tahunan berbatang semu setinggi 30–100 cm dengan daun sempit memanjang. Rimpangnya tumbuh mendatar di bawah tanah, bercabang, dan berbau aromatik tajam. Pada varietas jahe merah (Z. officinale var. rubrum), kulit rimpang berwarna kemerahan dengan serat lebih kasar dan rasa pedas lebih kuat dibanding jahe gajah.",
+    "bagian_dimanfaatkan": ["Rimpang segar", "Rimpang kering (simplisia)"],
+    "manfaat": "Rimpang jahe mengandung minyak atsiri (zingiberen, zingiberol) serta senyawa fenolik tak mudah menguap berupa gingerol dan shogaol yang memberi rasa pedas dan efek karminatif (mengurangi gas saluran cerna). Dalam Formularium Ramuan Obat Tradisional Indonesia (FROTI), jahe digunakan untuk membantu meredakan mual ringan, kembung, dan gejala selesma.",
+    "cara_pengolahan": "Cuci bersih 10–15 gram rimpang jahe segar (sekitar 1–2 ruas ibu jari), memarkan atau iris tipis, lalu rebus dalam 2 gelas air (± 400 ml) dengan api kecil selama 10–15 menit hingga tersisa sekitar 1 gelas. Saring dan minum hangat.",
+    "peringatan": "Batasi penggunaan pada penderita tukak lambung akut atau refluks asam lambung berat. Hati-hati bila sedang mengonsumsi obat pengencer darah (antikoagulan) secara rutin.",
     "sumber_rujukan": [
-      "Kemenkes RI (2017), Formularium Ramuan Obat Tradisional Indonesia (FROTI), Kepmenkes HK.01.07/MENKES/187/2017.",
-      "Peta Biodiversitas Konservasi TOGA Kel. Purwosari (2025)."
+      "Kemenkes RI (2017). Formularium Ramuan Obat Tradisional Indonesia (FROTI), Kepmenkes HK.01.07/MENKES/187/2017.",
+      "Kemenkes RI (2017). Farmakope Herbal Indonesia Edisi II.",
+      "Peta Biodiversitas Konservasi TOGA Kalurahan Purwosari (2025), Fakultas Farmasi UAD."
     ],
-    "info_musim": "Panen optimal umur 8–10 bulan.",
+    "info_musim": "Umumnya dipanen pada umur 8–10 bulan agar kadar minyak atsirinya tinggi.",
     "lokasi_tanam": [
       {
         "kode_label": "TOGA-001",
         "area_slug": "kebun-toga-utama",
         "zona_kode": "bab-toga",
-        "nama_area": "Zona TOGA Padukuhan Tegalsari",
+        "nama_area": "Zona TOGA Padukuhan Tegalsari (Peta TOGA 2025)",
         "posisi_x": 13.3,
         "posisi_y": 34.4,
         "jumlah": 18,
         "aktif": true,
-        "catatan": "Bab 1 Buku Saku Tegalsari"
+        "catatan": "Tercatat pada Peta Biodiversitas TOGA Purwosari 2025"
       }
     ]
   },
@@ -38,34 +40,36 @@
     "slug": "kunyit",
     "padukuhan": "Tegalsari",
     "nama_lokal": "Kunyit",
-    "nama_lain": ["Kunir (Jawa)", "Koneng", "Turmeric"],
+    "nama_lain": ["Kunir (Jawa)", "Koneng (Sunda)", "Turmeric"],
     "nama_ilmiah": "Curcuma longa L.",
     "famili": "Zingiberaceae",
     "kategori": "TOGA",
-    "foto_utama": "/images/gelora/crop-lembah-hijau.jpg",
-    "galeri": ["/images/gelora/crop-lembah-hijau.jpg"],
-    "manfaat_utama": "Memelihara kesehatan lambung & pencernaan, meredakan nyeri haid ringan, dan antioksidan kurkumin.",
-    "deskripsi": "Tanaman empon-empon berimpang jingga cerah yang banyak dibudidayakan di pekarangan dan ladang warga Tegalsari untuk bahan jamu kunir asem maupun bumbu sehat.",
+    "foto_utama": "/images/spesies/kunyit.jpg",
+    "galeri": ["/images/spesies/kunyit.jpg"],
+    "kredit_foto": "Wikimedia Commons (Turmeric_inflorescence.jpg)",
+    "manfaat_utama": "Membantu meredakan gangguan lambung ringan (dispepsia) dan mengurangi rasa tidak nyaman saat haid.",
+    "deskripsi": "Tanaman terna berumpun setinggi hingga 1 meter berdaun lebar berbentuk lonjong dengan ujung meruncing. Bagian rimpangnya berwarna kuning-jingga pekat di dalam dengan bau khas dan rasa sedikit pahit getir.",
     "bagian_dimanfaatkan": ["Rimpang induk", "Rimpang cabang"],
-    "manfaat": "Kandungan kurkuminoid dan minyak atsirinya membantu meredakan gangguan pencernaan ringan (dispepsia), mengurangi rasa tidak nyaman saat haid, serta memelihara daya tahan tubuh.",
-    "cara_pengolahan": "Cuci bersih 2 ruas kunyit segar, kupas tipis, iris atau parut, rebus dengan 2 gelas air bersama sedikit asam jawa dan gula aren hingga mendidih, lalu saring.",
-    "peringatan": "Hindari takaran berlebih jangka panjang pada penderita sumbatan saluran empedu tanpa konsultasi medis.",
+    "manfaat": "Rimpang kunyit mengandung senyawa utama kurkuminoid (kurkumin, demetoksikurkumin, bisdemetoksikurkumin) serta minyak atsiri (turmeron dan zingiberen) yang bersifat antioksidan dan antiinflamasi ringan. Secara empiris dan dalam FROTI Kemenkes dipakai untuk keluhan lambung ringan serta nyeri haid primer.",
+    "cara_pengolahan": "Kupas tipis 2 ruas rimpang kunyit segar (± 15–20 gram), cuci bersih, parut atau iris tipis, lalu rebus dalam 2 gelas air bersama sedikit asam jawa selama 10–15 menit. Saring sebelum diminum.",
+    "peringatan": "Tidak disarankan dalam dosis tinggi bagi penderita penyumbatan saluran empedu atau batu empedu tanpa anjuran dokter.",
     "sumber_rujukan": [
-      "Kemenkes RI (2017), Formularium Ramuan Obat Tradisional Indonesia (FROTI).",
-      "Kemenkes RI (2017), Farmakope Herbal Indonesia Edisi II."
+      "Kemenkes RI (2017). Formularium Ramuan Obat Tradisional Indonesia (FROTI).",
+      "Kemenkes RI (2017). Farmakope Herbal Indonesia Edisi II.",
+      "Peta Biodiversitas Konservasi TOGA Kalurahan Purwosari (2025)."
     ],
-    "info_musim": "Tumbuh sepanjang tahun; panen rimpang umur 8–10 bulan.",
+    "info_musim": "Tumbuh sepanjang tahun; panen rimpang ideal pada umur 8–10 bulan.",
     "lokasi_tanam": [
       {
         "kode_label": "TOGA-002",
         "area_slug": "kebun-toga-utama",
         "zona_kode": "bab-toga",
-        "nama_area": "Zona TOGA Padukuhan Tegalsari",
+        "nama_area": "Zona TOGA Padukuhan Tegalsari (Peta TOGA 2025)",
         "posisi_x": 25.1,
         "posisi_y": 34.4,
         "jumlah": 20,
         "aktif": true,
-        "catatan": "Bab 1 Buku Saku Tegalsari"
+        "catatan": "Tercatat pada Peta Biodiversitas TOGA Purwosari 2025"
       }
     ]
   },
@@ -73,34 +77,36 @@
     "slug": "temulawak",
     "padukuhan": "Tegalsari",
     "nama_lokal": "Temulawak",
-    "nama_lain": ["Temu Lawak (Jawa)", "Koneng Gede", "Javanese Ginger"],
+    "nama_lain": ["Koneng Gede", "Temu Labak", "Javanese Ginger"],
     "nama_ilmiah": "Curcuma zanthorrhiza Roxb.",
     "famili": "Zingiberaceae",
     "kategori": "TOGA",
-    "foto_utama": "/images/gelora/sawah-bukit-menoreh.jpg",
-    "galeri": ["/images/gelora/sawah-bukit-menoreh.jpg"],
-    "manfaat_utama": "Memelihara kesehatan fungsi hati, membantu memperbaiki nafsu makan, dan menjaga kebugaran.",
-    "deskripsi": "Tanaman obat asli Indonesia berimpang besar dengan gurat ungu khas pada tulang daunnya. Salah satu komoditas konservasi TOGA yang terpetakan di wilayah Kalurahan Purwosari.",
-    "bagian_dimanfaatkan": ["Rimpang segar", "Simplisia kering"],
-    "manfaat": "Senyawa xanthorrhizol dan kurkuminoid di dalamnya berkhasiat memelihara fungsi hati, membantu memulihkan kebugaran, dan meningkatkan nafsu makan.",
-    "cara_pengolahan": "Iris tipis 3–5 keping rimpang temulawak (15 gram), rebus dalam 3 gelas air dengan api kecil hingga tersisa 1,5 gelas, dinginkan hangat lalu saring.",
-    "peringatan": "Tidak dianjurkan bagi penderita sumbatan saluran empedu akut.",
+    "foto_utama": "/images/spesies/temulawak.jpg",
+    "galeri": ["/images/spesies/temulawak.jpg"],
+    "kredit_foto": "Wikimedia Commons (Temulawak.jpg)",
+    "manfaat_utama": "Membantu memelihara fungsi hati dan memperbaiki nafsu makan.",
+    "deskripsi": "Tanaman temu-temuan asli Indonesia yang dapat tumbuh hingga 1,5–2 meter. Ciri pembeda dari kunyit adalah ukuran rimpang induknya yang lebih besar, warna daging kuning tua agak kecokelatan, serta garis ungu kecokelatan membujur di sepanjang tulang tengah daunnya.",
+    "bagian_dimanfaatkan": ["Rimpang segar", "Irisan rimpang kering"],
+    "manfaat": "Kandungan khas temulawak adalah minyak atsiri dengan senyawa penanda xanthorrhizol serta kurkuminoid. Dalam referensi Kemenkes RI, temulawak digunakan sebagai hepatoprotektor ringan (membantu memelihara kesehatan fungsi hati) dan penambah nafsu makan.",
+    "cara_pengolahan": "Cuci dan kupas kulit ari 15 gram rimpang temulawak (3–5 irisan tipis), rebus dalam 3 gelas air dengan api kecil hingga tersisa sekitar 1,5 gelas. Dinginkan hingga hangat lalu saring.",
+    "peringatan": "Hindari penggunaan pada penderita penyumbatan saluran empedu akut. Konsultasikan ke dokter jika sedang memakai obat pengencer darah.",
     "sumber_rujukan": [
-      "Kemenkes RI (2017), Formularium Ramuan Obat Tradisional Indonesia (FROTI).",
-      "Peta Biodiversitas Konservasi TOGA Kel. Purwosari (2025)."
+      "Kemenkes RI (2017). Formularium Ramuan Obat Tradisional Indonesia (FROTI).",
+      "Kemenkes RI (2017). Farmakope Herbal Indonesia Edisi II.",
+      "Peta Biodiversitas Konservasi TOGA Kalurahan Purwosari (2025)."
     ],
-    "info_musim": "Panen terbaik umur 9–11 bulan.",
+    "info_musim": "Panen saat daun mulai menguning pada umur 9–11 bulan.",
     "lokasi_tanam": [
       {
         "kode_label": "TOGA-003",
         "area_slug": "kebun-toga-utama",
         "zona_kode": "bab-toga",
-        "nama_area": "Zona TOGA Padukuhan Tegalsari",
+        "nama_area": "Zona TOGA Padukuhan Tegalsari (Peta TOGA 2025)",
         "posisi_x": 36.8,
         "posisi_y": 34.4,
         "jumlah": 14,
         "aktif": true,
-        "catatan": "Bab 1 Buku Saku Tegalsari"
+        "catatan": "Tercatat pada Peta Biodiversitas TOGA Purwosari 2025"
       }
     ]
   },
@@ -108,34 +114,36 @@
     "slug": "kencur",
     "padukuhan": "Tegalsari",
     "nama_lokal": "Kencur",
-    "nama_lain": ["Kencur (Jawa)", "Cikur (Sunda)", "Aromatic Ginger"],
+    "nama_lain": ["Cikur (Sunda)", "Cekuh (Bali)", "Aromatic Ginger"],
     "nama_ilmiah": "Kaempferia galanga L.",
     "famili": "Zingiberaceae",
     "kategori": "TOGA",
-    "foto_utama": "/images/gelora/crop-jalan-sawah.jpg",
-    "galeri": ["/images/gelora/crop-jalan-sawah.jpg"],
-    "manfaat_utama": "Meredakan batuk ringan, menghangatkan tenggorokan, serta menyegarkan pegal linu lewat ramuan beras kencur.",
-    "deskripsi": "Herba rendah berdaun melebar dekat permukaan tanah dengan rimpang putih beraroma sangat khas. Pada Peta Biodiversitas TOGA Purwosari 2025, kencur termasuk tanaman obat yang banyak dijumpai di Tegalsari.",
+    "foto_utama": "/images/spesies/kencur.jpg",
+    "galeri": ["/images/spesies/kencur.jpg"],
+    "kredit_foto": "Wikimedia Commons (CC / Public Domain)",
+    "manfaat_utama": "Membantu meredakan batuk ringan, melegakan tenggorokan, dan mengurangi pegal lelah.",
+    "deskripsi": "Terna rendah tanpa batang semu yang menonjol; 2–4 helai daunnya berbentuk bulat lebar dan tumbuh mendatar dekat permukaan tanah. Rimpangnya berukuran kecil, berkulit cokelat muda, daging putih gading, dan beraroma tajam yang mudah dikenali.",
     "bagian_dimanfaatkan": ["Rimpang segar", "Daun muda"],
-    "manfaat": "Kandungan etil p-metoksisinamat pada rimpang kencur membantu melegakan tenggorokan, meredakan batuk ringan, serta mengurangi pegal kelelahan.",
-    "cara_pengolahan": "Cuci bersih 2–3 ruas kecil kencur, memarkan atau parut, seduh dengan air matang hangat (dapat dicampur air beras sangrai/beras kencur dan sedikit gula kelapa).",
-    "peringatan": "Konsumsi secukupnya; hentikan pemakaian bila timbul rasa panas berlebih di lambung.",
+    "manfaat": "Rimpang kencur kaya minyak atsiri dengan komponen utama etil p-metoksisinamat (EPMS) serta sineol dan borneol. Digunakan secara turun-temurun dan tercantum dalam FROTI untuk membantu meredakan batuk berdahak ringan, pegal linu, serta bahan utama jamu beras kencur.",
+    "cara_pengolahan": "Cuci bersih 2–3 ruas rimpang kencur (± 10 gram), kupas kulit luarnya, memarkan atau parut, lalu seduh dengan 1 gelas air matang hangat. Dapat disaring atau dicampur rendaman beras sangrai dan sedikit gula kelapa.",
+    "peringatan": "Gunakan dalam takaran wajar; hentikan bila timbul rasa perih di lambung.",
     "sumber_rujukan": [
-      "Kemenkes RI (2017), Formularium Ramuan Obat Tradisional Indonesia (FROTI).",
-      "Peta Biodiversitas Konservasi TOGA Kel. Purwosari (2025)."
+      "Kemenkes RI (2017). Formularium Ramuan Obat Tradisional Indonesia (FROTI).",
+      "Kemenkes RI (2017). Farmakope Herbal Indonesia Edisi II.",
+      "Peta Biodiversitas Konservasi TOGA Kalurahan Purwosari (2025)."
     ],
-    "info_musim": "Panen rimpang umur 6–8 bulan.",
+    "info_musim": "Panen rimpang umumnya umur 6–8 bulan.",
     "lokasi_tanam": [
       {
-        "kode_label": "TOGA-007",
+        "kode_label": "TOGA-004",
         "area_slug": "kebun-toga-utama",
         "zona_kode": "bab-toga",
-        "nama_area": "Ladang & Pekarangan TOGA Tegalsari",
+        "nama_area": "Ladang & Pekarangan TOGA Tegalsari (Peta TOGA 2025)",
         "posisi_x": 45,
         "posisi_y": 40,
         "jumlah": 24,
         "aktif": true,
-        "catatan": "Terpetakan di Peta TOGA Purwosari 2025"
+        "catatan": "Tercatat luas pada Peta Biodiversitas TOGA Purwosari 2025"
       }
     ]
   },
@@ -143,34 +151,35 @@
     "slug": "serai-wangi",
     "padukuhan": "Tegalsari",
     "nama_lokal": "Serai (Sereh Dapur & Serai Wangi)",
-    "nama_lain": ["Sereh (Jawa)", "Lemongrass & Citronella"],
-    "nama_ilmiah": "Cymbopogon citratus & Cymbopogon nardus",
+    "nama_lain": ["Sereh (Jawa)", "Lemongrass / Citronella"],
+    "nama_ilmiah": "Cymbopogon citratus (DC.) Stapf",
     "famili": "Poaceae",
     "kategori": "TOGA",
-    "foto_utama": "/images/gelora/crop-lembah-hijau.jpg",
-    "galeri": ["/images/gelora/crop-lembah-hijau.jpg"],
-    "manfaat_utama": "Menghangatkan badan, memberi aroma relaksasi pada wedang rempah, serta menghalau nyamuk secara alami.",
-    "deskripsi": "Rumpun serai ditanam warga di pematang kebun maupun pekarangan rumah Tegalsari: serai dapur (C. citratus) untuk wedang herbal hangat, sedangkan serai wangi (C. nardus) berbatang kemerahan untuk aromatik dan rendaman relaksasi luar.",
-    "bagian_dimanfaatkan": ["Batang semu", "Daun aromatik"],
-    "manfaat": "Serai dapur membantu menghangatkan tubuh dan melancarkan pencernaan ringan; serai wangi bermanfaat sebagai pengusir serangga alami dan campuran air rendaman kaki pegal.",
-    "cara_pengolahan": "Untuk minuman hangat gunakan 1–2 batang serai dapur yang dimemarkan lalu direbus bersama jahe. Untuk rendaman luar gunakan rebusan 3–4 batang serai wangi.",
-    "peringatan": "Bedakan serai dapur (konsumsi) dengan serai wangi (utamanya pemakaian luar/aromatik).",
+    "foto_utama": "/images/spesies/serai-wangi.jpg",
+    "galeri": ["/images/spesies/serai-wangi.jpg"],
+    "kredit_foto": "Wikimedia Commons (Gardenology.org-IMG_2892_rbgs11jan.jpg)",
+    "manfaat_utama": "Aromatik penghangat tubuh, pereda perut kembung ringan, serta pengusir nyamuk alami (jenis serai wangi).",
+    "deskripsi": "Rumput menahun yang tumbuh berumpun padat dengan daun panjang sempit bertepi agak kasar. Di pekarangan warga dijumpai dua kerabat dekat: serai dapur (C. citratus) berbatang putih-kehijauan untuk bumbu dan minuman, serta serai wangi (C. nardus) berpangkal kemerahan dengan aroma sitronela lebih menyengat untuk pemakaian luar.",
+    "bagian_dimanfaatkan": ["Pangkal batang semu (serai dapur)", "Daun & batang aromatik (serai wangi)"],
+    "manfaat": "Minyak atsiri serai dapur didominasi senyawa sitral yang memberi aroma segar seperti jeruk serta efek karminatif ringan. Sementara serai wangi tinggi sitronelal dan geraniol yang efektif membantu menghalau nyamuk dan dipakai pada air rendaman hangat untuk kaki pegal.",
+    "cara_pengolahan": "Untuk minuman: memarkan 1–2 batang serai dapur bersih, rebus dalam 2 gelas air bersama jahe selama 10 menit. Untuk rendaman kaki: rebus 3–4 batang serai wangi dalam sepanci air lalu campur dengan air dingin hingga hangat.",
+    "peringatan": "Jangan tertukar antara serai dapur (konsumsi) dan serai wangi (utamanya untuk pemakaian luar). Hindari kontak minyak pekat langsung pada mata.",
     "sumber_rujukan": [
-      "Kemenkes RI (2017), Formularium Ramuan Obat Tradisional Indonesia (FROTI).",
-      "Peta Biodiversitas Konservasi TOGA Kel. Purwosari (2025)."
+      "Kemenkes RI (2017). Formularium Ramuan Obat Tradisional Indonesia (FROTI).",
+      "Peta Biodiversitas Konservasi TOGA Kalurahan Purwosari (2025)."
     ],
-    "info_musim": "Rumpun hijau sepanjang tahun.",
+    "info_musim": "Tumbuh hijau sepanjang tahun dan mudah diperbanyak lewat anakan rumpun.",
     "lokasi_tanam": [
       {
-        "kode_label": "TOGA-006",
+        "kode_label": "TOGA-005",
         "area_slug": "kebun-toga-utama",
         "zona_kode": "bab-toga",
-        "nama_area": "Zona Aromatik TOGA Tegalsari",
+        "nama_area": "Zona Aromatik TOGA Tegalsari (Peta TOGA 2025)",
         "posisi_x": 87.2,
         "posisi_y": 46.2,
         "jumlah": 16,
         "aktif": true,
-        "catatan": "Bab 1 Buku Saku Tegalsari"
+        "catatan": "Tercatat pada Peta Biodiversitas TOGA Purwosari 2025"
       }
     ]
   },
@@ -182,30 +191,68 @@
     "nama_ilmiah": "Tinospora crispa (L.) Hook.f. & Thomson",
     "famili": "Menispermaceae",
     "kategori": "TOGA",
-    "foto_utama": "/images/gelora/crop-kanopi-hutan.jpg",
-    "galeri": ["/images/gelora/crop-kanopi-hutan.jpg"],
-    "manfaat_utama": "Tanaman rambat jamu pahitan tradisional untuk memelihara daya tahan tubuh dan kebersihan kulit.",
-    "deskripsi": "Tumbuhan merambat berbatang berbintil dengan rasa pahit khas yang melegenda dalam tradisi jamu Jawa dan tercatat dalam pemetaan TOGA Kalurahan Purwosari.",
-    "bagian_dimanfaatkan": ["Batang tua (rebusan takaran kecil / pemakaian luar)"],
-    "manfaat": "Secara tradisional digunakan dalam ramuan pahitan untuk membantu menjaga kebugaran, meredakan demam ringan, serta air rebusannya untuk membasuh gatal kulit luar.",
-    "cara_pengolahan": "Potong tipis batang brotowali sepanjang ± 5 cm, cuci bersih, rebus dengan 2 gelas air hingga tersisa 1 gelas (untuk basuhan kulit luar dapat direbus lebih banyak).",
-    "peringatan": "Dilarang dikonsumsi ibu hamil; gunakan takaran kecil dan tidak terus-menerus tanpa pengawasan tenaga kesehatan karena dapat memengaruhi kadar gula darah & fungsi hati bila berlebihan.",
+    "foto_utama": "/images/spesies/brotowali.jpg",
+    "galeri": ["/images/spesies/brotowali.jpg"],
+    "kredit_foto": "Wikimedia Commons (2016_Singapur,_Ogrody_botaniczne_(197).jpg)",
+    "manfaat_utama": "Bahan jamu pahitan tradisional untuk membantu memelihara kebugaran dan basuhan kulit luar.",
+    "deskripsi": "Tanaman memanjat menahun dengan batang berkayu lunak selebar jari kelingking yang permukaannya penuh bintil-bintil menonjol khas. Daunnya tunggal, tipis, berbentuk jantung (hati) dengan pangkal bertoreh.",
+    "bagian_dimanfaatkan": ["Batang tua (takaran terbatas atau pemakaian luar)"],
+    "manfaat": "Batang brotowali mengandung senyawa alkaloid (termasuk berberin), diterpenoid furan (borapetosida), serta glikosida pahit pikroretosida. Secara tradisional dipakai dalam takaran kecil pada ramuan pahitan dan air rebusannya untuk membasuh kulit gatal ringan.",
+    "cara_pengolahan": "Cuci bersih potongan batang brotowali sepanjang ± 5 cm (sekitar 5 gram), iris tipis, rebus dalam 2 gelas air hingga tersisa 1 gelas, lalu saring. Untuk pemakaian luar (basuhan kulit), rebus 15–20 cm batang dalam 3–4 gelas air hingga hangat.",
+    "peringatan": "Dilarang bagi ibu hamil dan menyusui. Jangan dikonsumsi berlebihan atau jangka panjang karena konsumsi dosis tinggi dilaporkan dapat memengaruhi fungsi hati serta menurunkan gula darah secara tajam bila digabung obat diabetes.",
     "sumber_rujukan": [
-      "Kemenkes RI (2017), Formularium Ramuan Obat Tradisional Indonesia (FROTI).",
-      "Peta Biodiversitas Konservasi TOGA Kel. Purwosari (2025)."
+      "Kemenkes RI (2017). Formularium Ramuan Obat Tradisional Indonesia (FROTI).",
+      "Kemenkes RI (2017). Farmakope Herbal Indonesia Edisi II.",
+      "Peta Biodiversitas Konservasi TOGA Kalurahan Purwosari (2025)."
     ],
-    "info_musim": "Tumbuh merambat sepanjang tahun.",
+    "info_musim": "Tumbuh merambat sepanjang tahun di pagar atau pohon peneduh.",
     "lokasi_tanam": [
       {
-        "kode_label": "TOGA-008",
+        "kode_label": "TOGA-006",
         "area_slug": "kebun-toga-utama",
         "zona_kode": "bab-toga",
-        "nama_area": "Zona TOGA Padukuhan Tegalsari",
+        "nama_area": "Zona TOGA Padukuhan Tegalsari (Peta TOGA 2025)",
         "posisi_x": 50,
         "posisi_y": 50,
         "jumlah": 8,
         "aktif": true,
-        "catatan": "Terpetakan di Peta TOGA Purwosari 2025"
+        "catatan": "Tercatat pada Peta Biodiversitas TOGA Purwosari 2025"
+      }
+    ]
+  },
+  {
+    "slug": "rosela",
+    "padukuhan": "Tegalsari",
+    "nama_lokal": "Rosela",
+    "nama_lain": ["Asam Paya", "Roselle"],
+    "nama_ilmiah": "Hibiscus sabdariffa L.",
+    "famili": "Malvaceae",
+    "kategori": "TOGA",
+    "foto_utama": "/images/spesies/rosela.jpg",
+    "galeri": ["/images/spesies/rosela.jpg"],
+    "kredit_foto": "Wikimedia Commons (Roselle,_Hibiscus_sabdariffa,_2014_01.JPG)",
+    "manfaat_utama": "Kelopak bunga merah kaya antioksidan antosianin dan vitamin C untuk seduhan minuman segar.",
+    "deskripsi": "Tanaman perdu semusim setinggi 1–2 meter berbatang kemerahan. Bagian yang paling mudah dikenali adalah kelopak buahnya (kaliks) yang berdaging tebal berwarna merah tua dan berasa asam segar.",
+    "bagian_dimanfaatkan": ["Kelopak bunga/kaliks segar maupun kering"],
+    "manfaat": "Kelopak rosela mengandung pigmen antosianin (delfinidin-3-sambubiosida dan sianidin-3-sambubiosida), asam organik (asam sitrat, hibiskat), serta vitamin C. Penelitian fitoterapi menunjukkan seduhan rosela berperan sebagai sumber antioksidan dan membantu memelihara tekanan darah pada batas wajar.",
+    "cara_pengolahan": "Seduh 3–5 kelopak rosela kering (yang sudah dibuang bijinya) dalam 1 gelas air panas selama 5–10 menit hingga air berwarna merah rubi. Dapat ditambah sedikit madu bila terlalu asam.",
+    "peringatan": "Karena sifatnya asam, minum setelah makan bagi penderita asam lambung sensitif. Penderita tekanan darah rendah sebaiknya tidak mengonsumsi secara berlebihan.",
+    "sumber_rujukan": [
+      "Kemenkes RI (2017). Farmakope Herbal Indonesia Edisi II.",
+      "Peta Biodiversitas Konservasi TOGA Kalurahan Purwosari (2025), Fakultas Farmasi UAD."
+    ],
+    "info_musim": "Kelopak siap dipetik sekitar 2–3 minggu setelah mahkota bunga gugur.",
+    "lokasi_tanam": [
+      {
+        "kode_label": "TOGA-007",
+        "area_slug": "kebun-toga-utama",
+        "zona_kode": "bab-toga",
+        "nama_area": "Zona TOGA Kalurahan Purwosari (Peta TOGA 2025)",
+        "posisi_x": 42,
+        "posisi_y": 54,
+        "jumlah": 10,
+        "aktif": true,
+        "catatan": "Tercatat pada Peta Biodiversitas TOGA Purwosari 2025"
       }
     ]
   },
@@ -213,34 +260,145 @@
     "slug": "kelor",
     "padukuhan": "Tegalsari",
     "nama_lokal": "Kelor",
-    "nama_lain": ["Marongghi", "Limaran (Jawa)", "Moringa"],
+    "nama_lain": ["Limaran (Jawa)", "Marongghi", "Moringa"],
     "nama_ilmiah": "Moringa oleifera Lam.",
     "famili": "Moringaceae",
     "kategori": "TOGA",
-    "foto_utama": "/images/gelora/crop-dusun-lereng.jpg",
-    "galeri": ["/images/gelora/crop-dusun-lereng.jpg"],
-    "manfaat_utama": "Daun kaya zat besi, vitamin, dan antioksidan alami untuk pemenuhan gizi keluarga.",
-    "deskripsi": "Pohon perdu berdaun majemuk bulat kecil yang mudah tumbuh di pagar pekarangan warga Tegalsari dan tercatat pada Peta Konservasi TOGA Purwosari.",
-    "bagian_dimanfaatkan": ["Daun segar", "Serbuk daun kering"],
-    "manfaat": "Sumber mikronutrien alami (zat besi, kalsium, vitamin A dan C) yang baik sebagai sayur bening sehat keluarga maupun teh seduhan daun kelor.",
-    "cara_pengolahan": "Masak daun kelor muda dalam sayur bening sebentar saja (2–3 menit agar vitamin terjaga), atau kering-anginkan daun untuk diseduh sebagai teh herbal.",
-    "peringatan": "Gunakan bagian daun yang bersih; hindari konsumsi bagian akar kelor karena mengandung senyawa alkaloid toksik.",
+    "foto_utama": "/images/spesies/kelor.jpg",
+    "galeri": ["/images/spesies/kelor.jpg"],
+    "kredit_foto": "Wikimedia Commons (DrumstickFlower.jpg)",
+    "manfaat_utama": "Daun padat zat gizi (zat besi, kalsium, vitamin A, vitamin C) untuk sayur dan teh herbal keluarga.",
+    "deskripsi": "Pohon kecil berbatang getas dengan daun majemuk menyirip ganda berukuran bulat-lonjong kecil (1–2 cm) dan bunga berwarna putih kekuningan. Mudah tumbuh sebagai tanaman pagar pekarangan di perbukitan Purwosari.",
+    "bagian_dimanfaatkan": ["Daun muda segar", "Daun kering / serbuk daun"],
+    "manfaat": "Daun kelor mengandung protein nabati, zat besi, kalsium, beta-karoten (provitamin A), vitamin C, serta flavonoid antioksidan (kuersetin dan kaempferol). Bermanfaat sebagai bahan pangan bergizi untuk membantu memenuhi kebutuhan mikronutrien harian keluarga.",
+    "cara_pengolahan": "Petik segenggam daun kelor segar bersih, masukkan ke dalam rebusan sayur bening di 2–3 menit terakhir sebelum api dimatikan agar vitamin tidak banyak rusak. Bisa juga dikeringanginkan untuk diseduh sebagai teh daun kelor.",
+    "peringatan": "Hanya konsumsi bagian daun atau buah muda (klentang). Hindari mengonsumsi akar dan kulit akar kelor karena mengandung senyawa alkaloid spirochin yang bersifat toksik.",
     "sumber_rujukan": [
-      "Kemenkes RI (2017), Formularium Ramuan Obat Tradisional Indonesia (FROTI).",
-      "Peta Biodiversitas Konservasi TOGA Kel. Purwosari (2025)."
+      "Kemenkes RI – Tabel Komposisi Pangan Indonesia & Pedoman Pemanfaatan TOGA.",
+      "Peta Biodiversitas Konservasi TOGA Kalurahan Purwosari (2025)."
     ],
-    "info_musim": "Daun dapat dipetik sepanjang tahun.",
+    "info_musim": "Daun tumbuh dan bisa dipetik sepanjang tahun.",
     "lokasi_tanam": [
       {
-        "kode_label": "TOGA-009",
+        "kode_label": "TOGA-008",
         "area_slug": "kebun-toga-utama",
         "zona_kode": "bab-toga",
-        "nama_area": "Pekarangan Warga Tegalsari",
+        "nama_area": "Pekarangan Warga Tegalsari (Peta TOGA 2025)",
         "posisi_x": 55,
         "posisi_y": 52,
         "jumlah": 12,
         "aktif": true,
-        "catatan": "Terpetakan di Peta TOGA Purwosari 2025"
+        "catatan": "Tercatat pada Peta Biodiversitas TOGA Purwosari 2025"
+      }
+    ]
+  },
+  {
+    "slug": "kelapa",
+    "padukuhan": "Tegalsari",
+    "nama_lokal": "Kelapa (Khususnya Kelapa Hijau / Degan)",
+    "nama_lain": ["Krambil (Jawa)", "Nyior", "Coconut Palm"],
+    "nama_ilmiah": "Cocos nucifera L.",
+    "famili": "Arecaceae",
+    "kategori": "TOGA",
+    "foto_utama": "/images/spesies/kelapa.jpg",
+    "galeri": ["/images/spesies/kelapa.jpg"],
+    "kredit_foto": "Wikimedia Commons (CC / Public Domain)",
+    "manfaat_utama": "Air kelapa muda sebagai sumber cairan dan elektrolit alami (kalium, natrium, magnesium) serta bahan gula kelapa.",
+    "deskripsi": "Palma tinggi berbatang tunggal lurus tanpa cabang dengan daun menyirip panjang di puncaknya. Tersebar luas di kebun campuran warga Kalurahan Purwosari, termasuk jenis kelapa hijau yang sering dimanfaatkan air buah mudanya.",
+    "bagian_dimanfaatkan": ["Air buah muda", "Daging buah", "Nira bunga (gula kelapa)"],
+    "manfaat": "Air kelapa muda steril secara alami di dalam buahnya dan mengandung elektrolit utama kalium, natrium, kalsium, dan magnesium serta sedikit glukosa, sehingga membantu mengganti cairan tubuh ringan setelah beraktivitas di luar ruang. Minyak kelapa murni (VCO) kaya asam laurat untuk perawatan kulit luar.",
+    "cara_pengolahan": "Minum langsung air kelapa muda segar tanpa tambahan gula berlebih. Nira sadapannya juga diolah warga perbukitan Menoreh menjadi gula kelapa alami.",
+    "peringatan": "Pasien gagal ginjal kronis yang harus membatasi asupan kalium (hiperkalemia) wajib berkonsultasi dengan dokter sebelum minum air kelapa.",
+    "sumber_rujukan": [
+      "Kemenkes RI – Tabel Komposisi Pangan Indonesia.",
+      "Peta Biodiversitas Konservasi TOGA Kalurahan Purwosari (2025)."
+    ],
+    "info_musim": "Berbuah sepanjang tahun.",
+    "lokasi_tanam": [
+      {
+        "kode_label": "TOGA-011",
+        "area_slug": "kebun-toga-utama",
+        "zona_kode": "bab-toga",
+        "nama_area": "Kebun Campuran Tegalsari & Purwosari (Peta TOGA 2025)",
+        "posisi_x": 58,
+        "posisi_y": 58,
+        "jumlah": 30,
+        "aktif": true,
+        "catatan": "Tercatat pada Peta Biodiversitas TOGA Purwosari 2025"
+      }
+    ]
+  },
+  {
+    "slug": "cabe-jawa",
+    "padukuhan": "Tegalsari",
+    "nama_lokal": "Cabe Jawa",
+    "nama_lain": ["Cabe Jamu", "Lada Panjang", "Javanese Long Pepper"],
+    "nama_ilmiah": "Piper retrofractum Vahl",
+    "famili": "Piperaceae",
+    "kategori": "TOGA",
+    "foto_utama": "/images/spesies/cabe-jawa.jpg",
+    "galeri": ["/images/spesies/cabe-jawa.jpg"],
+    "kredit_foto": "Wikimedia Commons (Piper_retrofractum_Pj_DSC_1070.jpg)",
+    "manfaat_utama": "Rempah jamu tradisional berasa pedas hangat untuk membantu meredakan masuk angin dan pegal linu.",
+    "deskripsi": "Tanaman memanjat berakar lekat dari keluarga sirih-sirihan yang merambat pada pohon peneduh. Buahnya majemuk berbentuk bulir silindris sepanjang 2–5 cm, berwarna hijau saat muda lalu berubah merah tua ketika masak dengan rasa pedas khas.",
+    "bagian_dimanfaatkan": ["Buah matang kering (simplisia)"],
+    "manfaat": "Buah cabe jawa mengandung alkaloid utama piperin (sekitar 4–6%) serta minyak atsiri yang memberi efek menghangatkan, membantu mengurangi rasa pegal, dan merangsang nafsu makan. Dalam jamu tradisional sering dipadukan bersama jahe dan lempuyang (jamu cabe puyang).",
+    "cara_pengolahan": "Gunakan 2–3 buah cabe jawa kering (± 2–3 gram), cuci bersih lalu rebus bersama irisan jahe atau lempuyang dalam 2 gelas air hingga tersisa 1 gelas, kemudian saring.",
+    "peringatan": "Hindari penggunaan pada ibu hamil dan penderita radang lambung atau wasir aktif karena kandungan piperinnya bersifat cukup panas.",
+    "sumber_rujukan": [
+      "Kemenkes RI (2017). Formularium Ramuan Obat Tradisional Indonesia (FROTI).",
+      "Kemenkes RI (2017). Farmakope Herbal Indonesia Edisi II.",
+      "Peta Biodiversitas Konservasi TOGA Kalurahan Purwosari (2025)."
+    ],
+    "info_musim": "Buah dipetik saat mulai menguning kemerahan lalu dijemur hingga kering.",
+    "lokasi_tanam": [
+      {
+        "kode_label": "TOGA-012",
+        "area_slug": "kebun-toga-utama",
+        "zona_kode": "bab-toga",
+        "nama_area": "Zona TOGA Kalurahan Purwosari (Peta TOGA 2025)",
+        "posisi_x": 62,
+        "posisi_y": 54,
+        "jumlah": 10,
+        "aktif": true,
+        "catatan": "Tercatat pada Peta Biodiversitas TOGA Purwosari 2025"
+      }
+    ]
+  },
+  {
+    "slug": "salak-pondoh-tegalsari",
+    "padukuhan": "Tegalsari",
+    "nama_lokal": "Pace / Mengkudu",
+    "nama_lain": ["Pace (Jawa)", "Cengkudu", "Noni"],
+    "nama_ilmiah": "Morinda citrifolia L.",
+    "famili": "Rubiaceae",
+    "kategori": "TOGA",
+    "foto_utama": "/images/spesies/salak-pondoh-tegalsari.jpg",
+    "galeri": ["/images/spesies/salak-pondoh-tegalsari.jpg"],
+    "kredit_foto": "Wikimedia Commons (Noni_fruit_(Morinda_citrifolia).jpg)",
+    "manfaat_utama": "Membantu memelihara kesehatan pembuluh darah dan tekanan darah ringan secara tradisional.",
+    "deskripsi": "Pohon kecil setinggi 3–6 meter berdaun besar mengilap berpasangan. Buahnya majemuk berbentuk bulat lonjong berbintik-bintik seperti mata, berwarna hijau saat muda dan menjadi putih kekuningan lunak berbau tajam ketika matang.",
+    "bagian_dimanfaatkan": ["Buah matang segar"],
+    "manfaat": "Buah mengkudu mengandung skopoletin, iridoid (asperulosida), serta kalium dan vitamin C. Dalam FROTI Kemenkes RI, sari buah matang mengkudu dicatat sebagai ramuan tradisional pendukung untuk membantu mengendalikan tekanan darah tinggi ringan (hipertensi derajat ringan) berdampingan dengan pola hidup sehat.",
+    "cara_pengolahan": "Pilih 1 buah pace yang sudah matang penuh (warna putih-kuning, tidak busuk), cuci bersih, buang bijinya, lalu peras atau haluskan dengan sedikit air matang. Saring air perasannya; bisa ditambah sedikit madu.",
+    "peringatan": "Kandungan kaliumnya tinggi: tidak dianjurkan bagi penderita penyakit ginjal kronis, penderita gangguan hati, serta ibu hamil. Tetap ikuti obat dokter bagi penderita hipertensi.",
+    "sumber_rujukan": [
+      "Kemenkes RI (2017). Formularium Ramuan Obat Tradisional Indonesia (FROTI).",
+      "Kemenkes RI (2017). Farmakope Herbal Indonesia Edisi II.",
+      "Peta Biodiversitas Konservasi TOGA Kalurahan Purwosari (2025)."
+    ],
+    "info_musim": "Berbuah sepanjang tahun.",
+    "lokasi_tanam": [
+      {
+        "kode_label": "SLK-001",
+        "area_slug": "kebun-toga-utama",
+        "zona_kode": "bab-toga",
+        "nama_area": "Zona TOGA Kebun Warga Tegalsari (Peta TOGA 2025)",
+        "posisi_x": 65.8,
+        "posisi_y": 77.8,
+        "jumlah": 10,
+        "aktif": true,
+        "catatan": "Tercatat pada Peta Biodiversitas TOGA Purwosari 2025"
       }
     ]
   },
@@ -252,30 +410,176 @@
     "nama_ilmiah": "Clitoria ternatea L.",
     "famili": "Fabaceae",
     "kategori": "TOGA",
-    "foto_utama": "/images/gelora/sawah-bukit-menoreh.jpg",
-    "galeri": ["/images/gelora/sawah-bukit-menoreh.jpg"],
-    "manfaat_utama": "Seduhan teh biru kaya antioksidan antosianin yang menenangkan dan pewarna pangan alami.",
-    "deskripsi": "Tanaman merambat berbunga biru keunguan cerah yang menghiasi pagar pekarangan warga sekaligus menjadi salah satu tanaman berkhasiat pada Peta TOGA Purwosari 2025.",
-    "bagian_dimanfaatkan": ["Mahkota bunga segar", "Bunga kering"],
-    "manfaat": "Kaya pigmen antosianin sebagai antioksidan alami untuk minuman teh herbal hangat/dingin serta pewarna alami makanan tradisional.",
-    "cara_pengolahan": "Seduh 5–7 kuntum bunga telang kering/segar yang bersih dengan segelas air panas selama 5 menit hingga biru cerah; dapat ditambah perasan jeruk nipis dan madu.",
-    "peringatan": "Hanya gunakan kelopak bunganya untuk minuman; jangan mengonsumsi biji atau akarnya.",
+    "foto_utama": "/images/spesies/bunga-telang.jpg",
+    "galeri": ["/images/spesies/bunga-telang.jpg"],
+    "kredit_foto": "Wikimedia Commons (Asian_pigeonwings_in_Bhopal_04.jpg)",
+    "manfaat_utama": "Kelopak bunga kaya antioksidan antosianin (ternatin) untuk teh herbal dan pewarna alami makanan.",
+    "deskripsi": "Tumbuhan merambat polong-polongan dengan daun majemuk beranak daun 5–7 helai. Bunganya berbentuk khas menyerupai kupu-kupu berwarna biru keunguan pekat dengan bagian tengah putih kekuningan.",
+    "bagian_dimanfaatkan": ["Mahkota bunga segar atau kering"],
+    "manfaat": "Warna biru alami kelopak telang berasal dari pigmen antosianin jenis ternatin yang berfungsi sebagai antioksidan. Uniknya, warna seduhan biru akan berubah menjadi ungu kemerahan bila ditetesi perasan jeruk nipis karena perubahan derajat keasaman (pH).",
+    "cara_pengolahan": "Cuci bersih 5–7 kuntum bunga telang segar atau kering, seduh dengan 1 gelas air panas selama 5 menit hingga berwarna biru cerah, lalu saring. Dapat dinikmati hangat atau dingin dengan sedikit jeruk nipis dan madu.",
+    "peringatan": "Hanya gunakan kelopak bunganya untuk konsumsi minuman. Jangan memakan biji atau akarnya karena bersifat pencahar kuat dan dapat menyebabkan mual.",
     "sumber_rujukan": [
-      "Peta Biodiversitas Konservasi TOGA Kel. Purwosari (2025).",
-      "BPOM RI – Pedoman Pemanfaatan Tanaman Obat Keluarga."
+      "BPOM RI – Informatorium Obat Modern Asli Indonesia & Pemanfaatan Bahan Pangan Alami.",
+      "Peta Biodiversitas Konservasi TOGA Kalurahan Purwosari (2025)."
     ],
-    "info_musim": "Mekar sepanjang tahun di area cukup sinar matahari.",
+    "info_musim": "Berbunga terus-menerus sepanjang tahun bila terkena cahaya matahari cukup.",
     "lokasi_tanam": [
       {
         "kode_label": "TOGA-010",
         "area_slug": "kebun-toga-utama",
         "zona_kode": "bab-toga",
-        "nama_area": "Pagar Pekarangan TOGA Tegalsari",
+        "nama_area": "Pagar Pekarangan TOGA Tegalsari (Peta TOGA 2025)",
         "posisi_x": 60,
         "posisi_y": 48,
         "jumlah": 15,
         "aktif": true,
-        "catatan": "Bab 1 Buku Saku Tegalsari"
+        "catatan": "Tercatat pada Peta Biodiversitas TOGA Purwosari 2025"
+      }
+    ]
+  },
+  {
+    "slug": "kayu-manis",
+    "padukuhan": "Tegalsari",
+    "nama_lokal": "Kayu Manis",
+    "nama_lain": ["Manis Jangan (Jawa)", "Keningar", "Indonesian Cinnamon"],
+    "nama_ilmiah": "Cinnamomum burmanni (Nees & T.Nees) Blume",
+    "famili": "Lauraceae",
+    "kategori": "TOGA",
+    "foto_utama": "/images/spesies/kayu-manis.jpg",
+    "galeri": ["/images/spesies/kayu-manis.jpg"],
+    "kredit_foto": "Wikimedia Commons (Starr_090213-2452_Cinnamomum_burmanni.jpg)",
+    "manfaat_utama": "Kulit batang aromatik penghangat minuman herbal yang membantu kenyamanan pencernaan.",
+    "deskripsi": "Pohon rempah asli Nusantara yang tumbuh baik di lereng perbukitan sejuk. Daun mudanya berwarna kemerahan dengan tiga tulang daun utama yang melengkung sejajar dari pangkal ke ujung; kulit batangnya harum manis bila dikeringkan.",
+    "bagian_dimanfaatkan": ["Kulit batang bagian dalam (dikeringkan)"],
+    "manfaat": "Kulit kayu manis mengandung minyak atsiri dengan komponen utama sinamaldehida (60–75%) serta polifenol yang bersifat antioksidan dan membantu mengurangi perut kembung. Sering dipadukan dengan jahe, cengkih, atau secang dalam wedang tradisional.",
+    "cara_pengolahan": "Gunakan 1 batang kecil kulit kayu manis kering (± 3–5 cm atau 1–2 gram), bilas bersih, lalu rebus bersama jahe atau seduh dengan air panas dalam 1 gelas selama 10 menit.",
+    "peringatan": "Kayu manis jenis C. burmanni (Cassia Indonesia) mengandung senyawa kumarin alami. Gunakan secukupnya sebagai rempah/wedang (sekitar 1–2 gram/hari) dan jangan dikonsumsi dalam dosis besar setiap hari agar aman bagi hati.",
+    "sumber_rujukan": [
+      "Kemenkes RI (2017). Farmakope Herbal Indonesia Edisi II.",
+      "Peta Biodiversitas Konservasi TOGA Kalurahan Purwosari (2025), Fakultas Farmasi UAD."
+    ],
+    "info_musim": "Kulit batang biasanya dipanen dari pohon berumur di atas 5–8 tahun.",
+    "lokasi_tanam": [
+      {
+        "kode_label": "TOGA-013",
+        "area_slug": "kebun-toga-utama",
+        "zona_kode": "bab-toga",
+        "nama_area": "Kebun Perbukitan Tegalsari & Purwosari (Peta TOGA 2025)",
+        "posisi_x": 48,
+        "posisi_y": 62,
+        "jumlah": 12,
+        "aktif": true,
+        "catatan": "Tercatat pada Peta Biodiversitas TOGA Purwosari 2025"
+      }
+    ]
+  },
+  {
+    "slug": "lada",
+    "padukuhan": "Tegalsari",
+    "nama_lokal": "Lada / Merica",
+    "nama_lain": ["Mrica (Jawa)", "Sahang", "Black Pepper"],
+    "nama_ilmiah": "Piper nigrum L.",
+    "famili": "Piperaceae",
+    "kategori": "TOGA",
+    "foto_utama": "/images/spesies/lada.jpg",
+    "galeri": ["/images/spesies/lada.jpg"],
+    "kredit_foto": "Wikimedia Commons (CC / Public Domain)",
+    "manfaat_utama": "Biji rempah beraroma pedas hangat yang membantu melancarkan pencernaan dan menghangatkan tubuh.",
+    "deskripsi": "Tanaman sulur memanjat berbatang beruas-ruas dengan daun bulat telur meruncing berwarna hijau tua. Buahnya berupa bulir gantung panjang berisi butiran bulat kecil yang hijau saat muda, merah bila masak, dan menjadi lada hitam saat dikeringkan bersama kulitnya.",
+    "bagian_dimanfaatkan": ["Buah/biji kering (lada hitam atau lada putih)"],
+    "manfaat": "Kandungan alkaloid piperin dan minyak atsiri (kariofilen, limonen) pada lada merangsang sekresi enzim pencernaan, membantu mengurangi kembung, serta meningkatkan penyerapan senyawa herbal tertentu seperti kurkumin bila dipadukan dalam jumlah sangat kecil pada jamu kunyit.",
+    "cara_pengolahan": "Gunakan 3–5 butir lada kering yang dimemarkan sebagai campuran rebusan wedang jahe/kunyit atau bumbu masakan hangat.",
+    "peringatan": "Pemakaian berlebihan dapat mengiritasi lambung; batasi pada penderita maag berat atau gangguan saluran cerna atas.",
+    "sumber_rujukan": [
+      "Kemenkes RI (2017). Farmakope Herbal Indonesia Edisi II.",
+      "Peta Biodiversitas Konservasi TOGA Kalurahan Purwosari (2025)."
+    ],
+    "info_musim": "Panen buah umumnya berlangsung 1–2 kali setahun saat sebagian butir bulir memerah.",
+    "lokasi_tanam": [
+      {
+        "kode_label": "TOGA-014",
+        "area_slug": "kebun-toga-utama",
+        "zona_kode": "bab-toga",
+        "nama_area": "Zona TOGA Kalurahan Purwosari (Peta TOGA 2025)",
+        "posisi_x": 52,
+        "posisi_y": 64,
+        "jumlah": 10,
+        "aktif": true,
+        "catatan": "Tercatat pada Peta Biodiversitas TOGA Purwosari 2025"
+      }
+    ]
+  },
+  {
+    "slug": "kapulaga",
+    "padukuhan": "Tegalsari",
+    "nama_lokal": "Kapulaga Jawa",
+    "nama_lain": ["Kapol (Jawa/Sunda)", "Cardamom Jawa"],
+    "nama_ilmiah": "Wurfbainia compacta (Sol. ex Maton) Škorničk. & A.D.Poulsen",
+    "famili": "Zingiberaceae",
+    "kategori": "TOGA",
+    "foto_utama": "/images/spesies/kapulaga.jpg",
+    "galeri": ["/images/spesies/kapulaga.jpg"],
+    "kredit_foto": "Wikimedia Commons (Amom_compact_101127-09530_ltn.jpg)",
+    "manfaat_utama": "Biji rempah aromatik khas pegunungan Menoreh untuk melegakan tenggorokan, mengurangi kembung, dan penyegar napas.",
+    "deskripsi": "Tanaman berumpun tinggi 1–2 meter (dahulu dikenal dengan nama ilmiah Amomum compactum) yang banyak tumbuh di bawah naungan pohon kebun perbukitan Purwosari. Buahnya berbentuk kapsul bulat bergaris di pangkal batang dekat permukaan tanah, berisi biji-biji kecil cokelat tua beraroma segar seperti kayu putih dan kamfer.",
+    "bagian_dimanfaatkan": ["Buah & biji kapulaga kering"],
+    "manfaat": "Biji kapulaga Jawa kaya minyak atsiri dengan komponen utama 1,8-sineol (eukaliptol) yang memberi sensasi lega pada saluran napas dan tenggorokan, serta membantu mengurangi rasa kembung dan bau mulut.",
+    "cara_pengolahan": "Memarkan 3–5 butir buah kapulaga kering hingga kulitnya pecah, lalu rebus bersama jahe atau seduh dalam 1 gelas air panas selama 10 menit.",
+    "peringatan": "Aman dalam takaran bumbu dan wedang sehari-hari; hati-hati bila memiliki riwayat batu empedu bila dipakai dosis pekat.",
+    "sumber_rujukan": [
+      "Kemenkes RI (2017). Farmakope Herbal Indonesia Edisi II.",
+      "Plants of the World Online (Kew) – taksonomi Wurfbainia compacta.",
+      "Peta Biodiversitas Konservasi TOGA Kalurahan Purwosari (2025)."
+    ],
+    "info_musim": "Berbuah mulai umur 1,5–2 tahun dan dipetik rutin tiap 1–2 bulan saat buah matang.",
+    "lokasi_tanam": [
+      {
+        "kode_label": "TOGA-015",
+        "area_slug": "kebun-toga-utama",
+        "zona_kode": "bab-toga",
+        "nama_area": "Kebun Naungan Tegalsari & Purwosari (Peta TOGA 2025)",
+        "posisi_x": 44,
+        "posisi_y": 60,
+        "jumlah": 25,
+        "aktif": true,
+        "catatan": "Salah satu rempah TOGA paling banyak terpetakan di Purwosari (2025)"
+      }
+    ]
+  },
+  {
+    "slug": "kemukus",
+    "padukuhan": "Tegalsari",
+    "nama_lokal": "Kemukus",
+    "nama_lain": ["Rinu (Sunda)", "Lada Berekor", "Cubeb Pepper"],
+    "nama_ilmiah": "Piper cubeba L.f.",
+    "famili": "Piperaceae",
+    "kategori": "TOGA",
+    "foto_utama": "/images/spesies/kemukus.jpg",
+    "galeri": ["/images/spesies/kemukus.jpg"],
+    "kredit_foto": "Wikimedia Commons (Piper_cubeba_muda.jpg)",
+    "manfaat_utama": "Rempah tradisional Jawa berekor kecil yang dipakai dalam campuran jamu penghangat dan pelega napas.",
+    "deskripsi": "Tanaman memanjat asli Pulau Jawa dan Sumatra yang sekilas mirip tanaman lada. Ciri pembeda yang jelas terletak pada buah keringnya yang memiliki tangkai kecil menempel di pangkal butiran ('berekor'), dengan aroma hangat agak seperti perpaduan lada dan kayu putih.",
+    "bagian_dimanfaatkan": ["Buah tua yang dikeringkan (takaran kecil)"],
+    "manfaat": "Mengandung minyak atsiri (sabinena, kariofilen, 1,8-sineol) serta senyawa lignan khas kubebin dan hinokinin. Secara tradisional dalam ramuan jamu Jawa dimanfaatkan dalam jumlah kecil untuk membantu menghangatkan badan dan meredakan batuk ringan.",
+    "cara_pengolahan": "Gunakan secukupnya (sekitar 3–5 butir kemukus kering yang dimemarkan) sebagai bagian dari campuran rebusan rempah tradisional bersama jahe atau kencur.",
+    "peringatan": "Gunakan hanya dalam takaran kecil; konsumsi dosis tinggi dapat mengiritasi saluran kemih atau lambung, serta tidak disarankan bagi ibu hamil.",
+    "sumber_rujukan": [
+      "Kemenkes RI – Materia Medika Indonesia.",
+      "Peta Biodiversitas Konservasi TOGA Kalurahan Purwosari (2025), Fakultas Farmasi UAD."
+    ],
+    "info_musim": "Buah dipetik saat matang penuh sebelum gugur lalu dikeringkan.",
+    "lokasi_tanam": [
+      {
+        "kode_label": "TOGA-016",
+        "area_slug": "kebun-toga-utama",
+        "zona_kode": "bab-toga",
+        "nama_area": "Zona TOGA Tegalsari & Purwosari (Peta TOGA 2025)",
+        "posisi_x": 40,
+        "posisi_y": 58,
+        "jumlah": 10,
+        "aktif": true,
+        "catatan": "Tercatat pada Peta Biodiversitas TOGA Purwosari 2025"
       }
     ]
   },
@@ -283,25 +587,27 @@
     "slug": "kumis-kucing",
     "padukuhan": "Tegalsari",
     "nama_lokal": "Kumis Kucing",
-    "nama_lain": ["Remujung (Jawa)", "Java Tea"],
+    "nama_lain": ["Remujung (Jawa)", "Songot Koceng", "Java Tea"],
     "nama_ilmiah": "Orthosiphon aristatus (Blume) Miq.",
     "famili": "Lamiaceae",
     "kategori": "TOGA",
-    "foto_utama": "/images/gelora/crop-puncak-kabut.jpg",
-    "galeri": ["/images/gelora/crop-puncak-kabut.jpg"],
-    "manfaat_utama": "Membantu melancarkan buang air kecil (diuretik ringan) dan memelihara saluran kemih.",
-    "deskripsi": "Herba tegak berbunga putih-ungu dengan benang sari panjang menyerupai kumis kucing yang dirawat di kebun TOGA warga Tegalsari.",
+    "foto_utama": "/images/spesies/kumis-kucing.jpg",
+    "galeri": ["/images/spesies/kumis-kucing.jpg"],
+    "kredit_foto": "Wikimedia Commons (Orthosiphon_aristatus_in_Kadavoor.jpg)",
+    "manfaat_utama": "Membantu melancarkan buang air kecil (diuretik ringan) untuk memelihara saluran kemih.",
+    "deskripsi": "Terna tegak setinggi 50–100 cm berbatang segi empat dan berdaun bergerigi halus di tepinya. Bunganya tersusun dalam tandan di ujung batang, berwarna putih atau ungu muda dengan benang sari panjang menjulur keluar menyerupai kumis kucing.",
     "bagian_dimanfaatkan": ["Daun segar", "Daun kering"],
-    "manfaat": "Dalam FROTI Kemenkes RI digunakan sebagai peluruh air seni ringan (diuretik) untuk membantu menjaga kesehatan saluran kemih.",
-    "cara_pengolahan": "Rebus 5–7 gram daun kering (atau 15 gram daun segar bersih) dalam 2 gelas air selama 10 menit hingga tersisa 1 gelas, saring dan minum hangat disertai air putih cukup.",
-    "peringatan": "Tidak dianjurkan bagi penderita pembengkakan akibat gangguan jantung/ginjal berat serta ibu hamil.",
+    "manfaat": "Daun kumis kucing mengandung senyawa flavonoid metoksilat (sinensetin), garam kalium, dan asam rosmarinat. Dalam FROTI Kemenkes RI, rebusannya digunakan sebagai peluruh air seni (diuretik ringan) untuk membantu memelihara kesehatan saluran kemih.",
+    "cara_pengolahan": "Rebus 5–7 gram daun kering (atau 15 gram daun segar bersih) dalam 2 gelas air selama 10 menit hingga tersisa 1 gelas, lalu saring. Imbangi dengan minum air putih yang cukup.",
+    "peringatan": "Tidak dianjurkan bagi penderita pembengkakan tubuh (edema) akibat gangguan jantung atau ginjal berat, serta ibu hamil.",
     "sumber_rujukan": [
-      "Kemenkes RI (2017), Formularium Ramuan Obat Tradisional Indonesia (FROTI)."
+      "Kemenkes RI (2017). Formularium Ramuan Obat Tradisional Indonesia (FROTI).",
+      "Kemenkes RI (2017). Farmakope Herbal Indonesia Edisi II."
     ],
-    "info_musim": "Berbunga sepanjang tahun.",
+    "info_musim": "Berbunga sepanjang tahun di area pekarangan cukup cahaya.",
     "lokasi_tanam": [
       {
-        "kode_label": "TOGA-004",
+        "kode_label": "TOGA-009",
         "area_slug": "kebun-toga-utama",
         "zona_kode": "bab-toga",
         "nama_area": "Kebun TOGA Padukuhan Tegalsari",
@@ -309,7 +615,7 @@
         "posisi_y": 76.9,
         "jumlah": 16,
         "aktif": true,
-        "catatan": "Bab 1 Buku Saku Tegalsari"
+        "catatan": "Koleksi kebun TOGA warga Tegalsari"
       }
     ]
   },
@@ -317,25 +623,27 @@
     "slug": "sambiloto",
     "padukuhan": "Tegalsari",
     "nama_lokal": "Sambiloto",
-    "nama_lain": ["Sambiroto (Jawa)", "King of Bitters"],
+    "nama_lain": ["Sambiroto (Jawa)", "Ki Oray", "King of Bitters"],
     "nama_ilmiah": "Andrographis paniculata (Burm.f.) Nees",
     "famili": "Acanthaceae",
     "kategori": "TOGA",
-    "foto_utama": "/images/gelora/crop-kanopi-hutan.jpg",
-    "galeri": ["/images/gelora/crop-kanopi-hutan.jpg"],
-    "manfaat_utama": "Memelihara daya tahan tubuh (imunomodulator herbal) dan membantu meredakan gejala flu ringan.",
-    "deskripsi": "Herba berdaun hijau lanset dengan senyawa andrografolida yang dikenal luas dalam tradisi jamu kesehatan masyarakat Jawa.",
-    "bagian_dimanfaatkan": ["Herba (daun & pucuk di atas tanah)"],
-    "manfaat": "Membantu menjaga daya tahan tubuh dan meredakan gejala demam/flu ringan secara tradisional.",
-    "cara_pengolahan": "Seduh atau rebus 5–7 lembar daun sambiloto bersih dalam 1,5 gelas air hingga mendidih singkat, saring dan minum sesuai takaran kecil.",
-    "peringatan": "Dilarang bagi ibu hamil dan menyusui; konsultasikan ke dokter bila sedang mengonsumsi obat tekanan darah atau gula darah.",
+    "foto_utama": "/images/spesies/sambiloto.jpg",
+    "galeri": ["/images/spesies/sambiloto.jpg"],
+    "kredit_foto": "Wikimedia Commons (Andrographis_paniculata_Narshapur.jpg)",
+    "manfaat_utama": "Membantu memelihara daya tahan tubuh dan meredakan gejala selesma/demam ringan.",
+    "deskripsi": "Terna semusim setinggi 40–90 cm berbatang segi empat dan berdaun lanset meruncing warna hijau tua. Bunganya kecil berwarna putih dengan bintik ungu. Seluruh bagian daun dan batangnya berasa sangat pahit.",
+    "bagian_dimanfaatkan": ["Herba (daun dan pucuk batang di atas tanah)"],
+    "manfaat": "Senyawa aktif utama sambiloto adalah diterpen lakton andrografolida yang banyak diteliti sebagai imunomodulator herbal dan membantu meredakan gejala infeksi saluran napas atas ringan (batuk pilek/demam ringan) sesuai catatan FROTI Kemenkes RI.",
+    "cara_pengolahan": "Seduh atau rebus 5–7 lembar daun sambiloto bersih dalam 1,5 gelas air hingga mendidih singkat, lalu saring dan minum sesuai takaran kecil.",
+    "peringatan": "Dilarang bagi ibu hamil dan menyusui. Hati-hati bila dikonsumsi bersamaan dengan obat penurun gula darah atau penurun tekanan darah karena dapat memperkuat efek obat tersebut.",
     "sumber_rujukan": [
-      "Kemenkes RI (2017), Formularium Ramuan Obat Tradisional Indonesia (FROTI)."
+      "Kemenkes RI (2017). Formularium Ramuan Obat Tradisional Indonesia (FROTI).",
+      "Kemenkes RI (2017). Farmakope Herbal Indonesia Edisi II."
     ],
-    "info_musim": "Tumbuh sepanjang tahun.",
+    "info_musim": "Tumbuh mudah dari biji sepanjang tahun.",
     "lokasi_tanam": [
       {
-        "kode_label": "TOGA-005",
+        "kode_label": "TOGA-017",
         "area_slug": "kebun-toga-utama",
         "zona_kode": "bab-toga",
         "nama_area": "Kebun TOGA Padukuhan Tegalsari",
@@ -343,7 +651,7 @@
         "posisi_y": 76.9,
         "jumlah": 22,
         "aktif": true,
-        "catatan": "Bab 1 Buku Saku Tegalsari"
+        "catatan": "Koleksi kebun TOGA warga Tegalsari"
       },
       {
         "kode_label": "TOGA-099",
@@ -354,7 +662,7 @@
         "posisi_y": 70,
         "jumlah": 0,
         "aktif": false,
-        "catatan": "Kode arsip pengalihan QR aman"
+        "catatan": "Kode cadangan pengalihan QR aman"
       }
     ]
   },
@@ -366,24 +674,27 @@
     "nama_ilmiah": "Phalaenopsis amabilis (L.) Blume",
     "famili": "Orchidaceae",
     "kategori": "Anggrek",
-    "foto_utama": "/images/gelora/sawah-bukit-menoreh.jpg",
-    "galeri": ["/images/gelora/sawah-bukit-menoreh.jpg"],
-    "manfaat_utama": "Puspa Pesona Indonesia; anggrek epifit berkelopak putih anggun yang tahan mekar hingga berminggu-minggu.",
-    "deskripsi": "Bunga nasional Puspa Pesona dengan kelopak putih bersih lebar dan bibir bunga (labellum) bercorak kuning keemasan. Dirawat warga Tegalsari di rumah teduh dan batang pohon pekarangan.",
-    "bagian_dimanfaatkan": ["Konservasi flora Nusantara", "Tanaman hias epifit pekarangan"],
-    "manfaat": "Memperindah lanskap dusun, menjadi sarana edukasi botani anggrek epifit bagi pelajar, serta mendukung pelestarian plasma nutfah anggrek Jawa.",
-    "cara_pengolahan": "Panduan perawatan: ditempel pada media pakis/arang/batang pohon teduh bersirkulasi udara baik (naungan 55–65%) dengan penyiraman kabut pagi hari tanpa menggenangi akar.",
-    "peringatan": "Tanaman konservasi & estetika (bukan konsumsi). Mohon pengunjung tidak menyentuh kelopak bunga atau mencabut anggrek dari pohon.",
+    "foto_utama": "/images/spesies/anggrek-bulan-jawa.jpg",
+    "galeri": ["/images/spesies/anggrek-bulan-jawa.jpg"],
+    "kredit_foto": "Wikimedia Commons (Phalaenopsis_amabilis_Orchi_198.jpg)",
+    "manfaat_utama": "Anggrek epifit monopodial berdaun tebal dan berkelopak putih bersih — ditetapkan sebagai Puspa Pesona Indonesia.",
+    "deskripsi": "Anggrek epifit bertipe tumbuh monopodial (tumbuh memanjang ke atas dari satu titik tumbuh, tanpa umbi semu). Daunnya hijau tebal berdaging dengan panjang 15–30 cm. Tangkai bunganya melengkung membawa beberapa kuntum putih bersih berdiameter 7–10 cm dengan bibir bunga (labellum) bercorak kuning dan bintik merah.",
+    "bagian_dimanfaatkan": ["Tipe tumbuh: Epifit (menempel pada batang/media kayu)", "Status: Puspa Pesona · CITES Appendix II"],
+    "manfaat": "Selain menjadi tanaman hias bernilai tinggi dan sarana edukasi botani di Green House Anggrek Tegalsari, perbanyakan anggrek bulan secara budidaya ikut mengurangi tekanan pengambilan anggrek dari hutan alam.",
+    "cara_pengolahan": "Perawatan: membutuhkan cahaya teduh (naungan paranet 55–65%, bukan matahari terik langsung), sirkulasi udara lancar, media pakis/arang/kulit kayu yang cepat tiris, serta penyiraman saat akar mulai berwarna keperakan.",
+    "peringatan": "Bukan tanaman konsumsi. Jangan menyentuh kelopak atau mengambil individu liar dari alam; seluruh anggota famili Orchidaceae masuk pengawasan perdagangan CITES Appendix II.",
     "sumber_rujukan": [
-      "BRIN / LIPI – Panduan Identifikasi & Budidaya Anggrek Alam Indonesia."
+      "Comber, J.B. (1990). Orchids of Java. Royal Botanic Gardens, Kew.",
+      "Keppres RI No. 4 Tahun 1993 tentang Satwa dan Bunga Nasional (Puspa Pesona).",
+      "BRIN – Panduan Identifikasi & Budidaya Anggrek Indonesia."
     ],
-    "info_musim": "Mekar 2–3 kali setahun; bunga bertahan 1–2 bulan.",
+    "info_musim": "Dapat berbunga 2–3 kali setahun; kuntum mekar bertahan 4–8 minggu.",
     "lokasi_tanam": [
       {
         "kode_label": "ANG-001",
         "area_slug": "rumah-anggrek",
         "zona_kode": "bab-anggrek",
-        "nama_area": "Rumah Teduh & Pekarangan Anggrek Tegalsari",
+        "nama_area": "Green House Anggrek Padukuhan Tegalsari",
         "posisi_x": 66,
         "posisi_y": 28.1,
         "jumlah": 15,
@@ -400,24 +711,26 @@
     "nama_ilmiah": "Dendrobium crumenatum Sw.",
     "famili": "Orchidaceae",
     "kategori": "Anggrek",
-    "foto_utama": "/images/gelora/crop-puncak-kabut.jpg",
-    "galeri": ["/images/gelora/crop-puncak-kabut.jpg"],
-    "manfaat_utama": "Anggrek epifit pohon lokal beraroma harum lembut yang mekar serentak menyerupai merpati putih.",
-    "deskripsi": "Anggrek epifit asli Jawa yang menempel alami di pepohonan besar Padukuhan Tegalsari. Fenomena uniknya adalah mekar serentak sekitar 9 hari setelah hujan deras menurunkan suhu udara pegunungan.",
-    "bagian_dimanfaatkan": ["Indikator keasrian pohon desa", "Edukasi fenologi anggrek"],
-    "manfaat": "Menebarkan wangi lembut di pagi hari saat mekar serentak dan menjadi penanda terjaganya iklim mikro pepohonan di Tegalsari.",
-    "cara_pengolahan": "Panduan perawatan: tumbuh alami menempel di kulit pohon berkanopi sedang dengan paparan cahaya pagi dan kelembapan udara perbukitan.",
-    "peringatan": "Kuntum mekar hanya bertahan 1–2 hari; dilarang mengambil rumpun liar dari pepohonan desa.",
+    "foto_utama": "/images/spesies/anggrek-merpati.jpg",
+    "galeri": ["/images/spesies/anggrek-merpati.jpg"],
+    "kredit_foto": "Wikimedia Commons (Dendrobium_crumenatum.jpg)",
+    "manfaat_utama": "Anggrek epifit lokal beraroma harum yang secara ilmiah dikenal mekar serentak (gregarious flowering) 9 hari setelah hujan deras.",
+    "deskripsi": "Anggrek epifit simpodial dengan bagian pangkal batang membengkak membentuk umbi semu (pseudobulb) berusuk yang berfungsi menyimpan air, sementara bagian atas batangnya ramping berdaun lonjong kecil. Bunganya putih bersih berdiameter ± 3 cm dengan sedikit kuning di tengah bibir bunga dan bentuk mirip merpati terbang.",
+    "bagian_dimanfaatkan": ["Tipe tumbuh: Epifit pohon (simpodial)", "Fenomena: Mekar serentak dipicu penurunan suhu pascahujan"],
+    "manfaat": "Menjadi contoh menarik dalam pembelajaran biologi tumbuhan (fenologi): kuncup bunganya berhenti berkembang sementara dan baru mekar serentak sekitar 9 hari setelah penurunan suhu udara akibat hujan lebat, sehingga meningkatkan peluang penyerbukan silang oleh lebah.",
+    "cara_pengolahan": "Perawatan: sangat tahan hidup menempel alami pada kulit batang pohon pekarangan yang teduh dengan sinar matahari pagi; tidak memerlukan pemupukan berat.",
+    "peringatan": "Kuntum bunga hanya mekar 1–2 hari lalu layu secara alami. Biarkan rumpunnya tetap menempel lestari di pohon pelindung.",
     "sumber_rujukan": [
-      "BRIN / LIPI – Koleksi Anggrek Epifit Pulau Jawa."
+      "Comber, J.B. (1990). Orchids of Java. Royal Botanic Gardens, Kew.",
+      "BRIN / Kebun Raya Bogor – Ekologi Anggrek Epifit Jawa."
     ],
-    "info_musim": "Mekar serentak sekitar 9 hari pascahujan lebat.",
+    "info_musim": "Mekar serentak sekitar 9 hari setelah hujan deras yang menurunkan suhu sekitar 4–5 °C.",
     "lokasi_tanam": [
       {
         "kode_label": "ANG-002",
         "area_slug": "rumah-anggrek",
         "zona_kode": "bab-anggrek",
-        "nama_area": "Pepohonan Pekarangan Tegalsari",
+        "nama_area": "Pepohonan & Green House Anggrek Tegalsari",
         "posisi_x": 84,
         "posisi_y": 28.1,
         "jumlah": 12,
@@ -429,29 +742,31 @@
   {
     "slug": "anggrek-lintang-jawa",
     "padukuhan": "Tegalsari",
-    "nama_lokal": "Anggrek Lintang (Endemik Jawa)",
-    "nama_lain": ["Dendrobium Lintang", "Javanese Star Dendrobium"],
+    "nama_lokal": "Anggrek Lintang",
+    "nama_lain": ["Dendrobium Lintang", "Javanese Star Orchid"],
     "nama_ilmiah": "Dendrobium capra J.J.Sm.",
     "famili": "Orchidaceae",
     "kategori": "Anggrek",
-    "foto_utama": "/images/gelora/crop-lembah-hijau.jpg",
-    "galeri": ["/images/gelora/crop-lembah-hijau.jpg"],
-    "manfaat_utama": "Spesies anggrek epifit endemik Jawa bernilai konservasi tinggi dengan kelopak hijau-kekuningan mengilap.",
-    "deskripsi": "Salah satu anggrek spesies kebanggaan kawasan Jawa dan Kulon Progo yang memiliki bunga berbentuk bintang berwarna hijau kekuningan cerah dengan corak garis ungu halus pada bibir bunganya.",
-    "bagian_dimanfaatkan": ["Konservasi spesies endemik Jawa", "Edukasi keanekaragaman hayati"],
-    "manfaat": "Menjadi ikon edukasi pentingnya pelestarian anggrek asli Pulau Jawa yang mulai langka di alam bebas.",
-    "cara_pengolahan": "Panduan konservasi: perbanyakan hanya melalui kultur jaringan/split budidaya resmi; membutuhkan sirkulasi angin baik dan sinar matahari pagi sedang.",
-    "peringatan": "Spesies bernilai konservasi tinggi — dilarang keras memetik atau memperjualbelikan individu tangkapan hutan liar.",
+    "foto_utama": "/images/spesies/anggrek-lintang-jawa.jpg",
+    "galeri": ["/images/spesies/anggrek-lintang-jawa.jpg"],
+    "kredit_foto": "Wikimedia Commons (Dendrobium_capra_Orchi_12.jpg)",
+    "manfaat_utama": "Anggrek epifit spesies asli Pulau Jawa hingga Kepulauan Sunda Kecil dengan bentuk bunga menyerupai bintang hijau kekuningan.",
+    "deskripsi": "Anggrek epifit simpodial dengan batang beruas-ruas tegak setinggi 15–40 cm. Bunganya tumbuh dalam tandan melengkung, berwarna hijau limau hingga kuning kehijauan mengilap dengan sepal dan petal memanjang runcing serta gurat kecokelatan di bagian tengah bibir bunga.",
+    "bagian_dimanfaatkan": ["Tipe tumbuh: Epifit dataran rendah–perbukitan", "Status: Spesies asli Jawa · CITES Appendix II"],
+    "manfaat": "Memiliki nilai konservasi tinggi karena populasi alaminya di hutan jati dan perbukitan Jawa makin menyusut akibat pengambilan liar. Koleksi budidaya menjadi sarana edukasi pelestarian flora lokal Kulon Progo.",
+    "cara_pengolahan": "Perawatan: menyukai paparan cahaya agak terang tersaring (sekitar 60–70%) dengan sirkulasi udara baik dan media kering-tiris seperti kayu kopi atau pakis papan.",
+    "peringatan": "Dilarang mengambil individu dari hutan atau pepohonan alam; perbanyak hanya dari bibit budidaya atau kultur jaringan resmi.",
     "sumber_rujukan": [
-      "BRIN / Kebun Raya Bogor – Daftar Konservasi Anggrek Endemik Jawa."
+      "Comber, J.B. (1990). Orchids of Java. Royal Botanic Gardens, Kew.",
+      "Plants of the World Online (Kew) – Dendrobium capra J.J.Sm."
     ],
-    "info_musim": "Berbunga terutama pada peralihan musim hujan ke kemarau.",
+    "info_musim": "Umumnya berbunga pada musim kemarau hingga peralihan hujan.",
     "lokasi_tanam": [
       {
         "kode_label": "ANG-003",
         "area_slug": "rumah-anggrek",
         "zona_kode": "bab-anggrek",
-        "nama_area": "Koleksi Konservasi Anggrek Tegalsari",
+        "nama_area": "Green House Anggrek Tegalsari",
         "posisi_x": 75,
         "posisi_y": 30,
         "jumlah": 6,
@@ -463,29 +778,31 @@
   {
     "slug": "anggrek-coelogyne-menoreh",
     "padukuhan": "Tegalsari",
-    "nama_lokal": "Anggrek Hutan Coelogyne",
-    "nama_lain": ["Anggrek Kelopak Lebar", "Showy Coelogyne"],
+    "nama_lokal": "Anggrek Hutan Kelopak Besar (Coelogyne)",
+    "nama_lain": ["Showy Coelogyne"],
     "nama_ilmiah": "Coelogyne speciosa (Blume) Lindl.",
     "famili": "Orchidaceae",
     "kategori": "Anggrek",
-    "foto_utama": "/images/gelora/crop-kanopi-hutan.jpg",
-    "galeri": ["/images/gelora/crop-kanopi-hutan.jpg"],
-    "manfaat_utama": "Anggrek pegunungan lembap khas Perbukitan Menoreh dengan bibir bunga lebar berukir cokelat-keemasan.",
-    "deskripsi": "Anggrek asli hutan pegunungan Jawa termasuk kawasan Menoreh Girimulyo. Memiliki umbi semu (pseudobulb) hijau mengilap dan bunga berukuran besar berwarna krem kehijauan dengan ukiran cokelat eksotis pada labellum.",
-    "bagian_dimanfaatkan": ["Konservasi anggrek pegunungan Menoreh", "Edukasi ekologi hutan lembap"],
-    "manfaat": "Memperkenalkan kekayaan anggrek hutan asli gugusan Perbukitan Menoreh kepada generasi muda dan wisatawan edukasi.",
-    "cara_pengolahan": "Panduan perawatan: menyukai tempat teduh, sejuk, dan lembap di bawah naungan tajuk pohon dengan media cacahan pakis atau lumut.",
-    "peringatan": "Biarkan tumbuh alami pada media tempelnya dan jaga kelembapan lingkungan sekitar.",
+    "foto_utama": "/images/spesies/anggrek-coelogyne-menoreh.jpg",
+    "galeri": ["/images/spesies/anggrek-coelogyne-menoreh.jpg"],
+    "kredit_foto": "Wikimedia Commons (Coelogyne_speciosa.jpg)",
+    "manfaat_utama": "Anggrek hutan pegunungan basah khas Pulau Jawa dengan bunga lebar berwarna krem kehijauan dan bibir berukir cokelat.",
+    "deskripsi": "Anggrek epifit pegunungan yang tumbuh alami pada ketinggian 600–1.800 mdpl di Jawa dan Sumatra. Memiliki umbi semu hijau bulat telur dengan 1–2 helai daun berlipat tipis, serta bunga besar (diameter 7–10 cm) yang mekar bergantian satu per satu dengan labellum lebar berbulu halus warna cokelat tua.",
+    "bagian_dimanfaatkan": ["Tipe tumbuh: Epifit hutan pegunungan lembap", "Status: Flora asli pegunungan Jawa · CITES Appendix II"],
+    "manfaat": "Menjadi indikator kelembapan hutan perbukitan yang masih baik serta memperkenalkan kekayaan anggrek alam pegunungan Jawa kepada pengunjung.",
+    "cara_pengolahan": "Perawatan: menyukai suhu sejuk, teduh (naungan 65–75%), dan kelembapan stabil tanpa genangan air pada media lumut/cacahan pakis.",
+    "peringatan": "Sangat sensitif terhadap kekeringan ekstrem dan cahaya matahari langsung; jangan dipindahkan dari media tempelnya sembarangan.",
     "sumber_rujukan": [
-      "Pendataan Flora Anggrek Pegunungan Menoreh – Girimulyo, Kulon Progo."
+      "Comber, J.B. (1990). Orchids of Java. Royal Botanic Gardens, Kew.",
+      "Plants of the World Online (Kew) – Coelogyne speciosa (Blume) Lindl."
     ],
-    "info_musim": "Dapat berbunga susul-menyusul sepanjang tahun di iklim sejuk.",
+    "info_musim": "Tangkai bunganya dapat mekar susul-menyusul sepanjang tahun.",
     "lokasi_tanam": [
       {
         "kode_label": "ANG-004",
         "area_slug": "rumah-anggrek",
         "zona_kode": "bab-anggrek",
-        "nama_area": "Rumah Teduh Anggrek Tegalsari",
+        "nama_area": "Green House Anggrek Tegalsari",
         "posisi_x": 78,
         "posisi_y": 32,
         "jumlah": 8,
@@ -495,37 +812,38 @@
     ]
   },
   {
-    "slug": "salak-pondoh-tegalsari",
+    "slug": "anggrek-bambu",
     "padukuhan": "Tegalsari",
-    "nama_lokal": "Pace / Mengkudu",
-    "nama_lain": ["Pace (Jawa)", "Mengkudu", "Noni"],
-    "nama_ilmiah": "Morinda citrifolia L.",
-    "famili": "Rubiaceae",
-    "kategori": "TOGA",
-    "foto_utama": "/images/gelora/crop-jalan-sawah.jpg",
-    "galeri": ["/images/gelora/crop-jalan-sawah.jpg"],
-    "manfaat_utama": "Tanaman pohon obat pekarangan yang terpetakan pada Peta TOGA Purwosari untuk membantu menjaga kebugaran dan tekanan darah.",
-    "deskripsi": "Pohon perdu berbuah majemuk berbintik yang tumbuh di kebun campuran warga Tegalsari dan tercatat pada Peta Biodiversitas Konservasi TOGA Kelurahan Purwosari (2025).",
-    "bagian_dimanfaatkan": ["Buah matang", "Daun muda"],
-    "manfaat": "Secara tradisional dalam FROTI dimanfaatkan untuk membantu memelihara kebugaran tubuh dan membantu menjaga tekanan darah tetap stabil.",
-    "cara_pengolahan": "Pilih buah pace matang bersih, ambil sari buahnya dengan disaring dan dapat dipadukan sedikit madu atau jahe hangat untuk menyamarkan aromanya.",
-    "peringatan": "Hati-hati pada penderita gangguan ginjal kronis (karena kandungan kalium tinggi) serta ibu hamil.",
+    "nama_lokal": "Anggrek Bambu",
+    "nama_lain": ["Anggrek Tanah", "Bamboo Orchid"],
+    "nama_ilmiah": "Arundina graminifolia (D.Don) Hochr.",
+    "famili": "Orchidaceae",
+    "kategori": "Anggrek",
+    "foto_utama": "/images/spesies/anggrek-bambu.jpg",
+    "galeri": ["/images/spesies/anggrek-bambu.jpg"],
+    "kredit_foto": "Wikimedia Commons (Arundina_graminifolia_on_Kadavoor.jpg)",
+    "manfaat_utama": "Anggrek tanah (terestrial) berbatang ramping mirip bambu kecil dengan bunga merah muda keunguan yang tahan sinar matahari.",
+    "deskripsi": "Berbeda dari kebanyakan anggrek pohon, anggrek bambu adalah anggrek tanah (terestrial) berumpun dengan batang ramping beruas setinggi 60–150 cm dan daun pipih memanjang menyerupai daun bambu. Bunganya mekar di ujung batang berwarna putih kemerahan dengan bibir bunga ungu magenta dan tenggorokan kuning.",
+    "bagian_dimanfaatkan": ["Tipe tumbuh: Terestrial (tumbuh di tanah lereng/tebing)", "Status: CITES Appendix II"],
+    "manfaat": "Tumbuh baik di tanah terbuka lereng perbukitan Menoreh, memperkaya keragaman kelompok anggrek (epifit dan terestrial) yang bisa dipelajari pengunjung di Tegalsari.",
+    "cara_pengolahan": "Perawatan: ditanam langsung pada tanah gembur bercampur sekam/pasir yang tidak becek dan mendapat cahaya matahari langsung atau setengah teduh.",
+    "peringatan": "Hindari penyiraman menggenang di pangkal rumpun agar akar tidak membusuk.",
     "sumber_rujukan": [
-      "Kemenkes RI (2017), Formularium Ramuan Obat Tradisional Indonesia (FROTI).",
-      "Peta Biodiversitas Konservasi TOGA Kel. Purwosari (2025)."
+      "Comber, J.B. (1990). Orchids of Java. Royal Botanic Gardens, Kew.",
+      "Plants of the World Online (Kew) – Arundina graminifolia (D.Don) Hochr."
     ],
-    "info_musim": "Berbuah sepanjang tahun.",
+    "info_musim": "Berbunga hampir sepanjang tahun secara bergantian di ujung batang.",
     "lokasi_tanam": [
       {
-        "kode_label": "SLK-001",
-        "area_slug": "kebun-toga-utama",
-        "zona_kode": "bab-toga",
-        "nama_area": "Zona TOGA Kebun Warga Tegalsari",
-        "posisi_x": 65.8,
-        "posisi_y": 77.8,
+        "kode_label": "ANG-005",
+        "area_slug": "rumah-anggrek",
+        "zona_kode": "bab-anggrek",
+        "nama_area": "Taman & Pekarangan Tegalsari",
+        "posisi_x": 80,
+        "posisi_y": 35,
         "jumlah": 10,
         "aktif": true,
-        "catatan": "Bab 1 Buku Saku Tegalsari"
+        "catatan": "Bab 2 Buku Saku Tegalsari"
       }
     ]
   },
@@ -537,19 +855,20 @@
     "nama_ilmiah": "Alcedo meninting Horsfield, 1821",
     "famili": "Alcedinidae",
     "kategori": "Burung",
-    "foto_utama": "/images/gelora/crop-puncak-kabut.jpg",
-    "galeri": ["/images/gelora/crop-puncak-kabut.jpg"],
-    "manfaat_utama": "Burung pemakan ikan kecil/serangga air berbulu biru kobalt berkilau — bioindikator kejernihan sungai kecil Tegalsari.",
-    "deskripsi": "Burung berukuran mungil (± 15 cm) dengan punggung biru tua metalik menyala dan dada jingga kemerahan pekat. Spesies ini sangat lekat dengan identitas konservasi masyarakat Padukuhan Tegalsari, Purwosari, bahkan diangkat sebagai inspirasi kriya warga.",
-    "bagian_dimanfaatkan": ["Ciri: Punggung biru kobalt & dada jingga", "Habitat: Aliran sungai bersih & tajuk teduh"],
-    "manfaat": "Kehadirannya menandakan ekosistem air sungai kecil dan serangga perairan di perbukitan Tegalsari masih jernih dan bebas pencemaran berat.",
-    "cara_pengolahan": "Tips pengamatan (Birdwatching): Amati dengan tenang dari jarak aman di sekitar aliran air jernih dan dahan rendah yang menaungi sungai pada pukul 06.00 – 08.30 WIB.",
-    "peringatan": "Satwa liar yang wajib dijaga kelestariannya — dilarang menangkap, menjerat, merusak sarang tebing tanah, atau membuat gaduh di sekitar titik bertenggernya.",
+    "foto_utama": "/images/spesies/raja-udang-meninting.jpg",
+    "galeri": ["/images/spesies/raja-udang-meninting.jpg"],
+    "kredit_foto": "Wikimedia Commons (Blue-eared_Kingfisher_0A2A2569.jpg)",
+    "manfaat_utama": "Burung perairan berukuran mungil (± 15 cm) berbulu biru kobalt dan dada jingga — indikator sungai kecil yang bersih.",
+    "deskripsi": "Raja-udang berukuran kecil dengan panjang tubuh sekitar 15–16 cm dan paruh lurus runcing. Ciri pembeda utamanya dari raja-udang biasa adalah penutup telinga (pipi) berwarna biru tua mengilap (bukan jingga), punggung biru cerah metalik, serta dada dan perut berwarna jingga-karat pekat.",
+    "bagian_dimanfaatkan": ["Ukuran: ± 15 cm · Pakan: Ikan kecil, udang, & serangga air", "Status IUCN: Least Concern (LC)"],
+    "manfaat": "Secara ekologis berperan sebagai bioindikator kualitas perairan: keberadaannya di sungai-sungai kecil perbukitan Tegalsari menunjukkan air masih jernih dan kaya ikan kecil serta serangga air.",
+    "cara_pengolahan": "Pengamatan lapangan: duduk diam dari jarak aman di sekitar aliran sungai kecil berkanopi teduh pada pukul 06.00 – 08.30 WIB. Burung ini sering bertengger tenang di ranting rendah atas air sebelum menukik cepat menangkap mangsa.",
+    "peringatan": "Dilarang menangkap, menjerat, atau mengganggu lubang sarangnya di tebing tanah tepi sungai. Hindari pemutaran rekaman suara panggilan (playback) berlebihan agar tidak mengganggu waktu makan dan berbiak burung.",
     "sumber_rujukan": [
-      "Burung Indonesia – Panduan Lapangan Burung-Burung di Sumatera, Jawa, Bali, dan Kalimantan.",
-      "Dokumentasi Avifauna Perbukitan Menoreh – Girimulyo, Kulon Progo."
+      "MacKinnon, J., Phillipps, K., & van Balen, B. (2010). Burung-Burung di Sumatera, Jawa, Bali, dan Kalimantan. Burung Indonesia.",
+      "BirdLife International / IUCN Red List – Alcedo meninting."
     ],
-    "info_musim": "Menetap sepanjang tahun di aliran air perbukitan yang teduh.",
+    "info_musim": "Burung menetap (residen) sepanjang tahun di aliran air perbukitan Menoreh.",
     "lokasi_tanam": [
       {
         "kode_label": "BRG-001",
@@ -569,22 +888,23 @@
     "padukuhan": "Tegalsari",
     "nama_lokal": "Sikatan Cacing",
     "nama_lain": ["Tledekan Gunung", "Hill Blue Flycatcher"],
-    "nama_ilmiah": "Cyornis banyumas Horsfield, 1821",
+    "nama_ilmiah": "Cyornis banyumas (Horsfield, 1821)",
     "famili": "Muscicapidae",
     "kategori": "Burung",
-    "foto_utama": "/images/gelora/menoreh.jpg",
-    "galeri": ["/images/gelora/menoreh.jpg"],
-    "manfaat_utama": "Burung pemakan serangga bersuara merdu dengan bulu punggung biru lembut dan dada jingga hangat khas perbukitan Menoreh.",
-    "deskripsi": "Burung kicau hutan perbukitan berukuran ± 15 cm yang anggun: jantan memiliki tubuh bagian atas biru tua dengan dahi biru muda dan tenggorokan hingga dada jingga, sedangkan betina berwarna cokelat zaitun lembut. Bersama Raja-Udang Meninting, burung ini menjadi ikon edukasi pelestarian satwa liar di Padukuhan Tegalsari.",
-    "bagian_dimanfaatkan": ["Ciri: Punggung biru & dada jingga halus", "Peran: Pengendali alami serangga kebun"],
-    "manfaat": "Berperan ekologis sangat penting dalam mengendalikan populasi ulat dan serangga hama secara alami di kebun campuran dan hutan rakyat warga.",
-    "cara_pengolahan": "Tips pengamatan: Dengarkan alunan siulannya yang jernih di dahan tengah pepohonan rimbun dan rumpun bambu pada pagi hari yang sejuk.",
-    "peringatan": "Sangat rentan terhadap perburuan — warga Tegalsari dan Girimulyo melarang keras segala bentuk penangkapan burung liar maupun pemutaran suara pikat berlebihan.",
+    "foto_utama": "/images/spesies/sikatan-cacing.jpg",
+    "galeri": ["/images/spesies/sikatan-cacing.jpg"],
+    "kredit_foto": "Wikimedia Commons (HILL-BLUE-FLYCATCHER-DOSDEWA.jpg)",
+    "manfaat_utama": "Burung pemakan serangga perbukitan (± 15 cm) dengan bulu biru-jingga mencolok pada jantan dan berperan mengendalikan hama kebun.",
+    "deskripsi": "Burung pengicau berukuran sekitar 15 cm yang menunjukkan perbedaan warna bulu antara jantan dan betina (dimorfisme seksual). Jantan berpunggung biru tua dengan dahi biru cerah dan dada jingga hangat hingga perut keputihan; betina berwarna cokelat zaitun lembut di punggung dengan dada jingga pucat.",
+    "bagian_dimanfaatkan": ["Ukuran: ± 15 cm · Pakan: Serangga kecil & larva kebun", "Status IUCN: Least Concern (LC) · Rentan perburuan lokal"],
+    "manfaat": "Membantu menekan populasi ulat, kumbang kecil, dan serangga pengganggu tanaman secara alami di kebun campuran dan hutan rakyat warga Tegalsari.",
+    "cara_pengolahan": "Pengamatan lapangan: paling mudah dideteksi lewat suara kicauannya yang jernih naik-turun di tajuk tengah pohon dan rumpun bambu pada pagi hari (05.45 – 08.30 WIB).",
+    "peringatan": "Di banyak tempat populasi burung ini menurun drastis akibat perburuan untuk sangkar. Warga Tegalsari dan kawasan Girimulyo melarang keras penangkapan burung liar.",
     "sumber_rujukan": [
-      "Burung Indonesia – Panduan Lapangan Burung-Burung di Jawa & Bali.",
-      "Program Konservasi Desa Ramah Burung Kawasan Menoreh, Girimulyo."
+      "MacKinnon, J., Phillipps, K., & van Balen, B. (2010). Burung-Burung di Sumatera, Jawa, Bali, dan Kalimantan. Burung Indonesia.",
+      "BirdLife International / IUCN Red List – Cyornis banyumas."
     ],
-    "info_musim": "Aktif berkicau terutama pagi hari pukul 05.45 – 08.30 WIB.",
+    "info_musim": "Menetap sepanjang tahun di hutan perbukitan dan kebun rimbun (200–1.500 mdpl).",
     "lokasi_tanam": [
       {
         "kode_label": "BRG-002",
@@ -603,28 +923,30 @@
     "slug": "cekakak-sungai",
     "padukuhan": "Tegalsari",
     "nama_lokal": "Cekakak Sungai",
-    "nama_lain": ["Tengkek Putih-Biru", "Collared Kingfisher"],
-    "nama_ilmiah": "Todiramphus chloris Boddaert, 1783",
+    "nama_lain": ["Tengkek Biru-Putih", "Collared Kingfisher"],
+    "nama_ilmiah": "Todiramphus chloris (Boddaert, 1783)",
     "famili": "Alcedinidae",
     "kategori": "Burung",
-    "foto_utama": "/images/gelora/sawah-bukit-menoreh.jpg",
-    "galeri": ["/images/gelora/sawah-bukit-menoreh.jpg"],
-    "manfaat_utama": "Burung berukuran sedang berbulu biru-toska cerah dengan kerah leher putih bersih yang mudah diamati di tepi ladang dan bukit.",
-    "deskripsi": "Berukuran sekitar 24 cm dengan paruh kokoh, mahkota dan sayap biru kehijauan (toska) terang yang kontras dengan leher serta perut putih bersih. Suaranya yang nyaring ('kek-kek-kek-kek') sering menyambut pagi di lereng Tegalsari.",
-    "bagian_dimanfaatkan": ["Ciri: Sayap biru toska & kerah putih", "Habitat: Kebun terbuka, tepi sawah, & pepohonan"],
-    "manfaat": "Membantu keseimbangan rantai makanan kebun sebagai pemangsa belalang besar, kumbang, dan serangga ladang.",
-    "cara_pengolahan": "Tips pengamatan: Mudah dijumpai bertengger diam di pucuk dahan kering atau pohon kelapa sambil mengawasi mangsa di bawahnya.",
-    "peringatan": "Jaga jarak pengamatan minimal 15–20 meter menggunakan binokular agar burung tetap tenang mencari makan.",
+    "foto_utama": "/images/spesies/cekakak-sungai.jpg",
+    "galeri": ["/images/spesies/cekakak-sungai.jpg"],
+    "kredit_foto": "Wikimedia Commons (Todiramphus_chloris_2_-_Laem_Phak_Bia.jpg)",
+    "manfaat_utama": "Burung berukuran sedang (± 24 cm) bersayap biru kehijauan dan berkerah putih bersih yang membantu memangsa belalang dan kumbang ladang.",
+    "deskripsi": "Berukuran cukup besar untuk kelompok cekakak (± 24 cm) dengan paruh hitam tebal agak pucat di bagian bawah. Mahkota, punggung, dan sayap berwarna biru kehijauan (toska) cerah yang kontras dengan kalung leher dan tubuh bagian bawah putih bersih.",
+    "bagian_dimanfaatkan": ["Ukuran: ± 24 cm · Pakan: Belalang, kadal kecil, & serangga besar", "Status IUCN: Least Concern (LC)"],
+    "manfaat": "Menjaga keseimbangan rantai makanan di kebun terbuka dan tepi ladang sebagai predator alami serangga besar dan reptil kecil.",
+    "cara_pengolahan": "Pengamatan lapangan: mudah dikenali dari suaranya yang keras berulang ('kek-kek-kek-kek') saat bertengger di dahan kering tinggi, tiang, atau pelepah kelapa sambil mengawasi mangsa di tanah.",
+    "peringatan": "Amati dari jarak 15–20 meter menggunakan binokular agar burung tidak terganggu.",
     "sumber_rujukan": [
-      "Burung Indonesia – Panduan Lapangan Burung-Burung di Jawa & Bali."
+      "MacKinnon, J., Phillipps, K., & van Balen, B. (2010). Burung-Burung di Sumatera, Jawa, Bali, dan Kalimantan. Burung Indonesia.",
+      "BirdLife International / IUCN Red List – Todiramphus chloris."
     ],
-    "info_musim": "Teramati sepanjang tahun di perbukitan Purwosari.",
+    "info_musim": "Menetap dan mudah diamati sepanjang tahun di lahan terbuka hingga perbukitan.",
     "lokasi_tanam": [
       {
         "kode_label": "BRG-003",
         "area_slug": "jalur-birdwatching",
         "zona_kode": "bab-burung",
-        "nama_area": "Tepi Ladang & Pohon Tinggi Tegalsari",
+        "nama_area": "Tepi Ladang & Pepohonan Tinggi Tegalsari",
         "posisi_x": 40,
         "posisi_y": 30,
         "jumlah": 1,
@@ -636,23 +958,25 @@
   {
     "slug": "burung-madu-sriganti",
     "padukuhan": "Tegalsari",
-    "nama_lokal": "Burung Madu Sriganti",
+    "nama_lokal": "Burung-Madu Sriganti",
     "nama_lain": ["Sogok Ontong (Jawa)", "Olive-backed Sunbird"],
-    "nama_ilmiah": "Cinnyris jugularis Linnaeus, 1766",
+    "nama_ilmiah": "Cinnyris jugularis (Linnaeus, 1766)",
     "famili": "Nectariniidae",
     "kategori": "Burung",
-    "foto_utama": "/images/gelora/crop-lembah-hijau.jpg",
-    "galeri": ["/images/gelora/crop-lembah-hijau.jpg"],
-    "manfaat_utama": "Burung mungil lincah berperut kuning cerah yang berperan penting sebagai penyerbuk bunga pekarangan dan kebun TOGA.",
-    "deskripsi": "Burung pemakan nektar berukuran mungil (± 11 cm) berparuh ramping melengkung. Burung jantan memiliki dada hitam-biru metalik berkilau dengan perut kuning cerah, sedangkan betina berwarna kuning-zaitun.",
-    "bagian_dimanfaatkan": ["Ciri: Paruh melengkung & perut kuning", "Peran: Penyerbuk alami bunga pekarangan"],
-    "manfaat": "Sahabat utama petani dan pekarangan warga karena membantu penyerbukan berbagai tanaman berbunga serta memangsa laba-laba kecil.",
-    "cara_pengolahan": "Tips pengamatan: Sering menghampiri tanaman berbunga di halaman rumah warga dan kebun TOGA pada pukul 06.30 – 10.00 WIB.",
-    "peringatan": "Jangan mengganggu sarang gantungnya yang berbentuk kantung lonjong di dahan rendah dekat pekarangan.",
+    "foto_utama": "/images/spesies/burung-madu-sriganti.jpg",
+    "galeri": ["/images/spesies/burung-madu-sriganti.jpg"],
+    "kredit_foto": "Wikimedia Commons (Olive-backed_Sunbird_male.jpg)",
+    "manfaat_utama": "Burung kecil pemakan nektar (± 11 cm) yang berperan aktif membantu penyerbukan bunga di pekarangan dan kebun warga.",
+    "deskripsi": "Burung berukuran sangat kecil (± 11 cm) dengan paruh ramping melengkung ke bawah untuk mengisap nektar. Tubuh bagian atas cokelat zaitun dan perut kuning cerah; burung jantan dewasa memiliki bercak hitam biru metalik mengilap dari dagu hingga dada.",
+    "bagian_dimanfaatkan": ["Ukuran: ± 11 cm · Pakan: Nektar bunga & laba-laba kecil", "Peran: Penyerbuk alami (ornitofili) · IUCN: LC"],
+    "manfaat": "Berperan langsung membantu penyerbukan berbagai tumbuhan berbunga (termasuk tanaman buah dan bunga pekarangan warga) sambil memangsa serangga kecil di sekitar kuncup bunga.",
+    "cara_pengolahan": "Pengamatan lapangan: sering mengunjungi pohon pisang berbunga, kembang sepatu, atau tanaman TOGA berbunga di halaman warga mulai pukul 06.30 hingga 10.00 WIB.",
+    "peringatan": "Sarangnya berbentuk kantung lonjong menggantung di ujung ranting rendah dan mudah terlihat; jangan disentuh atau dipotret memakai lampu kilat (flash).",
     "sumber_rujukan": [
-      "Burung Indonesia – Panduan Lapangan Burung-Burung di Jawa & Bali."
+      "MacKinnon, J., Phillipps, K., & van Balen, B. (2010). Burung-Burung di Sumatera, Jawa, Bali, dan Kalimantan. Burung Indonesia.",
+      "BirdLife International / IUCN Red List – Cinnyris jugularis."
     ],
-    "info_musim": "Aktif sepanjang tahun di sekitar pekarangan berbunga.",
+    "info_musim": "Aktif sepanjang tahun di pekarangan rumah dan kebun berbunga.",
     "lokasi_tanam": [
       {
         "kode_label": "BRG-004",
@@ -672,21 +996,23 @@
     "padukuhan": "Tegalsari",
     "nama_lokal": "Kucica Kampung",
     "nama_lain": ["Kacer Jawa", "Oriental Magpie-Robin"],
-    "nama_ilmiah": "Copsychus saularis Linnaeus, 1758",
+    "nama_ilmiah": "Copsychus saularis (Linnaeus, 1758)",
     "famili": "Muscicapidae",
     "kategori": "Burung",
-    "foto_utama": "/images/gelora/crop-kanopi-hutan.jpg",
-    "galeri": ["/images/gelora/crop-kanopi-hutan.jpg"],
-    "manfaat_utama": "Burung berkicau hitam-putih gagah yang lestari berkat kesadaran warga melindungi satwa liar di perbukitan Girimulyo.",
-    "deskripsi": "Burung berukuran ± 20 cm dengan kombinasi bulu hitam mengilap dan garis sayap serta perut putih tegas, sering mengangkat ekornya saat bernyanyi merdu di pagi hari.",
-    "bagian_dimanfaatkan": ["Ciri: Bulu hitam-putih kontras", "Habitat: Kebun rakyat & tepi hutan desa"],
-    "manfaat": "Pemangsa serangga kebun yang efektif sekaligus simbol keberhasilan pelestarian burung kicau di alam bebas Pegunungan Menoreh.",
-    "cara_pengolahan": "Tips pengamatan: Amati di sekitar kebun pepohonan teduh saat fajar ketika burung jantan bernyanyi menandai wilayahnya.",
-    "peringatan": "Mari nikmati merdunya kicauan Kucica Kampung langsung di pohon bebas, bukan di dalam sangkar.",
+    "foto_utama": "/images/spesies/kucica-kampung.jpg",
+    "galeri": ["/images/spesies/kucica-kampung.jpg"],
+    "kredit_foto": "Wikimedia Commons (Oriental_magpie-robin_male.jpg)",
+    "manfaat_utama": "Burung pemakan serangga berukuran ± 20 cm berbulu hitam-putih tegas dengan kicauan nyaring di pagi hari.",
+    "deskripsi": "Burung berukuran sekitar 20 cm berekor panjang yang sering ditegakkan ke atas saat bertengger atau mencari makan di tanah. Jantan berbulu hitam mengilap di kepala, punggung, dan dada dengan garis putih lebar di sayap serta perut putih; betina memiliki warna abu-abu gelap menggantikan warna hitam.",
+    "bagian_dimanfaatkan": ["Ukuran: ± 20 cm · Pakan: Serangga tanah, jangkrik, & cacing", "Status IUCN: Least Concern (LC)"],
+    "manfaat": "Membantu mengendalikan populasi serangga tanah di kebun dan halaman warga, serta menjadi bukti terjaganya kesepakatan desa ramah burung di kawasan Girimulyo.",
+    "cara_pengolahan": "Pengamatan lapangan: mudah dijumpai di dahan rendah kebun rakyat dan tepi pemukiman pada fajar hingga pukul 08.00 WIB saat burung jantan bernyanyi menandai teritori.",
+    "peringatan": "Dilarang menangkap atau memikat burung liar; nikmati suaranya langsung di alam terbuka.",
     "sumber_rujukan": [
-      "Burung Indonesia & Komunitas Pelestari Burung Menoreh Girimulyo."
+      "MacKinnon, J., Phillipps, K., & van Balen, B. (2010). Burung-Burung di Sumatera, Jawa, Bali, dan Kalimantan. Burung Indonesia.",
+      "BirdLife International / IUCN Red List – Copsychus saularis."
     ],
-    "info_musim": "Menetap dan aktif berkicau sepanjang tahun.",
+    "info_musim": "Menetap sepanjang tahun di kebun campuran dan sekitar permukiman desa.",
     "lokasi_tanam": [
       {
         "kode_label": "BRG-005",
@@ -698,6 +1024,43 @@
         "jumlah": 1,
         "aktif": true,
         "catatan": "Bab 3 Buku Saku Tegalsari (Burung)"
+      }
+    ]
+  },
+  {
+    "slug": "elang-ular-bido",
+    "padukuhan": "Tegalsari",
+    "nama_lokal": "Elang-Ular Bido",
+    "nama_lain": ["Elang Bido", "Crested Serpent Eagle"],
+    "nama_ilmiah": "Spilornis cheela (Latham, 1790)",
+    "famili": "Accipitridae",
+    "kategori": "Burung",
+    "foto_utama": "/images/spesies/elang-ular-bido.jpg",
+    "galeri": ["/images/spesies/elang-ular-bido.jpg"],
+    "kredit_foto": "Wikimedia Commons (Spilornis_cheela_Bandipur.jpg)",
+    "manfaat_utama": "Burung pemangsa puncak (raptor) penghuni Perbukitan Menoreh yang dilindungi undang-undang dan menjaga keseimbangan ekosistem.",
+    "deskripsi": "Elang berukuran sedang hingga besar (panjang 50–70 cm) berwarna cokelat gelap dengan jambul pendek hitam-putih di tengkuk dan kulit wajah (sere) kuning cerah. Saat terbang melayang tinggi di atas lembah, tampak jelas pita lebar berwarna putih pada bagian bawah sayap dan ekornya.",
+    "bagian_dimanfaatkan": ["Ukuran: 50–70 cm · Pakan: Ular, kadal, & katak", "Status Hukum: Dilindungi UU (Permen LHK P.106/2018)"],
+    "manfaat": "Sebagai predator tingkat atas di rantai makanan perbukitan Menoreh, kehadiran elang-ular bido mengendalikan populasi ular serta reptil kebun dan menandakan tutupan hutan perbukitan masih menopang satwa pemangsa.",
+    "cara_pengolahan": "Pengamatan lapangan: sering terlihat terbang melingkar memanfaatkan arus udara hangat (thermal) di atas punggungan bukit sekitar pukul 08.30 – 11.00 WIB sambil mengeluarkan teriakan melengking khas ('kwi-kwi-kwii-yuu').",
+    "peringatan": "Satwa dilindungi negara berdasarkan Permen LHK No. P.106/MENLHK/SETJEN/KUM.1/12/2018. Dilarang keras memburu, menangkap, memelihara, atau mengganggu sarangnya.",
+    "sumber_rujukan": [
+      "Peraturan Menteri LHK No. P.106/MENLHK/SETJEN/KUM.1/12/2018 tentang Jenis Tumbuhan dan Satwa yang Dilindungi.",
+      "MacKinnon, J., Phillipps, K., & van Balen, B. (2010). Burung-Burung di Sumatera, Jawa, Bali, dan Kalimantan. Burung Indonesia.",
+      "BirdLife International / IUCN Red List – Spilornis cheela."
+    ],
+    "info_musim": "Menetap sepanjang tahun di gugusan Perbukitan Menoreh, Girimulyo.",
+    "lokasi_tanam": [
+      {
+        "kode_label": "BRG-006",
+        "area_slug": "jalur-birdwatching",
+        "zona_kode": "bab-burung",
+        "nama_area": "Langit & Punggungan Perbukitan Menoreh Tegalsari",
+        "posisi_x": 25,
+        "posisi_y": 15,
+        "jumlah": 1,
+        "aktif": true,
+        "catatan": "Bab 3 Buku Saku Tegalsari (Burung Dilindungi)"
       }
     ]
   }

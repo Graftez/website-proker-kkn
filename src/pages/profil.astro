@@ -7,50 +7,42 @@ import petaPurwosari from '../data/peta_purwosari.json';
 
 const sejarahParagraf = String(profil.sejarah || '').split('\n\n').filter(Boolean);
 const duaDukuh = profil.profil_dua_dukuh || [];
+const semuaPadukuhan = profil.profil_13_padukuhan || [];
+const kartuRingkas = profil.info_ringkas_kartu || [];
+const kantor = petaPurwosari.kantor_kalurahan || {
+  nama: 'Balai Desa Purwosari',
+  link_gmaps: pengaturan.link_maps
+};
 ---
 
-<BaseLayout title="Profil Wilayah Tegalsari & Sabrang Kidul" description={`Sejarah, letak geografis, batas 13 padukuhan Kalurahan Purwosari, dan potensi ${pengaturan.nama_situs}.`}>
+<BaseLayout title="Profil Kalurahan Purwosari & 13 Padukuhan" description="Profil resmi Kalurahan Purwosari (sejarah 1 Januari 1947, visi Purwosari Berseri, data 13 padukuhan, serta fokus Padukuhan Tegalsari dan Sabrang Kidul).">
   <PageHeader
-    badge={`Profil Wilayah · ${profil.padukuhan}`}
-    title={pengaturan.nama_situs}
-    subtitle="Sinergi potensi biodiversitas, wisata panorama tebing Menoreh, serta budaya masyarakat di Kalurahan Purwosari, Kapanewon Girimulyo, Kulon Progo."
+    badge="Kalurahan Purwosari · Kapanewon Girimulyo, Kulon Progo"
+    title="Profil Wilayah"
+    subtitle="Gambaran umum Kalurahan Purwosari berdasarkan arsip purwosari-kulonprogo.desa.id, beserta profil rinci Padukuhan Tegalsari, Sabrang Kidul, dan seluruh 13 padukuhan."
     bgImage="/images/gelora/menoreh.jpg"
     variant="sky"
   />
 
   <div class="max-w-5xl mx-auto px-4 sm:px-6 -mt-6 relative z-20 pb-14 space-y-10">
-    <!-- Data Singkat Wilayah dalam Kartu Kaca -->
+    <!-- Data Singkat Kalurahan -->
     <section class="grid grid-cols-2 sm:grid-cols-5 gap-3.5 reveal">
-      <div class="glass-card p-4 rounded-2xl text-center">
-        <div class="text-xs font-bold text-slate-500">Cakupan Wilayah</div>
-        <div class="font-heading font-extrabold text-sm sm:text-base text-primary mt-1">{profil.data_wilayah.luas_wilayah}</div>
-      </div>
-      <div class="glass-card p-4 rounded-2xl text-center">
-        <div class="text-xs font-bold text-slate-500">Estimasi KK</div>
-        <div class="font-heading font-extrabold text-lg text-primary mt-1">± {profil.data_wilayah.jumlah_kk} KK</div>
-      </div>
-      <div class="glass-card p-4 rounded-2xl text-center">
-        <div class="text-xs font-bold text-slate-500">Penduduk</div>
-        <div class="font-heading font-extrabold text-lg text-primary mt-1">± {profil.data_wilayah.jumlah_penduduk} Jiwa</div>
-      </div>
-      <div class="glass-card p-4 rounded-2xl text-center">
-        <div class="text-xs font-bold text-slate-500">Rukun Tetangga</div>
-        <div class="font-heading font-extrabold text-lg text-primary mt-1">{profil.data_wilayah.jumlah_rt} RT</div>
-      </div>
-      <div class="col-span-2 sm:col-span-1 glass-card p-4 rounded-2xl text-center">
-        <div class="text-xs font-bold text-slate-500">Ketinggian</div>
-        <div class="font-heading font-extrabold text-lg text-gelora-moss mt-1">{profil.data_wilayah.ketinggian}</div>
-      </div>
+      {kartuRingkas.map((k, idx) => (
+        <div class={`glass-card p-4 rounded-2xl text-center ${idx === 4 ? 'col-span-2 sm:col-span-1' : ''}`}>
+          <div class="text-xs font-bold text-slate-500">{k.label}</div>
+          <div class="font-heading font-extrabold text-base sm:text-lg text-primary mt-1">{k.nilai}</div>
+        </div>
+      ))}
     </section>
 
-    <!-- Sorotan Khusus 2 Padukuhan yang Diangkat -->
+    <!-- Fokus 2 Padukuhan -->
     {duaDukuh.length > 0 && (
       <section class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
         {duaDukuh.map((d, idx) => (
           <div class="editorial-card rounded-[28px] p-6 sm:p-7 flex flex-col justify-between space-y-4">
             <div class="space-y-2.5">
               <span class={`inline-block px-3 py-1 rounded-full text-xs font-extrabold text-white ${idx === 0 ? 'bg-primary' : 'bg-gelora-maroon'}`}>
-                ★ Fokus Wilayah #{idx + 1}
+                ★ Wilayah Fokus #{idx + 1}
               </span>
               <h2 class="swash-section text-2xl sm:text-3xl text-slate-900">{d.nama}</h2>
               <div class="text-xs font-bold text-primary-dark bg-primary-soft/80 px-3 py-1.5 rounded-xl">
@@ -61,7 +53,7 @@ const duaDukuh = profil.profil_dua_dukuh || [];
             <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 text-xs">
               <span class="font-mono text-slate-500">📍 {d.koordinat_teks}</span>
               <a href={d.link_gmaps} target="_blank" rel="noopener noreferrer" class="font-extrabold text-primary hover:text-gelora-maroon">
-                Buka di Google Maps ↗
+                Buka Google Maps ↗
               </a>
             </div>
           </div>
@@ -69,23 +61,26 @@ const duaDukuh = profil.profil_dua_dukuh || [];
       </section>
     )}
 
-    <!-- Sejarah & Latar Belakang + Emblem Glass Orb -->
+    <!-- Sejarah Kalurahan Purwosari -->
     <section class="editorial-card rounded-[30px] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center reveal">
       <div class="lg:col-span-8 space-y-4">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-gelora-maroon">✦ Desa Wisata Purwosari (“Alam, Budaya, Mempesona”)</span>
-        <h2 class="swash-section text-3xl text-primary-dark">Mengenal Kawasan &amp; Pengembangan</h2>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-gelora-maroon">✦ Sumber: purwosari-kulonprogo.desa.id</span>
+        <h2 class="swash-section text-3xl text-primary-dark">Sejarah Singkat Kalurahan Purwosari</h2>
         <div class="space-y-4 text-slate-700 leading-relaxed">
           {sejarahParagraf.map((p) => <p>{p}</p>)}
         </div>
       </div>
       <div class="lg:col-span-4 flex flex-col items-center text-center space-y-3 p-6 rounded-3xl bg-gradient-to-b from-sky-50 to-emerald-50/60 border border-white shadow-inner">
         <div class="w-28 h-28 rounded-full glass-orb p-3.5 flex items-center justify-center">
-          <img src="/images/gelora/logo-gelora-transparan.png" alt="Emblem Gelora Girimulyo" class="w-full h-full object-contain" decoding="async" />
+          <img src="/images/gelora/logo-gelora-transparan.png" alt="Logo KKN Gelora Girimulyo" class="w-full h-full object-contain" decoding="async" />
         </div>
-        <div class="font-heading font-extrabold text-sm text-primary-dark">Kolaborasi Masyarakat &amp; KKN-PPM UGM</div>
+        <div class="font-heading font-extrabold text-sm text-primary-dark">Arsip Resmi Kalurahan</div>
         <p class="text-xs text-slate-600 leading-relaxed">
-          Mendukung pendokumentasian Buku Saku Biodiversitas Tegalsari dan promosi wisata Sabrang Kidul menuju cakupan penuh 13 padukuhan Kalurahan Purwosari.
+          Data sejarah, pemerintahan, dan potensi tiap padukuhan dihimpun dari website resmi Kalurahan Purwosari dan Guidebook Desa Wisata Purwosari.
         </p>
+        <a href="https://purwosari-kulonprogo.desa.id" target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold text-primary hover:underline">
+          purwosari-kulonprogo.desa.id ↗
+        </a>
       </div>
     </section>
 
@@ -97,8 +92,8 @@ const duaDukuh = profil.profil_dua_dukuh || [];
 
         <div class="relative z-10 space-y-6 text-white">
           <div>
-            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-200">✦ Cita-Cita Bersama</span>
-            <h2 class="swash-section text-3xl text-white mt-1">Visi &amp; Misi Pengembangan</h2>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-200">✦ Arah Pengembangan Kalurahan</span>
+            <h2 class="swash-section text-3xl text-white mt-1">Visi Kalurahan &amp; Tujuan Website</h2>
             <p class="mt-4 text-base sm:text-lg font-semibold text-slate-900 glass-card p-5 rounded-2xl">
               “{profil.visi}”
             </p>
@@ -119,36 +114,48 @@ const duaDukuh = profil.profil_dua_dukuh || [];
       </section>
     )}
 
-    <!-- Potensi Wilayah -->
-    <section class="space-y-5 reveal">
-      <div>
-        <span class="text-xs font-extrabold uppercase tracking-wider text-primary">✦ Kekayaan Lokal</span>
-        <h2 class="swash-section text-3xl text-slate-900 mt-1">Potensi Alam, Buku Saku, &amp; Budaya</h2>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {(profil.potensi || []).map((pot) => (
-          <div class="editorial-card rounded-3xl p-6">
-            <span class="inline-block px-3 py-1 rounded-full bg-primary-soft text-primary-dark text-xs font-extrabold">
-              {pot.kategori}
-            </span>
-            <h3 class="font-heading font-extrabold text-lg text-slate-900 mt-2.5">{pot.judul}</h3>
-            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">{pot.deskripsi}</p>
-          </div>
-        ))}
-      </div>
-    </section>
+    <!-- PROFIL LENGKAP SELURUH 13 PADUKUHAN DI KALURAHAN PURWOSARI -->
+    {semuaPadukuhan.length > 0 && (
+      <section class="space-y-5 reveal">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-primary">✦ Pembagian Wilayah Administratif</span>
+          <h2 class="swash-section text-3xl text-slate-900 mt-1">Profil 13 Padukuhan di Kalurahan Purwosari</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Ringkasan profil setiap padukuhan berdasarkan catatan resmi website Kalurahan Purwosari dan Guidebook Desa Wisata.
+          </p>
+        </div>
 
-    <!-- PETA VEKTOR MURNI (0 KB IFRAME, SUPER RINGAN 120 FPS!) BATAS AKTUAL 13 PADUKUHAN KALURAHAN PURWOSARI -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {semuaPadukuhan.map((pk, idx) => (
+            <div class={`editorial-card rounded-2xl p-5 space-y-1.5 ${idx < 2 ? 'border-2 border-emerald-700/30' : ''}`}>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-heading font-extrabold text-base text-slate-900">
+                  {idx + 1}. Padukuhan {pk.nama}
+                </h3>
+                <span class={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                  idx < 2 ? 'bg-primary text-white' : idx === 2 ? 'bg-amber-100 text-amber-950' : 'bg-stone-100 text-slate-600'
+                }`}>
+                  {pk.status}
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{pk.keterangan}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Letak Geografis, Titik Balai Desa Purwosari, & Peta Vektor Ringan 13 Padukuhan -->
     <section class="editorial-card rounded-[30px] p-6 sm:p-8 space-y-5 reveal">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-gelora-maroon">✦ Peta Vektor Ringan (Tanpa Beban Iframe)</span>
-          <h2 class="swash-section text-3xl text-slate-900 mt-0.5">Batas Aktual 13 Padukuhan Purwosari</h2>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-gelora-maroon">✦ Titik Lokasi: Balai Desa Purwosari (Patihombo)</span>
+          <h2 class="swash-section text-3xl text-slate-900 mt-0.5">Letak Geografis &amp; Peta Batas</h2>
         </div>
         <div class="flex flex-wrap gap-2">
-          <a href="/peta" class="btn-primary text-xs !py-2">🗺️ Buka Peta Interaktif Penuh</a>
-          <a href={pengaturan.link_maps} target="_blank" rel="noopener noreferrer" class="btn-outline text-xs !py-2">
-            GMaps Purwosari ↗
+          <a href="/peta" class="btn-primary text-xs !py-2">🗺️ Buka Peta Interaktif</a>
+          <a href={kantor.link_gmaps} target="_blank" rel="noopener noreferrer" class="btn-outline text-xs !py-2">
+            🏛️ Google Maps Balai Desa ↗
           </a>
         </div>
       </div>
@@ -164,12 +171,11 @@ const duaDukuh = profil.profil_dua_dukuh || [];
         </div>
       )}
 
-      <!-- Peta Vektor SVG 13 Padukuhan Kalurahan Purwosari (0 ms GPU Cost!) -->
       <div class="rounded-3xl bg-gradient-to-br from-sky-50 via-emerald-50/50 to-stone-50 border border-emerald-100 p-4 sm:p-6 space-y-3">
         <svg
           viewBox={petaPurwosari.svg_viewbox}
           role="img"
-          aria-label="Peta Batas Aktual 13 Padukuhan di Kalurahan Purwosari, Girimulyo"
+          aria-label="Peta Batas Aktual 13 Padukuhan Kalurahan Purwosari"
           class="w-full h-auto max-h-[380px]"
         >
           {petaPurwosari.padukuhan.map((p) => (
@@ -177,7 +183,7 @@ const duaDukuh = profil.profil_dua_dukuh || [];
               <path
                 d={p.svg_path}
                 fill={p.slug === 'tegalsari' ? '#215746' : p.slug === 'sabrang-kidul' ? '#8C1C38' : '#E2EFE9'}
-                fill-opacity={p.fokus_utama ? '0.86' : '0.85'}
+                fill-opacity="0.86"
                 stroke={p.fokus_utama ? '#FFFFFF' : '#767551'}
                 stroke-width={p.fokus_utama ? '2.2' : '1.3'}
                 class="hover:opacity-95 transition-opacity cursor-pointer"
@@ -186,13 +192,7 @@ const duaDukuh = profil.profil_dua_dukuh || [];
               </path>
             </a>
           ))}
-          <path
-            d={petaPurwosari.batas_kalurahan_svg}
-            fill="none"
-            stroke="#0891B2"
-            stroke-width="2.4"
-            pointer-events="none"
-          />
+          <path d={petaPurwosari.batas_kalurahan_svg} fill="none" stroke="#0891B2" stroke-width="2.4" pointer-events="none" />
           {petaPurwosari.padukuhan.map((p) => (
             <text
               x={p.svg_label.x}
@@ -212,24 +212,24 @@ const duaDukuh = profil.profil_dua_dukuh || [];
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 pt-2 border-t border-emerald-200/60">
           <div class="flex flex-wrap items-center gap-3">
             <span class="inline-flex items-center gap-1.5 font-bold text-slate-800">
-              <span class="w-3 h-3 rounded bg-[#215746] inline-block"></span> Tegalsari (Fokus 1)
+              <span class="w-3 h-3 rounded bg-[#215746] inline-block"></span> Tegalsari
             </span>
             <span class="inline-flex items-center gap-1.5 font-bold text-slate-800">
-              <span class="w-3 h-3 rounded bg-[#8C1C38] inline-block"></span> Sabrang Kidul (Fokus 2)
+              <span class="w-3 h-3 rounded bg-[#8C1C38] inline-block"></span> Sabrang Kidul
             </span>
             <span class="inline-flex items-center gap-1.5">
               <span class="w-3 h-3 rounded bg-[#E2EFE9] border border-[#767551] inline-block"></span> 11 Padukuhan Lain se-Purwosari
             </span>
           </div>
-          <a href="/peta" class="font-extrabold text-primary hover:underline">Interaksi Penuh &amp; Satelit →</a>
+          <a href="/peta" class="font-extrabold text-primary hover:underline">Lihat Peta &amp; 7 Titik Homestay →</a>
         </div>
       </div>
     </section>
 
-    <!-- Pengurus & Kolaborasi -->
+    <!-- Pemerintahan & Kontak Kalurahan -->
     {profil.pengurus?.length > 0 && (
       <section class="editorial-card rounded-[30px] p-6 sm:p-8 space-y-5 reveal">
-        <h2 class="swash-section text-3xl text-slate-900">Kelembagaan &amp; Pengelola Wilayah</h2>
+        <h2 class="swash-section text-3xl text-slate-900">Pemerintahan &amp; Kontak Kalurahan</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {profil.pengurus.map((org) => (
             <div class="p-4 rounded-2xl bg-stone-50/90 border border-stone-200/80">

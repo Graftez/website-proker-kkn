@@ -1,6 +1,6 @@
 {
   "nama_situs": "Tegalsari & Sabrang Kidul",
-  "subjudul_wilayah": "Desa Wisata Purwosari · Girimulyo, Kulon Progo",
+  "subjudul_wilayah": "Kalurahan Purwosari · Kapanewon Girimulyo, Kulon Progo",
   "lingkup_wilayah": "Padukuhan Tegalsari & Padukuhan Sabrang Kidul (Kalurahan Purwosari)",
   "daftar_padukuhan_aktif": ["Tegalsari", "Sabrang Kidul"],
   "daftar_seluruh_padukuhan": [
@@ -18,39 +18,42 @@
     "Penggung",
     "Nogosari"
   ],
-  "tagline": "Menyatukan Buku Saku Biodiversitas Padukuhan Tegalsari (TOGA, Anggrek, & Burung) serta Pesona Wisata Alam & Budaya Padukuhan Sabrang Kidul di Puncak Perbukitan Menoreh — Desa Wisata Purwosari (“Alam, Budaya, Mempesona”).",
-  "deskripsi_meta": "Website profil wilayah, Buku Saku Biodiversitas (TOGA, Anggrek, & Burung), wisata alam & budaya, pricelist paket wisata rujukan Jadesta Kemenparekraf, peta batas padukuhan, dan homestay warga Padukuhan Tegalsari & Sabrang Kidul, Kalurahan Purwosari, Girimulyo, Kulon Progo.",
+  "tagline": "Informasi wilayah, Buku Saku tanaman obat (TOGA), anggrek, dan burung liar di Padukuhan Tegalsari, serta potensi wisata dan homestay warga bersama Padukuhan Sabrang Kidul, Kalurahan Purwosari.",
+  "deskripsi_meta": "Website informasi Padukuhan Tegalsari dan Sabrang Kidul, Kalurahan Purwosari, Girimulyo, Kulon Progo: Buku Saku TOGA, Anggrek, dan Burung, daftar wisata, 7 homestay warga, serta peta batas 13 padukuhan.",
   "foto_hero": "/images/gelora/menoreh.jpg",
   "cta_utama_teks": "Buka Buku Saku Tegalsari",
   "cta_utama_link": "/tanaman",
-  "cta_kedua_teks": "Wisata & Pricelist",
+  "cta_kedua_teks": "Daftar Wisata",
   "cta_kedua_link": "/wisata",
-  "sambutan_judul": "Sinergi Dua Padukuhan di Puncak Menoreh: Tegalsari & Sabrang Kidul",
-  "sambutan_isi": "Berada di gugusan Perbukitan Menoreh, Kalurahan Purwosari, Kapanewon Girimulyo (300 Besar ADWI Kemenparekraf), website ini mewadahi potensi unggulan Padukuhan Tegalsari — melalui Buku Saku & Wisata Edukasi TOGA, Anggrek, serta Pengamatan Burung — bersama pesona wisata alam & budaya Padukuhan Sabrang Kidul. Sistem ini dirancang terbuka agar ke depannya siap diperluas ke seluruh 13 padukuhan di Kalurahan Purwosari.",
-  "alamat": "Padukuhan Tegalsari & Sabrang Kidul, Kalurahan Purwosari, Kapanewon Girimulyo, Kabupaten Kulon Progo, Daerah Istimewa Yogyakarta",
+  "sambutan_judul": "Padukuhan Tegalsari & Sabrang Kidul di Kalurahan Purwosari",
+  "sambutan_isi": "Tegalsari dan Sabrang Kidul adalah dua padukuhan yang bertetangga di sisi barat Kalurahan Purwosari, Kapanewon Girimulyo, Kulon Progo. Di Tegalsari, warga mengembangkan dokumentasi tanaman obat keluarga (TOGA), rumah hijau anggrek, pengamatan burung liar, serta deretan homestay warga. Sementara di Sabrang Kidul terdapat kawasan Goa Kidang Kencana, tebing pemandangan Ayunan Langit, kebun salak, dan Sanggar Seni Tirta Laras. Website ini disiapkan untuk dua padukuhan tersebut lebih dulu, dan bisa diperluas untuk seluruh 13 padukuhan di Kalurahan Purwosari.",
+  "alamat": "Balai Kalurahan Purwosari: Padukuhan Patihombo, Kalurahan Purwosari, Kapanewon Girimulyo, Kabupaten Kulon Progo, DIY 55674",
   "whatsapp_utama": "6281327963350",
-  "whatsapp_cadangan": "6281228405603",
-  "nama_kontak_utama": "Pokdarwis Desa Wisata Purwosari (Tegalsari & Sabrang Kidul)",
-  "email": "dewipurijogja@gmail.com",
+  "whatsapp_kalurahan": "6281325553142",
+  "nama_kontak_utama": "Pengelola Desa Wisata Purwosari (Dewi Puri)",
+  "email": "kalurahanpurwosari@gmail.com",
   "instagram": "https://www.instagram.com/geloragirimulyo/",
+  "instagram_kalurahan": "https://www.instagram.com/kalurahan_purwosari.kp/",
+  "website_desa": "https://purwosari-kulonprogo.desa.id",
   "facebook": "",
   "tiktok": "https://www.tiktok.com/@geloragirimulyo",
   "youtube": "",
   "link_jadesta": "https://jadesta.kemenpar.go.id/desa/purwosari",
-  "link_maps": "https://www.google.com/maps/place/Purwosari,+Girimulyo,+Kulon+Progo+Regency,+Special+Region+of+Yogyakarta/@-7.729756,110.1375168,8020m/data=!3m2!1e3!4b1!4m6!3m5!1s0x2e7af1f157fefff7:0xc075584b8892b4fc!8m2!3d-7.7291229!4d110.1581282!16s%2Fg%2F1211jkp7?entry=ttu",
+  "link_maps": "https://www.google.com/maps/place/Balai+Desa+Purwosari/@-7.7256461,110.1334946,2005m/data=!3m1!1e3!4m6!3m5!1s0x2e7af2019343fd71:0x8096e4d861278879!8m2!3d-7.7232337!4d110.1452569!16s%2Fg%2F11cn7x39bc?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "link_maps_purwosari_area": "https://www.google.com/maps/place/Purwosari,+Girimulyo,+Kulon+Progo+Regency,+Special+Region+of+Yogyakarta/@-7.729756,110.1375168,8020m/data=!3m2!1e3!4b1!4m6!3m5!1s0x2e7af1f157fefff7:0xc075584b8892b4fc!8m2!3d-7.7291229!4d110.1581282!16s%2Fg%2F1211jkp7?entry=ttu",
   "link_maps_sabrang_kidul": "https://www.google.com/maps/place/Sebrangkidul,+Purwosari,+Girimulyo,+Kulon+Progo+Regency,+Special+Region+of+Yogyakarta/@-7.7390956,110.1301815,1913m/data=!3m1!1e3!4m10!1m2!2m1!1ssabrang+kidul+purwosari!3m6!1s0x2e7aee1c7247b799:0xa6ed8bab0cc8b4f4!8m2!3d-7.7340754!4d110.1357922!15sChdzYWJyYW5nIGtpZHVsIHB1cndvc2FyaZIBFGFkbWluaXN0cmF0aXZlX2FyZWE14AEA!16s%2Fg%2F11ghndjbh3?entry=ttu",
   "link_maps_tegalsari": "https://www.google.com/maps/search/?api=1&query=-7.725275,110.134411",
   "koordinat_pusat": {
-    "lat": -7.729123,
-    "lng": 110.158128,
+    "lat": -7.7232337,
+    "lng": 110.1452569,
     "zoom": 14
   },
   "webgis": {
     "url": "https://tianova97-web.github.io/latihan-webgis-pohon/",
-    "judul": "Peta Interaktif & Batas Padukuhan Kalurahan Purwosari",
-    "penyusun": "Tim Pemetaan KKN-PPM UGM Gelora Girimulyo & Data Spasial BIG / Pemprov DIY",
-    "status": "Batas 13 Padukuhan Aktif · WebGIS Pohon Rekan dalam Pemutakhiran",
-    "deskripsi": "Peta ramah perangkat (hemat kuota & memori) yang menampilkan batas aktual 13 padukuhan di Kalurahan Purwosari — dengan sorotan khusus Padukuhan Tegalsari & Sabrang Kidul — serta tab integrasi WebGIS QGIS pemetaan pohon."
+    "judul": "Peta Wilayah, Titik Balai Kalurahan, & Batas 13 Padukuhan Purwosari",
+    "penyusun": "Tim KKN-PPM UGM Gelora Girimulyo · Sumber Spasial BIG & Pemprov DIY",
+    "status": "Batas 13 Padukuhan & 7 Titik Homestay Aktif",
+    "deskripsi": "Peta ringan Kalurahan Purwosari dengan titik Balai Desa Purwosari, batas aktual 13 padukuhan, lokasi 7 homestay warga, serta tab WebGIS pemetaan pohon."
   },
   "domain_qr": "",
   "tema_palet": "gelora-girimulyo",
@@ -63,10 +66,10 @@
     "text": "#1E293B"
   },
   "statistik": [
-    { "angka": 2, "satuan": " Dukuh", "label": "Fokus Awal (dari 13 Dukuh)" },
+    { "angka": 13, "satuan": " Dukuh", "label": "Se-Kalurahan Purwosari (2 Fokus Awal)" },
     { "angka": 3, "satuan": " Bab", "label": "Buku Saku (TOGA, Anggrek, Burung)" },
-    { "angka": 6, "satuan": "+", "label": "Wisata & Paket Jadesta" },
-    { "angka": 3, "satuan": "", "label": "Homestay Warga Resmi" }
+    { "angka": 7, "satuan": "", "label": "Homestay Warga Terpetakan" },
+    { "angka": 1947, "satuan": "", "label": "Tahun Berdiri Kalurahan (1 Jan)" }
   ],
   "pin_admin_demo": "tegalsari2026"
 }

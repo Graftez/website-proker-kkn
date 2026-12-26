@@ -321,7 +321,7 @@ const waUtamaUrl = waLink(
               rel="noopener noreferrer"
               class="inline-flex items-center gap-2 text-sm font-bold text-sky-200 hover:text-white underline"
             >
-              <span>Buka Lokasi di Google Maps →</span>
+              <span>🏛️ Google Maps Balai Desa Purwosari →</span>
             </a>
           </div>
 
@@ -333,7 +333,7 @@ const waUtamaUrl = waLink(
               <li><a href="/wisata" class="hover:text-white transition">Wisata &amp; Pricelist Paket (Jadesta)</a></li>
               <li><a href="/peta" class="hover:text-white transition">Peta Wilayah &amp; Batas 13 Padukuhan</a></li>
               <li><a href="/hasil-bumi" class="hover:text-white transition">Produk Lokal &amp; Kuliner Khas</a></li>
-              <li><a href="/homestay" class="hover:text-white transition">Homestay Warga (Arumdalu &amp; Mirisewu)</a></li>
+              <li><a href="/homestay" class="hover:text-white transition">Homestay Warga Tegalsari (7 Rumah)</a></li>
             </ul>
           </div>
 
@@ -344,6 +344,13 @@ const waUtamaUrl = waLink(
               <li><a href="/galeri" class="hover:text-white transition">Galeri Dokumentasi</a></li>
               <li><a href="/publikasi" class="hover:text-white transition">Buku Saku, Guidebook &amp; Flipbook</a></li>
               <li><a href="/program" class="hover:text-white transition">Arsip Program</a></li>
+              {pengaturan.website_desa && (
+                <li>
+                  <a href={pengaturan.website_desa} target="_blank" rel="noopener noreferrer" class="text-sky-200 hover:text-white transition font-semibold">
+                    Website Resmi Kalurahan Purwosari ↗
+                  </a>
+                </li>
+              )}
               {pengaturan.link_jadesta && (
                 <li>
                   <a href={pengaturan.link_jadesta} target="_blank" rel="noopener noreferrer" class="text-sky-200 hover:text-white transition font-semibold">

@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import homestayList from '../../data/homestay.json';
-import { formatRupiah, normalizeWa, waLink } from '../../utils/helpers.js';
+import { normalizeWa, waLink } from '../../utils/helpers.js';
 
 export function getStaticPaths() {
   return homestayList.map((item) => ({
@@ -11,11 +11,11 @@ export function getStaticPaths() {
 }
 
 const { item } = Astro.props;
-const wilayahHs = item.padukuhan ? `${item.padukuhan}, Kalurahan Purwosari` : 'Desa Wisata Purwosari';
+const wilayahHs = item.padukuhan ? `Padukuhan ${item.padukuhan}, Purwosari` : 'Purwosari, Girimulyo';
 const waClean = normalizeWa(item.whatsapp_pemilik);
 const urlWaCepat = waLink(
   waClean,
-  `Halo ${item.nama_pemilik}, saya melihat informasi ${item.nama} (${wilayahHs}) di website dan ingin menanyakan ketersediaan kamar.`
+  `Halo ${item.nama_pemilik}, saya melihat lokasi ${item.nama} (${wilayahHs}) dan ingin menanyakan ketersediaan kamar serta informasinya.`
 );
 const paragraf = String(item.deskripsi || '').split('\n\n').filter(Boolean);
 
@@ -24,11 +24,11 @@ const schemaData = {
   '@type': 'LodgingBusiness',
   name: item.nama,
   description: item.ringkasan,
-  priceRange: formatRupiah(item.harga_per_malam)
+  address: item.alamat_lengkap || wilayahHs
 };
 ---
 
-<BaseLayout title={item.nama} description={item.ringkasan} ogImage={item.foto_sampul} schemaData={schemaData}>
+<BaseLayout title={item.nama} description={item.ringkasan} ogImage={item.foto_sampul || '/images/gelora/menoreh.jpg'} schemaData={schemaData}>
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
     <!-- Breadcrumb -->
     <nav class="text-sm font-semibold text-gray-600 flex items-center gap-2">
@@ -40,30 +40,42 @@ const schemaData = {
     </nav>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-      <!-- Kiri: Foto, Deskripsi, Fasilitas, Aturan Rumah (FR-S02) -->
+      <!-- Kiri: Foto GMaps Asli (atau Kosong Jujur), Deskripsi, Fasilitas -->
       <div class="lg:col-span-7 space-y-6">
-        <div class="rounded-3xl overflow-hidden border-4 border-white shadow-xl ring-2 ring-stone-200 bg-white">
-          <img src={item.foto_sampul} alt={item.nama} class="w-full h-72 sm:h-96 object-cover" />
-        </div>
+        {item.foto_sampul ? (
+          <div class="rounded-3xl overflow-hidden border-4 border-white shadow-xl ring-2 ring-stone-200 bg-white">
+            <img src={item.foto_sampul} alt={item.nama} class="w-full h-72 sm:h-96 object-cover" decoding="async" />
+          </div>
+        ) : (
+          <div class="rounded-3xl border-2 border-dashed border-stone-300 bg-stone-50 p-10 text-center space-y-2">
+            <div class="text-4xl" aria-hidden="true">🏡</div>
+            <div class="font-heading font-bold text-slate-700">Foto bangunan belum tersedia di Google Maps</div>
+            <p class="text-xs text-slate-500">Anda tetap bisa mengecek titik lokasi persisnya lewat tombol Google Maps atau menghubungi pemilik lewat WhatsApp.</p>
+          </div>
+        )}
 
         <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 space-y-4">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-3 py-1 rounded-full bg-primary-soft text-primary-dark text-xs font-extrabold">
-              📍 Wilayah: {item.padukuhan || 'Purwosari'}
+              📍 {wilayahHs}
             </span>
             <span class="px-3 py-1 rounded-full bg-primary-soft text-primary-deep text-xs font-bold">
-              {item.jumlah_kamar} Kamar · Maks. {item.kapasitas} Tamu
+              {item.jumlah_kamar} Kamar · Perkiraan maks. {item.kapasitas} Tamu
             </span>
           </div>
           <h1 class="font-heading font-extrabold text-2xl sm:text-3xl text-gray-950">{item.nama}</h1>
+          {item.alamat_lengkap && (
+            <p class="text-xs sm:text-sm text-slate-500 font-medium">
+              Alamat: {item.alamat_lengkap}
+            </p>
+          )}
           <div class="space-y-3 text-gray-700 leading-relaxed">
             {paragraf.map((p) => <p>{p}</p>)}
           </div>
         </div>
 
-        <!-- Fasilitas -->
         <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200">
-          <h2 class="font-heading font-extrabold text-xl text-gray-950 mb-4">Fasilitas Homestay</h2>
+          <h2 class="font-heading font-extrabold text-xl text-gray-950 mb-4">Fasilitas Rumah</h2>
           <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-semibold text-gray-800">
             {(item.fasilitas || []).map((f) => (
               <li class="flex items-center gap-2.5 bg-stone-50 px-3.5 py-2.5 rounded-xl border border-stone-200">
@@ -74,10 +86,9 @@ const schemaData = {
           </ul>
         </div>
 
-        <!-- Aturan Rumah -->
         {item.aturan_rumah?.length > 0 && (
           <div class="bg-stone-50 rounded-3xl p-6 sm:p-8 border border-stone-200">
-            <h2 class="font-heading font-extrabold text-xl text-gray-950 mb-3">📋 Aturan Rumah &amp; Kenyamanan Bersama</h2>
+            <h2 class="font-heading font-extrabold text-xl text-gray-950 mb-3">Ketentuan Menginap</h2>
             <ul class="space-y-2 text-sm text-gray-800 list-disc pl-5">
               {item.aturan_rumah.map((a) => <li>{a}</li>)}
             </ul>
@@ -85,20 +96,22 @@ const schemaData = {
         )}
       </div>
 
-      <!-- Kanan: Formulir Mini Penyusun Pesan WhatsApp Otomatis tanpa database (FR-S03, FR-S04, §4.2) -->
+      <!-- Kanan: Informasi Kontak & Link Google Maps (Tanpa Harga) -->
       <div class="lg:col-span-5">
         <div class="sticky top-24 bg-white rounded-3xl p-6 sm:p-7 border-2 border-primary shadow-warm space-y-5">
-          <div class="pb-4 border-b border-stone-200">
-            <div class="text-xs font-extrabold uppercase text-gray-500">Tarif Menginap</div>
-            <div class="font-heading font-black text-3xl text-primary-dark mt-0.5">
-              {formatRupiah(item.harga_per_malam)}
+          <div class="pb-4 border-b border-stone-200 space-y-1">
+            <div class="text-xs font-extrabold uppercase text-primary">Kontak &amp; Ketersediaan Kamar</div>
+            <div class="font-heading font-extrabold text-xl text-slate-900">
+              Hubungi Langsung Pemilik
             </div>
-            <div class="text-xs font-semibold text-gray-600 mt-0.5">{item.satuan_harga || 'per malam'}</div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Ketersediaan kamar dan informasi biaya menginap dapat ditanyakan langsung kepada pengelola melalui WhatsApp.
+            </p>
           </div>
 
           <form id="form-wa-homestay" class="space-y-3.5" data-wa={waClean} data-nama={item.nama} data-pemilik={item.nama_pemilik} data-wilayah={wilayahHs}>
             <div class="text-sm font-extrabold text-gray-900">
-              Susun Pesan Tanya / Reservasi WhatsApp:
+              Susun Pesan WhatsApp:
             </div>
             <div>
               <label for="hs-nama-tamu" class="block text-xs font-bold text-gray-700 mb-1">Nama Anda (opsional)</label>
@@ -107,11 +120,11 @@ const schemaData = {
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label for="hs-checkin" class="block text-xs font-bold text-gray-700 mb-1">Rencana Tanggal</label>
-                <input id="hs-checkin" type="date" class="w-full px-3 py-2.5 rounded-xl border border-stone-200 text-sm" />
+                <input id="hs-checkin" type="date" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm" />
               </div>
               <div>
                 <label for="hs-malam" class="block text-xs font-bold text-gray-700 mb-1">Lama Menginap</label>
-                <select id="hs-malam" class="w-full px-3 py-2.5 rounded-xl border border-stone-200 text-sm bg-white">
+                <select id="hs-malam" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm bg-white">
                   <option value="1 malam">1 Malam</option>
                   <option value="2 malam">2 Malam</option>
                   <option value="3 malam">3 Malam</option>
@@ -125,23 +138,19 @@ const schemaData = {
             </div>
 
             <button type="submit" class="btn-wa w-full text-base">
-              <span>💬 Tanya / Pesan via WhatsApp</span>
+              <span>💬 Tanya Ketersediaan via WhatsApp</span>
             </button>
           </form>
 
           <div class="text-center">
             <a href={urlWaCepat} target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-primary-dark underline">
-              Atau langsung chat cepat tanpa mengisi tanggal →
+              Atau langsung kirim pesan singkat tanpa mengisi tanggal →
             </a>
           </div>
 
-          <p class="text-[11px] text-gray-500 leading-relaxed bg-stone-50 p-3 rounded-xl">
-            🔒 <strong>Privasi terjaga:</strong> Data di atas tidak disimpan di server website, melainkan hanya dipakai menyusun teks otomatis di aplikasi WhatsApp Anda kepada pemilik homestay.
-          </p>
-
           {item.link_maps && (
-            <a href={item.link_maps} target="_blank" rel="noopener noreferrer" class="btn-outline w-full text-xs">
-              📍 Buka Titik Lokasi di Google Maps
+            <a href={item.link_maps} target="_blank" rel="noopener noreferrer" class="btn-outline w-full text-xs sm:text-sm">
+              📍 Buka Titik {item.nama} di Google Maps ↗
             </a>
           )}
         </div>
@@ -158,17 +167,17 @@ const schemaData = {
         var wa = form.getAttribute('data-wa');
         var homestay = form.getAttribute('data-nama');
         var pemilik = form.getAttribute('data-pemilik');
-        var wilayah = form.getAttribute('data-wilayah') || 'Desa Wisata Purwosari';
+        var wilayah = form.getAttribute('data-wilayah') || 'Purwosari, Girimulyo';
         var namaTamu = document.getElementById('hs-nama-tamu').value.trim();
         var tgl = document.getElementById('hs-checkin').value;
         var malam = document.getElementById('hs-malam').value;
         var jml = document.getElementById('hs-tamu').value;
 
         var teks = 'Halo ' + pemilik + ', saya' + (namaTamu ? ' ' + namaTamu : '') +
-          ' tertarik menginap di *' + homestay + '* (' + wilayah + ').\n\n' +
-          (tgl ? '- Rencana Check-in: ' + tgl + '\n' : '') +
-          '- Durasi: ' + malam + '\n' +
-          '- Jumlah Tamu: ' + jml + ' orang\n\n' +
+          ' ingin menanyakan ketersediaan kamar di *' + homestay + '* (' + wilayah + ').\n\n' +
+          (tgl ? '- Rencana datang: ' + tgl + '\n' : '') +
+          '- Lama menginap: ' + malam + '\n' +
+          '- Jumlah tamu: ' + jml + ' orang\n\n' +
           'Apakah kamar tersedia pada waktu tersebut? Terima kasih.';
 
         window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(teks), '_blank', 'noopener');

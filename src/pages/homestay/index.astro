@@ -1,91 +1,74 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import pengaturan from '../../data/pengaturan.json';
 import homestayList from '../../data/homestay.json';
-import { formatRupiah } from '../../utils/helpers.js';
 ---
 
 <BaseLayout
-  title="Homestay Warga (Tegalsari & Sabrang Kidul)"
-  description="Daftar penginapan homestay warga di Padukuhan Tegalsari (Arumdalu Homestay), Sabrang Kidul (Mirisewu Homestay), dan Desa Wisata Purwosari mengacu Jadesta Kemenparekraf."
+  title="Homestay Warga Tegalsari, Purwosari"
+  description="Daftar 7 homestay milik warga di Padukuhan Tegalsari, Kalurahan Purwosari, Girimulyo, lengkap dengan titik lokasi Google Maps dan nomor pemilik."
 >
   <PageHeader
-    badge="Akomodasi Desa Wisata Purwosari · Girimulyo"
+    badge="Akomodasi Warga · Padukuhan Tegalsari"
     title="Homestay Warga"
-    subtitle="Menginap nyaman di rumah warga lereng Menoreh — meliputi Arumdalu Homestay (Tegalsari), Mirisewu Homestay (Sabrang Kidul), dan Suwaryo Homestay sesuai rujukan Jadesta Kemenparekraf."
+    subtitle="Tersedia 7 rumah warga yang biasa dipakai menginap oleh tamu, peneliti, maupun rombongan di Padukuhan Tegalsari. Setiap kartu sudah terhubung langsung ke titik Google Maps dan WhatsApp pemiliknya."
     bgImage="/images/gelora/persawahan-kulonprogo.jpg"
     variant="forest"
   />
 
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-20 pb-12 space-y-8">
-    <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm text-slate-700">
-      <div>
-        🏡 <strong>Acuan Tarif Homestay Jadesta:</strong> Daftar homestay dan tarif referensi (mulai <strong>Rp 200.000 / malam</strong>) mengacu pada direktori resmi <strong>Desa Wisata Purwosari</strong> di Jadesta Kemenparekraf. Silakan konfirmasi ketersediaan kamar langsung via WhatsApp.
-      </div>
-      {pengaturan.link_jadesta && (
-        <a href={pengaturan.link_jadesta} target="_blank" rel="noopener noreferrer" class="btn-outline !min-h-[38px] !px-4 !py-1.5 text-xs shrink-0">
-          Jadesta Purwosari ↗
-        </a>
-      )}
-    </div>
-
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-20 pb-14 space-y-8">
     <div class="glass-card p-4 px-6 rounded-3xl flex flex-wrap items-center justify-between gap-4">
       <div class="text-sm font-bold text-slate-800">
-        Menampilkan <span id="hs-count" class="text-primary font-extrabold">{homestayList.length}</span> homestay warga
+        Menampilkan <span id="hs-count" class="text-primary font-extrabold">{homestayList.length}</span> homestay warga di kawasan Tegalsari, Purwosari
       </div>
       <div class="flex flex-wrap items-center gap-3 text-sm">
-        <div class="flex items-center gap-2">
-          <label for="filter-dukuh-hs" class="font-bold text-slate-700">Wilayah:</label>
-          <select id="filter-dukuh-hs" class="px-4 py-2 rounded-full border border-slate-200 font-semibold bg-white">
-            <option value="Semua">Semua Wilayah</option>
-            <option value="Tegalsari">Padukuhan Tegalsari</option>
-            <option value="Sabrang Kidul">Padukuhan Sabrang Kidul</option>
-            <option value="Purwosari">Jejaring Purwosari</option>
-          </select>
-        </div>
-        <div class="flex items-center gap-2">
-          <label for="filter-kapasitas" class="font-bold text-slate-700">Kapasitas:</label>
-          <select id="filter-kapasitas" class="px-4 py-2 rounded-full border border-slate-200 font-semibold bg-white">
-            <option value="0">Semua Kapasitas</option>
-            <option value="2">Minimal 2 Tamu</option>
-            <option value="4">Minimal 4 Tamu</option>
-            <option value="5">Minimal 5+ Tamu</option>
-          </select>
-        </div>
+        <label for="filter-kapasitas" class="font-bold text-slate-700">Kapasitas:</label>
+        <select id="filter-kapasitas" class="px-4 py-2 rounded-full border border-slate-200 font-semibold bg-white">
+          <option value="0">Semua Ukuran Rumah</option>
+          <option value="4">Minimal 4 Tamu</option>
+          <option value="6">Minimal 6 Tamu</option>
+          <option value="8">Rombongan (8+ Tamu)</option>
+        </select>
       </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
       {homestayList.map((h) => (
         <article
           data-kapasitas={h.kapasitas}
-          data-padukuhan={h.padukuhan}
           class="hs-card group editorial-card rounded-[28px] overflow-hidden flex flex-col"
         >
-          <a href={`/homestay/${h.slug}`} class="block relative h-56 overflow-hidden">
-            <img
-              src={h.foto_sampul}
-              alt={h.nama}
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              loading="lazy"
-              decoding="async"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent"></div>
+          <a href={`/homestay/${h.slug}`} class="block relative h-56 overflow-hidden bg-slate-100">
+            {h.foto_sampul ? (
+              <>
+                <img
+                  src={h.foto_sampul}
+                  alt={h.nama}
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
+              </>
+            ) : (
+              <div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-stone-100 to-emerald-50/70 text-slate-500 p-6 text-center">
+                <span class="text-3xl mb-2" aria-hidden="true">🏡</span>
+                <span class="text-xs font-bold text-slate-600">Belum ada foto bangunan di Google Maps</span>
+                <span class="text-[11px] text-slate-500 mt-0.5">Lokasi &amp; kontak tetap aktif</span>
+              </div>
+            )}
             <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full glass-pill text-primary-dark text-xs font-extrabold">
               📍 {h.padukuhan}
             </span>
-            <span class="absolute bottom-3.5 left-3.5 px-3.5 py-1.5 rounded-full glass-pill text-slate-900 text-xs font-extrabold">
-              Mulai {formatRupiah(h.harga_per_malam)} / malam
-            </span>
           </a>
+
           <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
             <div>
               <h2 class="font-heading font-extrabold text-xl text-slate-900">
                 <a href={`/homestay/${h.slug}`} class="hover:text-primary">{h.nama}</a>
               </h2>
               <p class="text-xs font-bold text-gelora-moss mt-1">
-                🏠 {h.jumlah_kamar} Kamar · 👥 Maks. {h.kapasitas} Tamu
+                🏠 {h.jumlah_kamar} Kamar · 👥 Perkiraan maks. {h.kapasitas} Tamu
               </p>
               <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">{h.ringkasan}</p>
               <div class="flex flex-wrap gap-1.5 mt-3">
@@ -96,9 +79,22 @@ import { formatRupiah } from '../../utils/helpers.js';
                 ))}
               </div>
             </div>
-            <a href={`/homestay/${h.slug}`} class="btn-primary w-full text-sm">
-              Lihat Kamar &amp; Tanya via WhatsApp
-            </a>
+
+            <div class="space-y-2 pt-2 border-t border-slate-100">
+              <a href={`/homestay/${h.slug}`} class="btn-primary w-full text-sm">
+                Detail &amp; Tanya via WhatsApp
+              </a>
+              {h.link_maps && (
+                <a
+                  href={h.link_maps}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-outline w-full text-xs !min-h-[40px] !py-1.5"
+                >
+                  📍 Buka Titik Lokasi di Google Maps ↗
+                </a>
+              )}
+            </div>
           </div>
         </article>
       ))}
@@ -108,27 +104,21 @@ import { formatRupiah } from '../../utils/helpers.js';
   <script is:inline>
     (function () {
       var selKap = document.getElementById('filter-kapasitas');
-      var selDukuh = document.getElementById('filter-dukuh-hs');
       var cards = document.querySelectorAll('.hs-card');
       var countEl = document.getElementById('hs-count');
 
-      function applyHsFilter() {
-        var minKap = parseInt((selKap && selKap.value) || '0', 10);
-        var dukuh = (selDukuh && selDukuh.value) || 'Semua';
-        var shown = 0;
-        cards.forEach(function (c) {
-          var kap = parseInt(c.getAttribute('data-kapasitas') || '0', 10);
-          var d = c.getAttribute('data-padukuhan') || '';
-          var okKap = kap >= minKap;
-          var okDukuh = dukuh === 'Semua' || d === dukuh;
-          if (okKap && okDukuh) { c.classList.remove('hidden'); shown++; }
-          else c.classList.add('hidden');
+      if (selKap) {
+        selKap.addEventListener('change', function () {
+          var minKap = parseInt(selKap.value || '0', 10);
+          var shown = 0;
+          cards.forEach(function (c) {
+            var kap = parseInt(c.getAttribute('data-kapasitas') || '0', 10);
+            if (kap >= minKap) { c.classList.remove('hidden'); shown++; }
+            else c.classList.add('hidden');
+          });
+          if (countEl) countEl.textContent = String(shown);
         });
-        if (countEl) countEl.textContent = String(shown);
       }
-
-      if (selKap) selKap.addEventListener('change', applyHsFilter);
-      if (selDukuh) selDukuh.addEventListener('change', applyHsFilter);
     })();
   </script>
 </BaseLayout>
