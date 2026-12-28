@@ -26,8 +26,8 @@ const babInfo = [
     id: 'Anggrek',
     icon: '🌸',
     label: 'Bab 2 · Anggrek',
-    sub: `${countAnggrek} Spesies Anggrek`,
-    desc: 'Koleksi anggrek lokal, Puspa Pesona, hingga anggrek endemik Jawa & Menoreh yang dirawat warga Tegalsari.'
+    sub: `${countAnggrek} Jenis Anggrek Terverifikasi`,
+    desc: 'Dokumentasi anggrek Green House & pekarangan Tegalsari (UGM–BRIN–UNY–UNE ACIAR) berbasis nama ilmiah Latin.'
   },
   {
     id: 'Burung',
@@ -149,10 +149,16 @@ function badgeLabel(kat) {
 
             <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
               <div>
-                <h2 class="font-heading font-extrabold text-xl text-slate-900">
+                <h2 class={`font-heading font-extrabold text-xl text-slate-900 ${t.kategori === 'Anggrek' ? 'italic' : ''}`}>
                   <a href={`/tanaman/${t.slug}`} class="hover:text-primary">{t.nama_lokal}</a>
                 </h2>
-                <p class="text-sm italic text-gelora-moss font-semibold">{t.nama_ilmiah}</p>
+                {t.kategori === 'Anggrek' ? (
+                  <p class="text-xs text-gelora-moss font-semibold mt-0.5">
+                    Taksonomi: <span class="italic">{t.nama_ilmiah}</span>
+                  </p>
+                ) : (
+                  <p class="text-sm italic text-gelora-moss font-semibold">{t.nama_ilmiah}</p>
+                )}
                 <p class="text-xs font-medium text-slate-500 mt-0.5">Famili: {t.famili}</p>
                 <p class="text-sm text-slate-700 mt-3 line-clamp-3 leading-relaxed">{t.manfaat_utama}</p>
               </div>

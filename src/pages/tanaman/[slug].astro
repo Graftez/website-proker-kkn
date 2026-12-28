@@ -36,9 +36,13 @@ const semuaLokasiJson = JSON.stringify(
     aktif: l.aktif !== false
   }))
 );
+const pageTitle = isAnggrek
+  ? `${item.nama_lokal} – Buku Saku Tegalsari`
+  : `${item.nama_lokal} (${item.nama_ilmiah}) – Buku Saku Tegalsari`;
+const galeriFoto = (item.galeri || []).length > 1 ? item.galeri : [];
 ---
 
-<BaseLayout title={`${item.nama_lokal} (${item.nama_ilmiah}) – Buku Saku Tegalsari`} description={item.manfaat_utama} ogImage={item.foto_utama}>
+<BaseLayout title={pageTitle} description={item.manfaat_utama} ogImage={item.foto_utama}>
   <!-- Lembar Detail Buku Saku & Tujuan Scan QR: Bersih, Huruf Jelas & Nyaman Dibaca Segala Usia -->
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
     <!-- Navigasi Ringkas -->
@@ -73,9 +77,10 @@ const semuaLokasiJson = JSON.stringify(
         <div class="md:col-span-5">
           <div class="relative rounded-2xl overflow-hidden border border-stone-200 bg-stone-50">
             <img
+              id="foto-utama-spesies"
               src={item.foto_utama}
-              alt={`${item.nama_lokal} (${item.nama_ilmiah})`}
-              class="w-full h-52 sm:h-64 object-cover"
+              alt={isAnggrek ? item.nama_ilmiah : `${item.nama_lokal} (${item.nama_ilmiah})`}
+              class="w-full h-56 sm:h-68 object-cover"
               decoding="async"
             />
             <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-primary-dark text-xs font-extrabold shadow-sm">
@@ -87,21 +92,43 @@ const semuaLokasiJson = JSON.stringify(
               </span>
             )}
           </div>
+          {galeriFoto.length > 1 && (
+            <div class="flex items-center gap-2 mt-2.5 overflow-x-auto pb-1">
+              {galeriFoto.map((fotoUrl, fIdx) => (
+                <button
+                  type="button"
+                  data-foto-src={fotoUrl}
+                  aria-label={`Lihat foto ${fIdx + 1}`}
+                  class={`galeri-thumb-btn w-16 h-12 rounded-xl overflow-hidden border-2 shrink-0 transition ${
+                    fIdx === 0 ? 'border-primary ring-2 ring-primary/20' : 'border-stone-200 hover:border-primary/60'
+                  }`}
+                >
+                  <img src={fotoUrl} alt={`${item.nama_lokal} foto ${fIdx + 1}`} class="w-full h-full object-cover" loading="lazy" decoding="async" />
+                </button>
+              ))}
+            </div>
+          )}
           {item.kredit_foto && (
             <p class="text-[11px] text-slate-500 mt-1.5 text-center truncate">
-              Foto gratis: {item.kredit_foto}
+              Sumber foto: {item.kredit_foto}
             </p>
           )}
         </div>
 
         <div class="md:col-span-7 space-y-3.5">
           <div>
-            <h1 class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 leading-tight">
+            <h1 class={`font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 leading-tight ${isAnggrek ? 'italic' : ''}`}>
               {item.nama_lokal}
             </h1>
-            <p class="text-base sm:text-lg italic font-medium text-primary mt-0.5">
-              {item.nama_ilmiah}
-            </p>
+            {isAnggrek ? (
+              <p class="text-sm sm:text-base font-medium text-primary mt-1">
+                Nama ilmiah lengkap: <span class="italic">{item.nama_ilmiah}</span>
+              </p>
+            ) : (
+              <p class="text-base sm:text-lg italic font-medium text-primary mt-0.5">
+                {item.nama_ilmiah}
+              </p>
+            )}
             <p class="text-sm text-slate-500 mt-1">
               Famili: <strong>{item.famili}</strong>
               {item.nama_lain?.length > 0 && <> · Nama lain: {item.nama_lain.join(', ')}</>}
@@ -226,7 +253,7 @@ const semuaLokasiJson = JSON.stringify(
             <a href={`/tanaman/${ts.slug}`} class="bg-white rounded-2xl p-4 border border-stone-200 hover:border-primary transition flex items-center gap-3">
               <img src={ts.foto_utama} alt={ts.nama_lokal} class="w-14 h-14 rounded-xl object-cover shrink-0" loading="lazy" decoding="async" />
               <div class="min-w-0">
-                <div class="font-heading font-bold text-sm text-slate-900 truncate">{ts.nama_lokal}</div>
+                <div class={`font-heading font-bold text-sm text-slate-900 truncate ${ts.kategori === 'Anggrek' ? 'italic' : ''}`}>{ts.nama_lokal}</div>
                 <div class="text-xs italic text-slate-500 truncate">{ts.nama_ilmiah}</div>
               </div>
             </a>
@@ -254,6 +281,20 @@ const semuaLokasiJson = JSON.stringify(
           }
         }
       }
+      var mainImg = document.getElementById('foto-utama-spesies');
+      var thumbs = document.querySelectorAll('.galeri-thumb-btn');
+      thumbs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var nextSrc = btn.getAttribute('data-foto-src');
+          if (mainImg && nextSrc) mainImg.setAttribute('src', nextSrc);
+          thumbs.forEach(function (b) {
+            b.classList.remove('border-primary', 'ring-2', 'ring-primary/20');
+            b.classList.add('border-stone-200');
+          });
+          btn.classList.remove('border-stone-200');
+          btn.classList.add('border-primary', 'ring-2', 'ring-primary/20');
+        });
+      });
     })();
   </script>
 </BaseLayout>

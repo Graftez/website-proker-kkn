@@ -305,7 +305,7 @@ const publikasiUtama = publikasiList.slice(0, 3);
               TOGA (Tanaman Berkhasiat)
             </h3>
             <p class="text-sm text-slate-700 leading-relaxed">
-              Mencakup seluruh 16 tanaman obat pada Peta TOGA Purwosari 2025 (jahe, kunyit, temulawak, kencur, serai, brotowali, rosela, kelor, kelapa, cabe jawa, pace, telang, kayu manis, lada, kapulaga, kemukus) ditambah kumis kucing dan sambiloto.
+              Mencakup 16 jenis pada Peta TOGA Purwosari 2025 ditambah puluhan tanaman obat hasil dokumentasi lapangan KKN di Tegalsari (daun sendok, pegagan, parijoto, kunci pepet, sirih merah, adas, meniran, tempuyung, daun ungu, kumis kucing, dan lainnya).
             </p>
           </div>
           <span class="text-xs font-extrabold text-primary inline-flex items-center gap-1">
@@ -325,7 +325,7 @@ const publikasiUtama = publikasiList.slice(0, 3);
               Anggrek Lokal
             </h3>
             <p class="text-sm text-slate-700 leading-relaxed">
-              Pengenalan jenis anggrek epifit dan anggrek tanah seperti anggrek bulan, anggrek merpati, anggrek lintang, Coelogyne, dan anggrek bambu beserta cara perawatannya.
+              Dokumentasi koleksi Green House &amp; pekarangan Tegalsari (UGM–BRIN–UNY–UNE ACIAR) meliputi <em>Dendrobium crumenatum</em>, <em>Dendrobium mutabile</em>, <em>Aerides odorata</em>, <em>Coelogyne imbricata</em>, <em>Coelogyne speciosa</em>, <em>Spathoglottis plicata</em>, dan <em>Cymbidium</em> sp.
             </p>
           </div>
           <span class="text-xs font-extrabold text-primary inline-flex items-center gap-1">
@@ -365,7 +365,7 @@ const publikasiUtama = publikasiList.slice(0, 3);
                   Bab {t.kategori}
                 </span>
               </div>
-              <h3 class="font-heading font-extrabold text-base text-slate-900 group-hover:text-primary transition">{t.nama_lokal}</h3>
+              <h3 class={`font-heading font-extrabold text-base text-slate-900 group-hover:text-primary transition ${t.kategori === 'Anggrek' ? 'italic' : ''}`}>{t.nama_lokal}</h3>
               <p class="text-xs italic font-semibold text-gelora-moss">{t.nama_ilmiah}</p>
               <p class="text-xs text-slate-700 mt-1.5 line-clamp-2 leading-relaxed">{t.manfaat_utama}</p>
             </div>

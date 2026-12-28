@@ -6,12 +6,14 @@
     "kategori": "Edukasi",
     "unggulan": true,
     "sumber_referensi": "Peta Biodiversitas TOGA Purwosari (2025) & Paket Tegalsari Village (Jadesta)",
-    "ringkasan": "Mengenal belasan jenis tanaman obat dan rempah yang tumbuh di kebun serta pekarangan warga Tegalsari menggunakan panduan Buku Saku.",
-    "deskripsi": "Warga Padukuhan Tegalsari menanam berbagai jenis tanaman obat keluarga (TOGA) di pekarangan rumah maupun lahan kebun, mulai dari jahe, kunyit, temulawak, kencur, serai, brotowali, kelor, hingga bunga telang dan kapulaga.\n\nMelalui kegiatan kunjungan edukasi dan Buku Saku TOGA di website ini, pengunjung bisa mempelajari ciri tiap tanaman, bagian yang dipakai, serta takaran perebusan sederhana yang mengacu pada pedoman resmi Kementerian Kesehatan RI.",
-    "foto_sampul": "/images/gelora/crop-kanopi-hutan.jpg",
+    "ringkasan": "Mengenal puluhan jenis tanaman obat dan rempah berkhasiat yang tumbuh di kebun serta pekarangan warga Tegalsari menggunakan panduan Buku Saku.",
+    "deskripsi": "Warga Padukuhan Tegalsari menanam beragam tanaman obat keluarga (TOGA) di pekarangan rumah maupun kebun warga, mulai dari jahe, kunyit, temulawak, kencur, kunci pepet, kumis kucing, daun sendok, pegagan, parijoto, sirih merah, daun ungu, meniran, tempuyung, adas, hingga kapulaga.\n\nMelalui kunjungan edukasi dan Buku Saku TOGA di website ini, pengunjung bisa mempelajari ciri tiap tanaman dari foto lapangan nyata, bagian yang dipakai, serta cara pengolahan dan peringatan keamanan yang mengacu pada pedoman resmi Kementerian Kesehatan RI.",
+    "foto_sampul": "/images/kkn/toga-kumis-kucing.jpg",
     "galeri": [
-      "/images/gelora/crop-kanopi-hutan.jpg",
-      "/images/gelora/menoreh.jpg"
+      "/images/kkn/toga-kumis-kucing.jpg",
+      "/images/kkn/toga-parijoto.jpg",
+      "/images/kkn/toga-adas.jpg",
+      "/images/kkn/toga-kunci-pepet.jpg"
     ],
     "jam_operasional": "Setiap hari, 07.30 – 16.30 WIB (Kunjungan rombongan harap konfirmasi dulu)",
     "harga": "Paket Tegalsari Village mulai Rp 50.000 / orang (Acuan sementara Jadesta Kemenparekraf)",
@@ -39,12 +41,14 @@
     "kategori": "Edukasi",
     "unggulan": true,
     "sumber_referensi": "Lestari Purwosari Biodiversity Tourism – Guidebook Desa Wisata Purwosari",
-    "ringkasan": "Melihat koleksi anggrek lokal yang dirawat warga di rumah teduh (Green House Anggrek) dan pepohonan pekarangan Tegalsari.",
-    "deskripsi": "Green House Anggrek merupakan bagian dari kegiatan Lestari Purwosari Biodiversity Tourism di Padukuhan Tegalsari. Udara perbukitan yang lembap membuat berbagai jenis anggrek seperti anggrek bulan, anggrek merpati, hingga anggrek spesies Jawa tumbuh baik di rumah teduh maupun menempel di pohon halaman warga.\n\nPengunjung dapat melihat ragam bentuk bunga anggrek sekaligus bertanya langsung kepada pengelola mengenai cara menempel, menyiram, dan memperbanyak anggrek tanpa mengambil dari hutan liar.",
-    "foto_sampul": "/images/spesies/anggrek-bulan-jawa.jpg",
+    "ringkasan": "Melihat koleksi anggrek alam Perbukitan Menoreh yang dirawat di Green House kerja sama UGM–BRIN–UNY–UNE (ACIAR) dan pepohonan pekarangan Tegalsari.",
+    "deskripsi": "Green House Anggrek Tegalsari terbangun melalui kerja sama UGM, BRIN, UNY, dan University of New England (UNE) atas dukungan sponsor ARSF3-ERC ACIAR (2023–2024) sebagai bagian dari pelestarian flora lokal dan Lestari Purwosari Biodiversity Tourism.\n\nDi rumah teduh dan pepohonan pekarangan sekitarnya dirawat berbagai jenis anggrek asli kawasan Purwosari dan Menoreh lengkap dengan label aksesi lokasi temuan (seperti Ayunan Langit dan Gunung Bandol), antara lain Dendrobium crumenatum, Dendrobium mutabile, Aerides odorata, Coelogyne imbricata, Coelogyne speciosa, Spathoglottis plicata (varian ungu dan putih), Cymbidium sp., serta bahan kajian marga Thrixspermum.",
+    "foto_sampul": "/images/kkn/anggrek-spathoglottis-plicata-ungu.jpg",
     "galeri": [
-      "/images/gelora/sawah-bukit-menoreh.jpg",
-      "/images/gelora/menoreh.jpg"
+      "/images/kkn/anggrek-spathoglottis-plicata-ungu.jpg",
+      "/images/kkn/greenhouse-anggrek-plakat.jpg",
+      "/images/kkn/greenhouse-anggrek-rak.jpg",
+      "/images/kkn/anggrek-dendrobium-mutabile.jpg"
     ],
     "jam_operasional": "08.00 – 16.30 WIB (Konfirmasi kunjungan ke pengelola)",
     "harga": "Paket edukasi mulai Rp 50.000 / orang (Acuan sementara Paket Tegalsari Village – Jadesta)",
