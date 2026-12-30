@@ -11,57 +11,54 @@ const beritaPublik = [...beritaRaw]
 const kategoriSet = ['Semua', ...Array.from(new Set(beritaPublik.map((b) => b.kategori).filter(Boolean)))];
 ---
 
-<BaseLayout title="Berita Kegiatan Warga" description="Kabar kegiatan masyarakat, pertanian, pelestarian alam, dan pengumuman Padukuhan Tegalsari, Purwosari.">
+<BaseLayout title="Berita & Cerita Warga" description="Cerita kegiatan warga, UMKM kopi dan teh, pelestarian burung, serta perawatan tanaman di Padukuhan Tegalsari dan Sabrang Kidul.">
   <PageHeader
-    badge="Kabar Masyarakat · Girimulyo"
-    title="Berita Kegiatan"
-    subtitle="Ikuti kabar terbaru gotong royong warga, musim panen hasil bumi, pelestarian keanekaragaman hayati, serta kegiatan KKN di Padukuhan Tegalsari."
+    badge="Kabar Warga · Purwosari, Girimulyo"
+    title="Berita & Cerita Warga"
+    subtitle="Catatan kegiatan masyarakat sehari-hari di Padukuhan Tegalsari dan Sabrang Kidul, mulai dari usaha kopi dan teh petani, pelestarian burung liar, hingga perawatan kebun tanaman obat dan anggrek."
     bgImage="/images/gelora/menoreh.jpg"
     variant="sky"
   />
 
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-20 pb-12 space-y-8">
-    <div class="glass-card rounded-full p-2 inline-flex flex-wrap gap-1.5">
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-20 pb-12 space-y-7">
+    <div class="filter-bar" role="tablist" aria-label="Filter Kategori Berita">
+      <span class="text-xs font-extrabold text-slate-500 uppercase px-1.5">Topik:</span>
       {kategoriSet.map((kat, idx) => (
         <button
           type="button"
           data-b-kat={kat}
-          class={`berita-filter-btn min-h-[42px] px-5 py-2 rounded-full text-sm font-bold transition ${
-            idx === 0
-              ? 'bg-primary text-white shadow-sm'
-              : 'text-slate-700 hover:bg-white/80'
-          }`}
+          class={`berita-filter-btn filter-pill ${idx === 0 ? 'filter-pill-active' : 'filter-pill-inactive'}`}
         >
           {kat}
         </button>
       ))}
     </div>
 
-    <div id="berita-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+    <div id="berita-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
       {beritaPublik.map((b) => (
         <article
           data-kategori={b.kategori}
-          class="berita-card group editorial-card rounded-[28px] overflow-hidden flex flex-col"
+          class="berita-card group editorial-card rounded-[26px] overflow-hidden flex flex-col"
         >
           <a href={`/berita/${b.slug}`} class="block relative h-52 overflow-hidden">
             <img src={b.foto_sampul} alt={b.judul} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
-            <span class="absolute top-3.5 left-3.5 px-3.5 py-1 rounded-full glass-pill text-primary-dark text-xs font-extrabold">
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full glass-pill text-primary-dark text-xs font-extrabold">
               {b.kategori}
             </span>
           </a>
-          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
             <div>
               <div class="text-xs font-semibold text-slate-500">
                 📅 {formatTanggal(b.tanggal)} · {b.penulis}
               </div>
-              <h2 class="font-heading font-extrabold text-xl text-slate-900 mt-1.5 leading-snug">
+              <h2 class="font-heading font-extrabold text-lg sm:text-xl text-slate-900 mt-1.5 leading-snug">
                 <a href={`/berita/${b.slug}`} class="hover:text-primary">{b.judul}</a>
               </h2>
               <p class="text-sm text-slate-600 mt-2 line-clamp-3 leading-relaxed">{b.ringkasan}</p>
             </div>
             <a href={`/berita/${b.slug}`} class="text-sm font-extrabold text-primary hover:text-gelora-maroon">
-              Baca Selengkapnya →
+              Baca Cerita Lengkap →
             </a>
           </div>
         </article>
@@ -102,8 +99,8 @@ const kategoriSet = ['Semua', ...Array.from(new Set(beritaPublik.map((b) => b.ka
                 b.type = 'button';
                 b.textContent = String(pageNum);
                 b.className = pageNum === currentPage
-                  ? 'w-11 h-11 rounded-full font-extrabold bg-primary text-white shadow'
-                  : 'w-11 h-11 rounded-full font-bold glass-pill text-slate-800';
+                  ? 'w-10 h-10 rounded-xl font-extrabold bg-primary text-white shadow-sm'
+                  : 'w-10 h-10 rounded-xl font-bold bg-white border border-slate-200 text-slate-800';
                 b.addEventListener('click', function () {
                   currentPage = pageNum;
                   render();
@@ -120,9 +117,9 @@ const kategoriSet = ['Semua', ...Array.from(new Set(beritaPublik.map((b) => b.ka
           currentKat = btn.getAttribute('data-b-kat') || 'Semua';
           currentPage = 1;
           btns.forEach(function (b) {
-            b.className = 'berita-filter-btn min-h-[42px] px-5 py-2 rounded-full text-sm font-bold transition text-slate-700 hover:bg-white/80';
+            b.className = 'berita-filter-btn filter-pill filter-pill-inactive';
           });
-          btn.className = 'berita-filter-btn min-h-[42px] px-5 py-2 rounded-full text-sm font-bold transition bg-primary text-white shadow-sm';
+          btn.className = 'berita-filter-btn filter-pill filter-pill-active';
           render();
         });
       });

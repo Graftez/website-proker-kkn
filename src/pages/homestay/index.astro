@@ -6,39 +6,30 @@ import homestayList from '../../data/homestay.json';
 
 <BaseLayout
   title="Homestay Warga Tegalsari, Purwosari"
-  description="Daftar 7 homestay milik warga di Padukuhan Tegalsari, Kalurahan Purwosari, Girimulyo, lengkap dengan titik lokasi Google Maps dan nomor pemilik."
+  description="Daftar 7 homestay warga di Padukuhan Tegalsari, Kalurahan Purwosari, Girimulyo, lengkap dengan tautan langsung ke Google Maps dan nomor WhatsApp pemilik."
 >
   <PageHeader
-    badge="Akomodasi Warga · Padukuhan Tegalsari"
+    badge="Penginapan Warga · Padukuhan Tegalsari"
     title="Homestay Warga"
-    subtitle="Tersedia 7 rumah warga yang biasa dipakai menginap oleh tamu, peneliti, maupun rombongan di Padukuhan Tegalsari. Setiap kartu sudah terhubung langsung ke titik Google Maps dan WhatsApp pemiliknya."
+    subtitle="Tujuh rumah warga di Padukuhan Tegalsari yang melayani tamu menginap. Foto dan titik lokasi mengacu pada data Google Maps masing-masing rumah."
     bgImage="/images/gelora/persawahan-kulonprogo.jpg"
     variant="forest"
   />
 
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-20 pb-14 space-y-8">
-    <div class="glass-card p-4 px-6 rounded-3xl flex flex-wrap items-center justify-between gap-4">
-      <div class="text-sm font-bold text-slate-800">
-        Menampilkan <span id="hs-count" class="text-primary font-extrabold">{homestayList.length}</span> homestay warga di kawasan Tegalsari, Purwosari
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-20 pb-14 space-y-7">
+    <div class="glass-card p-4 sm:p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm text-slate-700">
+      <div>
+        Terdaftar <strong class="text-primary font-extrabold">{homestayList.length} homestay warga</strong> di Padukuhan Tegalsari, Kalurahan Purwosari.
       </div>
-      <div class="flex flex-wrap items-center gap-3 text-sm">
-        <label for="filter-kapasitas" class="font-bold text-slate-700">Kapasitas:</label>
-        <select id="filter-kapasitas" class="px-4 py-2 rounded-full border border-slate-200 font-semibold bg-white">
-          <option value="0">Semua Ukuran Rumah</option>
-          <option value="4">Minimal 4 Tamu</option>
-          <option value="6">Minimal 6 Tamu</option>
-          <option value="8">Rombongan (8+ Tamu)</option>
-        </select>
+      <div class="text-xs text-slate-500">
+        Hubungi pemilik lewat WhatsApp untuk menanyakan kamar kosong dan biaya menginap.
       </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
       {homestayList.map((h) => (
-        <article
-          data-kapasitas={h.kapasitas}
-          class="hs-card group editorial-card rounded-[28px] overflow-hidden flex flex-col"
-        >
-          <a href={`/homestay/${h.slug}`} class="block relative h-56 overflow-hidden bg-slate-100">
+        <article class="group editorial-card rounded-[26px] overflow-hidden flex flex-col">
+          <a href={`/homestay/${h.slug}`} class="block relative h-52 overflow-hidden bg-slate-100">
             {h.foto_sampul ? (
               <>
                 <img
@@ -53,8 +44,8 @@ import homestayList from '../../data/homestay.json';
             ) : (
               <div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-stone-100 to-emerald-50/70 text-slate-500 p-6 text-center">
                 <span class="text-3xl mb-2" aria-hidden="true">🏡</span>
-                <span class="text-xs font-bold text-slate-600">Belum ada foto bangunan di Google Maps</span>
-                <span class="text-[11px] text-slate-500 mt-0.5">Lokasi &amp; kontak tetap aktif</span>
+                <span class="text-xs font-bold text-slate-600">Foto bangunan belum ada di Google Maps</span>
+                <span class="text-[11px] text-slate-500 mt-0.5">Titik lokasi &amp; kontak pemilik aktif</span>
               </div>
             )}
             <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full glass-pill text-primary-dark text-xs font-extrabold">
@@ -62,36 +53,44 @@ import homestayList from '../../data/homestay.json';
             </span>
           </a>
 
-          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
             <div>
-              <h2 class="font-heading font-extrabold text-xl text-slate-900">
+              <h2 class="font-heading font-extrabold text-lg sm:text-xl text-slate-900">
                 <a href={`/homestay/${h.slug}`} class="hover:text-primary">{h.nama}</a>
               </h2>
-              <p class="text-xs font-bold text-gelora-moss mt-1">
-                🏠 {h.jumlah_kamar} Kamar · 👥 Perkiraan maks. {h.kapasitas} Tamu
-              </p>
+              {h.jumlah_kamar > 0 ? (
+                <p class="text-xs font-bold text-gelora-moss mt-1">
+                  🏠 Tercatat {h.jumlah_kamar} Kamar Tidur (Google Maps)
+                </p>
+              ) : (
+                <p class="text-xs font-semibold text-gelora-moss mt-1">
+                  🏠 Rumah Penginapan Warga Tegalsari
+                </p>
+              )}
               <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">{h.ringkasan}</p>
-              <div class="flex flex-wrap gap-1.5 mt-3">
-                {(h.fasilitas || []).slice(0, 3).map((f) => (
-                  <span class="px-3 py-1 rounded-full bg-primary-soft/70 text-primary-dark text-xs font-semibold">
-                    {f}
-                  </span>
-                ))}
-              </div>
+              {(h.fasilitas || []).length > 0 && (
+                <div class="flex flex-wrap gap-1.5 mt-3">
+                  {(h.fasilitas || []).slice(0, 3).map((f) => (
+                    <span class="px-2.5 py-1 rounded-lg bg-primary-soft/70 text-primary-dark text-xs font-semibold">
+                      {f}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
 
-            <div class="space-y-2 pt-2 border-t border-slate-100">
+            <div class="space-y-2 pt-3 border-t border-slate-100">
               <a href={`/homestay/${h.slug}`} class="btn-primary w-full text-sm">
-                Detail &amp; Tanya via WhatsApp
+                <span>Detail &amp; Kontak Pemilik</span>
               </a>
               {h.link_maps && (
                 <a
                   href={h.link_maps}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="btn-outline w-full text-xs !min-h-[40px] !py-1.5"
+                  class="btn-outline w-full text-xs min-h-[40px] py-2"
                 >
-                  📍 Buka Titik Lokasi di Google Maps ↗
+                  <span>📍 Buka di Google Maps ↗</span>
                 </a>
               )}
             </div>
@@ -100,25 +99,4 @@ import homestayList from '../../data/homestay.json';
       ))}
     </div>
   </section>
-
-  <script is:inline>
-    (function () {
-      var selKap = document.getElementById('filter-kapasitas');
-      var cards = document.querySelectorAll('.hs-card');
-      var countEl = document.getElementById('hs-count');
-
-      if (selKap) {
-        selKap.addEventListener('change', function () {
-          var minKap = parseInt(selKap.value || '0', 10);
-          var shown = 0;
-          cards.forEach(function (c) {
-            var kap = parseInt(c.getAttribute('data-kapasitas') || '0', 10);
-            if (kap >= minKap) { c.classList.remove('hidden'); shown++; }
-            else c.classList.add('hidden');
-          });
-          if (countEl) countEl.textContent = String(shown);
-        });
-      }
-    })();
-  </script>
 </BaseLayout>

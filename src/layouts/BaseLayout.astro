@@ -2,7 +2,6 @@
 import '../styles/global.css';
 import pengaturan from '../data/pengaturan.json';
 import menuRaw from '../data/menu.json';
-import halamanBebas from '../data/halaman_bebas.json';
 import { waLink } from '../utils/helpers.js';
 
 const {
@@ -23,28 +22,6 @@ const menuItems = JSON.parse(JSON.stringify(menuRaw))
   .filter((m) => m.aktif !== false)
   .sort((a, b) => (a.urutan || 99) - (b.urutan || 99));
 
-for (const hb of halamanBebas) {
-  if (hb.aktif && hb.tampil_di_menu) {
-    const targetUrl = `/p/${hb.slug}`;
-    const parent = menuItems.find((m) => m.id === hb.induk_menu);
-    if (parent) {
-      parent.submenu = parent.submenu || [];
-      if (!parent.submenu.some((s) => s.tautan === targetUrl)) {
-        parent.submenu.push({ label: hb.judul, tautan: targetUrl, aktif: true });
-      }
-    } else {
-      menuItems.push({
-        id: `hb-${hb.slug}`,
-        label: hb.judul,
-        tautan: targetUrl,
-        urutan: 99,
-        aktif: true,
-        submenu: []
-      });
-    }
-  }
-}
-
 function cleanRoute(url) {
   return String(url || '').split('?')[0];
 }
@@ -53,12 +30,6 @@ function isMenuActive(item) {
   const itemRoute = cleanRoute(item.tautan);
   if (itemRoute === '/' && currentPath === '/') return true;
   if (itemRoute !== '/' && currentPath.startsWith(itemRoute)) return true;
-  if (item.submenu && item.submenu.some((sub) => {
-    const sr = cleanRoute(sub.tautan);
-    return sr !== '/' && currentPath.startsWith(sr);
-  })) {
-    return true;
-  }
   return false;
 }
 
@@ -74,7 +45,7 @@ const customStyleVars = [
 
 const waUtamaUrl = waLink(
   pengaturan.whatsapp_utama,
-  `Halo Pengelola ${pengaturan.nama_situs} (Desa Wisata Purwosari), saya ingin bertanya mengenai informasi wisata/kunjungan di Tegalsari & Sabrang Kidul.`
+  `Halo Pengelola Desa Wisata Purwosari (${pengaturan.nama_situs}), saya ingin bertanya mengenai informasi kunjungan di Tegalsari & Sabrang Kidul.`
 );
 ---
 
@@ -104,77 +75,38 @@ const waUtamaUrl = waLink(
     </noscript>
   </head>
   <body class="flex flex-col min-h-screen">
-    <!-- Navbar Ringan GPU (Tanpa backdrop-blur-xl berat agar scroll 60/120 FPS sangat mulus) -->
-    <header class="sticky top-0 z-40 bg-white/95 border-b border-emerald-900/10 shadow-[0_4px_20px_rgba(20,56,72,0.06)] no-print" style="transform: translateZ(0);">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="flex items-center justify-between h-16 sm:h-20">
-          <!-- Brand Logo Unit & Wilayah -->
-          <a href="/" class="flex items-center gap-3 group min-h-[46px]">
-            <div class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white p-1 shadow-md border border-emerald-100 flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform">
+    <!-- Header Utama: Rapi di HP Sempit & Tanpa Layer translateZ Berlebih yang Menahan Render Menu Mobile -->
+    <header class="sticky top-0 z-40 bg-white border-b border-emerald-900/10 shadow-[0_2px_14px_rgba(20,56,72,0.06)] no-print">
+      <div class="max-w-7xl mx-auto px-3.5 sm:px-6">
+        <div class="flex items-center justify-between gap-2 min-h-[62px] sm:min-h-[74px] py-2">
+          <!-- Brand Logo & Nama Wilayah -->
+          <a href="/" class="flex items-center gap-2.5 sm:gap-3 group min-w-0 flex-1">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white p-1 shadow-sm border border-emerald-100 flex items-center justify-center overflow-hidden shrink-0">
               <img src="/images/gelora/logo-gelora-transparan.png" alt={`Logo ${pengaturan.nama_situs}`} class="w-full h-full object-contain" />
             </div>
-            <div>
-              <div class="font-heading font-extrabold text-base sm:text-lg text-slate-900 leading-tight">
+            <div class="min-w-0">
+              <div class="font-heading font-extrabold text-[15px] sm:text-lg text-slate-900 leading-snug truncate">
                 {pengaturan.nama_situs}
               </div>
-              <div class="text-xs font-semibold text-primary flex items-center gap-1.5">
-                <span class="inline-block w-1.5 h-1.5 rounded-full bg-gelora-maroon"></span>
-                <span>{pengaturan.subjudul_wilayah}</span>
+              <div class="text-[11px] sm:text-xs font-semibold text-primary flex items-center gap-1.5 min-w-0">
+                <span class="inline-block w-1.5 h-1.5 rounded-full bg-gelora-maroon shrink-0"></span>
+                <span class="truncate sm:hidden">Kalurahan Purwosari, Girimulyo</span>
+                <span class="truncate hidden sm:inline">{pengaturan.subjudul_wilayah}</span>
               </div>
             </div>
           </a>
 
-          <!-- Menu Desktop -->
-          <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-1 lg:gap-1.5">
+          <!-- Navigasi Desktop (Konsisten 1 Baris Seragam) -->
+          <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-0.5 xl:gap-1 shrink-0">
             {menuItems.map((item) => {
               const active = isMenuActive(item);
-              const subActive = (item.submenu || []).filter((s) => s.aktif !== false);
-              if (subActive.length > 0) {
-                return (
-                  <div class="relative group">
-                    <a
-                      href={item.tautan}
-                      class={`inline-flex items-center gap-1 px-4 py-2 rounded-full text-sm font-bold transition min-h-[42px] ${
-                        active
-                          ? 'bg-primary text-white shadow-sm'
-                          : 'text-slate-700 hover:bg-white hover:text-primary-dark'
-                      }`}
-                    >
-                      <span>{item.label}</span>
-                      <svg class="w-4 h-4 opacity-75 group-hover:rotate-180 transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                        <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
-                      </svg>
-                    </a>
-                    <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 focus-within:visible focus-within:opacity-100 transition-opacity duration-150 absolute left-0 pt-2.5 w-60 z-50">
-                      <div class="glass-card rounded-2xl p-2 space-y-1">
-                        {subActive.map((sub) => {
-                          const sr = cleanRoute(sub.tautan);
-                          const isSubCurrent = !sub.tautan.includes('?') && sr !== '/' && currentPath.startsWith(sr);
-                          return (
-                            <a
-                              href={sub.tautan}
-                              class={`block px-3.5 py-2.5 rounded-xl text-sm font-semibold transition ${
-                                isSubCurrent
-                                  ? 'bg-primary text-white'
-                                  : 'text-slate-700 hover:bg-primary-soft/80 hover:text-primary-dark'
-                              }`}
-                            >
-                              {sub.label}
-                            </a>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </div>
-                );
-              }
               return (
                 <a
                   href={item.tautan}
-                  class={`inline-flex items-center px-4 py-2 rounded-full text-sm font-bold transition min-h-[42px] ${
+                  class={`inline-flex items-center px-3 xl:px-3.5 py-2 rounded-full text-[13px] xl:text-sm font-bold transition min-h-[38px] whitespace-nowrap ${
                     active
                       ? 'bg-primary text-white shadow-sm'
-                      : 'text-slate-700 hover:bg-white hover:text-primary-dark'
+                      : 'text-slate-700 hover:bg-primary-soft/70 hover:text-primary-dark'
                   }`}
                 >
                   {item.label}
@@ -183,29 +115,20 @@ const waUtamaUrl = waLink(
             })}
           </nav>
 
-          <!-- Tombol WA & Hamburger -->
-          <div class="flex items-center gap-2">
-            <a
-              href={waUtamaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="hidden lg:inline-flex btn-primary text-sm !px-5 !py-2"
-            >
-              <span>Hubungi Kami</span>
-            </a>
-
+          <!-- Tombol Hamburger (HP & Tablet) -->
+          <div class="flex items-center gap-2 shrink-0 lg:hidden">
             <button
               id="mobile-menu-btn"
               type="button"
               aria-expanded="false"
               aria-controls="mobile-menu-panel"
-              aria-label="Buka menu navigasi"
-              class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/90 text-slate-800 border border-slate-200 shadow-sm hover:bg-primary-soft transition"
+              aria-label="Buka menu halaman"
+              class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-stone-50 text-slate-800 border border-slate-200 hover:bg-primary-soft active:scale-95 transition-transform"
             >
-              <svg id="icon-hamburger" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg id="icon-hamburger" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
               </svg>
-              <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
@@ -213,43 +136,42 @@ const waUtamaUrl = waLink(
         </div>
       </div>
 
-      <!-- Menu Mobile -->
-      <div id="mobile-menu-panel" class="hidden md:hidden border-t border-slate-100 bg-white px-4 pt-3 pb-5 space-y-2 shadow-xl">
-        {menuItems.map((item) => {
-          const active = isMenuActive(item);
-          const subActive = (item.submenu || []).filter((s) => s.aktif !== false);
-          return (
-            <div class="space-y-1">
+      <!-- Menu Mobile: Kontainer Scroll Tersendiri, Instan Tanpa Delay, & Seluruh Opsi Konsisten -->
+      <div
+        id="mobile-menu-panel"
+        class="hidden lg:hidden border-t border-slate-200 bg-white max-h-[calc(100dvh-62px)] overflow-y-auto overscroll-contain px-4 pt-3 pb-6 shadow-xl"
+      >
+        <nav aria-label="Menu Halaman Mobile" class="space-y-1.5">
+          {menuItems.map((item) => {
+            const active = isMenuActive(item);
+            return (
               <a
                 href={item.tautan}
-                class={`flex items-center justify-between px-4 py-3 rounded-2xl text-base font-bold min-h-[46px] ${
-                  active ? 'bg-primary text-white' : 'text-slate-800 hover:bg-stone-100'
+                class={`flex items-center justify-between px-4 py-3 rounded-xl text-[15px] font-bold min-h-[46px] border ${
+                  active
+                    ? 'bg-primary text-white border-primary'
+                    : 'bg-stone-50/70 text-slate-800 border-stone-200/80 active:bg-primary-soft'
                 }`}
               >
                 <span>{item.label}</span>
+                <svg
+                  class={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-slate-400'}`}
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
               </a>
-              {subActive.length > 0 && (
-                <div class="pl-4 border-l-2 border-gelora-sage ml-3 space-y-1">
-                  {subActive.map((sub) => (
-                    <a
-                      href={sub.tautan}
-                      class={`block px-3.5 py-2.5 rounded-xl text-sm font-semibold min-h-[44px] ${
-                        currentPath.startsWith(sub.tautan)
-                          ? 'bg-primary-soft text-primary-dark font-bold'
-                          : 'text-slate-700 hover:bg-stone-50'
-                      }`}
-                    >
-                      {sub.label}
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
-          );
-        })}
-        <div class="pt-3 border-t border-stone-200">
+            );
+          })}
+        </nav>
+
+        <div class="pt-3 mt-3 border-t border-stone-200">
           <a href={waUtamaUrl} target="_blank" rel="noopener noreferrer" class="btn-wa w-full text-sm">
-            Chat WhatsApp Pengelola
+            <span>Chat Pengelola via WhatsApp</span>
           </a>
         </div>
       </div>
@@ -259,8 +181,8 @@ const waUtamaUrl = waLink(
       <slot />
     </main>
 
-    <!-- Footer Atmosferik Berlapis Foto Menoreh + Watermark UGM & Pill @geloragirimulyo -->
-    <footer class="relative overflow-hidden text-slate-100 mt-20 no-print">
+    <!-- Footer -->
+    <footer class="relative overflow-hidden text-slate-100 mt-16 pb-16 sm:pb-0 no-print">
       <img
         src="/images/gelora/menoreh.jpg"
         alt=""
@@ -271,7 +193,7 @@ const waUtamaUrl = waLink(
       />
       <div
         class="absolute inset-0"
-        style="background: linear-gradient(180deg, rgba(19, 49, 42, 0.90) 0%, rgba(14, 34, 38, 0.95) 100%);"
+        style="background: linear-gradient(180deg, rgba(19, 49, 42, 0.92) 0%, rgba(14, 34, 38, 0.96) 100%);"
       ></div>
       <img
         src="/images/gelora/lambang-ugm.png"
@@ -282,15 +204,14 @@ const waUtamaUrl = waLink(
         class="pointer-events-none select-none absolute -left-16 -bottom-16 w-80 opacity-[0.06] invert"
       />
 
-      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-10 space-y-10">
-        <!-- Pita Kolaborasi 3 Logo Khas Header Postingan @geloragirimulyo -->
-        <div class="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-white/15">
-          <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/90 text-slate-900 shadow-lg">
-            <img src="/images/gelora/lambang-ugm.png" alt="UGM" class="w-7 h-7 object-contain" />
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-10 space-y-10">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-7 border-b border-white/15">
+          <div class="inline-flex items-center gap-2.5 sm:gap-3 px-3.5 py-2 rounded-full bg-white/95 text-slate-900 shadow-md">
+            <img src="/images/gelora/lambang-ugm.png" alt="UGM" class="w-6 h-6 sm:w-7 sm:h-7 object-contain" />
             <span class="text-[11px] font-extrabold tracking-wide uppercase text-slate-700 hidden sm:inline">Universitas Gadjah Mada</span>
             <span class="w-px h-5 bg-slate-300"></span>
-            <img src="/images/gelora/logo-kknppm.png" alt="KKN-PPM UGM" class="w-7 h-7 object-contain" />
-            <img src="/images/gelora/logo-gelora-transparan.png" alt="Gelora Girimulyo" class="w-8 h-8 object-contain" />
+            <img src="/images/gelora/logo-kknppm.png" alt="KKN-PPM UGM" class="w-6 h-6 sm:w-7 sm:h-7 object-contain" />
+            <img src="/images/gelora/logo-gelora-transparan.png" alt="Gelora Girimulyo" class="w-7 h-7 sm:w-8 sm:h-8 object-contain" />
             <span class="text-xs font-extrabold text-primary-dark pr-1">Gelora Girimulyo</span>
           </div>
 
@@ -299,9 +220,8 @@ const waUtamaUrl = waLink(
               href={pengaturan.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-sm font-semibold text-white transition"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-xs sm:text-sm font-semibold text-white transition"
             >
-              <span>✦</span>
               <span>@geloragirimulyo</span>
               <span>↗</span>
             </a>
@@ -319,31 +239,29 @@ const waUtamaUrl = waLink(
               href={pengaturan.link_maps}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 text-sm font-bold text-sky-200 hover:text-white underline"
+              class="inline-flex items-center gap-1.5 text-sm font-bold text-sky-200 hover:text-white underline"
             >
-              <span>🏛️ Google Maps Balai Desa Purwosari →</span>
+              <span>🏛️ Google Maps Balai Desa Purwosari ↗</span>
             </a>
           </div>
 
           <div>
-            <h3 class="font-heading font-bold text-base text-amber-200 mb-3">Jelajah Dua Padukuhan</h3>
+            <h3 class="font-heading font-bold text-base text-amber-200 mb-3">Halaman Utama</h3>
             <ul class="space-y-2 text-sm text-slate-200/90">
-              <li><a href="/profil" class="hover:text-white transition">Profil Tegalsari &amp; Sabrang Kidul</a></li>
+              <li><a href="/profil" class="hover:text-white transition">Profil Kalurahan &amp; 13 Padukuhan</a></li>
               <li><a href="/tanaman" class="hover:text-white transition">Buku Saku Tegalsari (TOGA, Anggrek, Burung)</a></li>
-              <li><a href="/wisata" class="hover:text-white transition">Wisata &amp; Pricelist Paket (Jadesta)</a></li>
-              <li><a href="/peta" class="hover:text-white transition">Peta Wilayah &amp; Batas 13 Padukuhan</a></li>
-              <li><a href="/hasil-bumi" class="hover:text-white transition">Produk Lokal &amp; Kuliner Khas</a></li>
-              <li><a href="/homestay" class="hover:text-white transition">Homestay Warga Tegalsari (7 Rumah)</a></li>
+              <li><a href="/wisata" class="hover:text-white transition">Daftar Wisata &amp; Paket</a></li>
+              <li><a href="/peta" class="hover:text-white transition">Peta Wilayah &amp; Batas Dusun</a></li>
+              <li><a href="/hasil-bumi" class="hover:text-white transition">UMKM Kopi, Teh, &amp; Produk Warga</a></li>
             </ul>
           </div>
 
           <div>
-            <h3 class="font-heading font-bold text-base text-amber-200 mb-3">Kabar &amp; Rujukan Resmi</h3>
+            <h3 class="font-heading font-bold text-base text-amber-200 mb-3">Akomodasi &amp; Dokumentasi</h3>
             <ul class="space-y-2 text-sm text-slate-200/90">
-              <li><a href="/berita" class="hover:text-white transition">Berita Kegiatan Warga</a></li>
-              <li><a href="/galeri" class="hover:text-white transition">Galeri Dokumentasi</a></li>
-              <li><a href="/publikasi" class="hover:text-white transition">Buku Saku, Guidebook &amp; Flipbook</a></li>
-              <li><a href="/program" class="hover:text-white transition">Arsip Program</a></li>
+              <li><a href="/homestay" class="hover:text-white transition">7 Homestay Warga Tegalsari</a></li>
+              <li><a href="/berita" class="hover:text-white transition">Berita &amp; Cerita Kegiatan Warga</a></li>
+              <li><a href="/galeri" class="hover:text-white transition">Galeri Foto Lapangan</a></li>
               {pengaturan.website_desa && (
                 <li>
                   <a href={pengaturan.website_desa} target="_blank" rel="noopener noreferrer" class="text-sky-200 hover:text-white transition font-semibold">
@@ -354,7 +272,7 @@ const waUtamaUrl = waLink(
               {pengaturan.link_jadesta && (
                 <li>
                   <a href={pengaturan.link_jadesta} target="_blank" rel="noopener noreferrer" class="text-sky-200 hover:text-white transition font-semibold">
-                    Profil Jadesta Kemenparekraf ↗
+                    Profil Desa Wisata di Jadesta ↗
                   </a>
                 </li>
               )}
@@ -362,7 +280,7 @@ const waUtamaUrl = waLink(
           </div>
 
           <div class="space-y-3">
-            <h3 class="font-heading font-bold text-base text-amber-200 mb-3">Hubungi Pengelola</h3>
+            <h3 class="font-heading font-bold text-base text-amber-200 mb-3">Kontak Informasi</h3>
             <p class="text-sm text-slate-200/90 leading-relaxed">
               <strong>{pengaturan.nama_kontak_utama}</strong><br />
               WhatsApp: +{pengaturan.whatsapp_utama}<br />
@@ -371,12 +289,12 @@ const waUtamaUrl = waLink(
             <div class="flex flex-wrap gap-2 pt-1">
               {pengaturan.instagram && (
                 <a href={pengaturan.instagram} target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-semibold transition">
-                  Instagram
+                  Instagram KKN
                 </a>
               )}
               {pengaturan.tiktok && (
                 <a href={pengaturan.tiktok} target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-semibold transition">
-                  TikTok
+                  TikTok KKN
                 </a>
               )}
             </div>
@@ -384,18 +302,18 @@ const waUtamaUrl = waLink(
         </div>
 
         <div class="border-t border-white/15 pt-6 text-center text-xs text-slate-300/80">
-          &copy; {new Date().getFullYear()} {pengaturan.nama_situs}, {pengaturan.subjudul_wilayah}. Dikembangkan bersama Masyarakat &amp; KKN-PPM UGM Gelora Girimulyo.
+          &copy; {new Date().getFullYear()} {pengaturan.nama_situs}, {pengaturan.subjudul_wilayah}. Disusun bersama Warga &amp; KKN-PPM UGM Gelora Girimulyo.
         </div>
       </div>
     </footer>
 
-    <!-- Tombol Kembali ke Atas & WhatsApp Melayang -->
-    <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5 no-print">
+    <!-- Tombol Kembali ke Atas & WhatsApp Melayang (Otomatis Bersembunyi saat Menu Garis 3 Dibuka) -->
+    <div id="floating-actions" class="fixed bottom-4 right-4 z-30 flex flex-col items-end gap-2 no-print">
       <button
         id="back-to-top"
         type="button"
         aria-label="Kembali ke atas halaman"
-        class="hidden items-center justify-center w-11 h-11 rounded-full glass-pill text-slate-800 hover:bg-white transition"
+        class="hidden items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full glass-pill text-slate-800 hover:bg-white transition"
       >
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
@@ -408,9 +326,9 @@ const waUtamaUrl = waLink(
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Hubungi Pengelola via WhatsApp"
-          class="inline-flex items-center gap-2 px-5 py-3 rounded-full btn-wa text-sm shadow-xl ring-2 ring-white/80 min-h-[48px]"
+          class="inline-flex items-center justify-center gap-2 w-12 h-12 sm:w-auto sm:h-auto px-0 sm:px-5 sm:py-3 rounded-full btn-wa text-sm shadow-xl ring-2 ring-white/85"
         >
-          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12.03 2C6.5 2 2.02 6.48 2.02 12.01c0 1.77.46 3.49 1.34 5.01L2 22l5.13-1.34a9.96 9.96 0 004.9 1.29h.01c5.52 0 10-4.48 10-10.01C22.04 6.48 17.56 2 12.03 2zm5.82 14.15c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.97-.31-1.66-.61-2.92-1.26-4.83-4.21-4.98-4.4-.14-.19-1.19-1.58-1.19-3.02 0-1.43.75-2.14 1.02-2.43.27-.29.59-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.83 2.03.9 2.18.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.35 1.45.29.15.46.12.63-.07.17-.2.73-.85.93-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.71-.17 1.39z" />
           </svg>
           <span class="hidden sm:inline">Tanya via WhatsApp</span>
@@ -424,14 +342,24 @@ const waUtamaUrl = waLink(
         var panel = document.getElementById('mobile-menu-panel');
         var iconOpen = document.getElementById('icon-hamburger');
         var iconClose = document.getElementById('icon-close');
+        var floating = document.getElementById('floating-actions');
+
         if (btn && panel) {
           btn.addEventListener('click', function () {
-            var expanded = btn.getAttribute('aria-expanded') === 'true';
-            btn.setAttribute('aria-expanded', String(!expanded));
-            panel.classList.toggle('hidden');
+            var willOpen = panel.classList.contains('hidden');
+            btn.setAttribute('aria-expanded', String(willOpen));
+            if (willOpen) {
+              panel.classList.remove('hidden');
+              document.body.style.overflow = 'hidden';
+              if (floating) floating.classList.add('hidden');
+            } else {
+              panel.classList.add('hidden');
+              document.body.style.overflow = '';
+              if (floating) floating.classList.remove('hidden');
+            }
             if (iconOpen && iconClose) {
-              iconOpen.classList.toggle('hidden');
-              iconClose.classList.toggle('hidden');
+              iconOpen.classList.toggle('hidden', willOpen);
+              iconClose.classList.toggle('hidden', !willOpen);
             }
           });
         }

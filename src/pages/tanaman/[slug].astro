@@ -86,11 +86,6 @@ const galeriFoto = (item.galeri || []).length > 1 ? item.galeri : [];
             <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-primary-dark text-xs font-extrabold shadow-sm">
               {babBadge}
             </span>
-            {lokasiUtama?.kode_label && (
-              <span class="absolute bottom-3 right-3 px-2.5 py-0.5 rounded-full bg-slate-900/85 text-amber-200 font-mono text-xs font-bold">
-                {lokasiUtama.kode_label}
-              </span>
-            )}
           </div>
           {galeriFoto.length > 1 && (
             <div class="flex items-center gap-2 mt-2.5 overflow-x-auto pb-1">

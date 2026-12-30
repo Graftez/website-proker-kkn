@@ -1,51 +1,51 @@
 [
   {
-    "nama_paket": "Paket Tegalsari Village (Eco-Edu TOGA, Anggrek, & Burung)",
+    "nama_paket": "Paket Tegalsari Village (TOGA, Anggrek, & Pengamatan Burung)",
     "wilayah": "Padukuhan Tegalsari",
     "harga_mulai": 50000,
-    "satuan": "per orang / paket",
-    "keterangan": "Kunjungan edukasi biodiversitas kebun TOGA, koleksi anggrek, jelajah lingkungan dusun, serta panduan lokal mengacu Jadesta Desa Wisata Purwosari."
+    "satuan": "per orang",
+    "keterangan": "Kunjungan belajar ke jalur tanaman obat (TOGA), Green House Anggrek, dan pengenalan burung liar bersama warga Tegalsari (acuan Jadesta)."
   },
   {
     "nama_paket": "Paket Kopi Tumpang Sari & Edukasi Kebun",
-    "wilayah": "Tegalsari & Sabrang Kidul",
+    "wilayah": "Padukuhan Tegalsari",
     "harga_mulai": 50000,
-    "satuan": "per orang / paket",
-    "keterangan": "Belajar budidaya dan pengolahan kopi rakyat perbukitan Menoreh (Mountain Botanical Living Museum) beserta pencicipan seduhan lokal."
+    "satuan": "per orang",
+    "keterangan": "Belajar proses kopi kebun warga dari pengolahan pascapanen hingga mencicipi seduhan bersama barista Muda Tumpang Sari."
   },
   {
-    "nama_paket": "Wahana Ayunan Langit Watu Jaran & Susur Goa Kidang",
+    "nama_paket": "Susur Goa Kidang Kencana & Tebing Sabrang Kidul",
     "wilayah": "Padukuhan Sabrang Kidul",
     "harga_mulai": 30000,
-    "satuan": "estimasi tiket wahana / pemandu",
-    "keterangan": "Wisata panorama tebing Menoreh ±800 mdpl dan penelusuran goa karst di kawasan Sabrang Kidul (konfirmasi ketersediaan ke pengelola)."
+    "satuan": "perkiraan biaya pemandu",
+    "keterangan": "Penelusuran Goa Kidang Kencana bersama pemandu lokal dan kunjungan ke bukit pandang di Sabrang Kidul (konfirmasi lebih dulu)."
   },
   {
     "nama_paket": "Paket Nuk Santri",
-    "wilayah": "Jejaring Desa Wisata Purwosari",
+    "wilayah": "Desa Wisata Purwosari",
     "harga_mulai": 25000,
     "satuan": "per orang",
-    "keterangan": "Paket kegiatan edukasi karakter dan kearifan masyarakat pedesaan yang tercatat pada direktori resmi Jadesta Kemenparekraf."
+    "keterangan": "Kegiatan belajar kehidupan pedesaan yang tercantum dalam daftar paket Desa Wisata Purwosari di Jadesta Kemenparekraf."
   },
   {
-    "nama_paket": "Paket Kampung Pramuka / Jelajah Alam Purwosari",
-    "wilayah": "Jejaring Desa Wisata Purwosari",
+    "nama_paket": "Paket Kampung Pramuka Purwosari",
+    "wilayah": "Desa Wisata Purwosari",
     "harga_mulai": 50000,
     "satuan": "per orang",
-    "keterangan": "Kegiatan luar ruang, kepanduan, dan pengenalan ekosistem perbukitan di kawasan Desa Wisata Purwosari (termasuk opsi Curug Glimpang / Terasering)."
+    "keterangan": "Kegiatan luar ruang dan jelajah alam perbukitan Purwosari sesuai daftar paket Jadesta Kemenparekraf."
   },
   {
     "nama_paket": "Paket Glimpang Glamping",
-    "wilayah": "Jejaring Desa Wisata Purwosari",
+    "wilayah": "Desa Wisata Purwosari",
     "harga_mulai": 275000,
-    "satuan": "per paket menginap alam",
-    "keterangan": "Pengalaman berkemah nyaman (glamping) di kesejukan alam perbukitan Purwosari mengacu daftar paket Jadesta Kemenparekraf."
+    "satuan": "per paket kemah",
+    "keterangan": "Paket berkemah di kawasan Prangkokan, Purwosari mengacu daftar paket Jadesta Kemenparekraf."
   },
   {
-    "nama_paket": "Paket Culture (Panembromo, Gamelan, & Tradisi Desa)",
-    "wilayah": "Sabrang Kidul & Desa Wisata Purwosari",
+    "nama_paket": "Paket Culture (Karawitan, Panembromo, & Tradisi Desa)",
+    "wilayah": "Sabrang Kidul & Purwosari",
     "harga_mulai": 285000,
-    "satuan": "per paket kegiatan budaya",
-    "keterangan": "Pengalaman seni budaya tradisional Panembromo, workshop gamelan/kerajinan, dan sajian kuliner khas perbukitan Menoreh."
+    "satuan": "per paket kegiatan",
+    "keterangan": "Belajar gamelan, tembang Panembromo, kesenian desa, dan hidangan tradisional bersama warga."
   }
 ]

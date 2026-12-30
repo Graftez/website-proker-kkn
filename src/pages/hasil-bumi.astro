@@ -8,77 +8,74 @@ const items = hasilBumiList.filter((h) => h.aktif !== false);
 const kategoriSet = ['Semua', ...Array.from(new Set(items.map((h) => h.kategori).filter(Boolean)))];
 ---
 
-<BaseLayout title="Produk Lokal, Kuliner, & Hasil Bumi" description="Produk unggulan, kuliner, dan hasil kebun masyarakat Padukuhan Tegalsari, Sabrang Kidul, & Desa Wisata Purwosari (Kopi Tumpang Sari, Teh Gumilir, Pie Salak, Geblek Numani, & TOGA).">
+<BaseLayout title="UMKM Kopi, Teh, & Produk Warga" description="Kopi Menoreh Tumpang Sari, Kopi Robusta Jebreet, Teh Hijau Gumilir, dan Wedang Uwuh dari Padukuhan Tegalsari, Kalurahan Purwosari.">
   <PageHeader
-    badge="Produk Unggulan & Kuliner Desa Wisata Purwosari"
-    title="Produk Lokal & Hasil Bumi"
-    subtitle="Mengenal ragam produk olahan warga, suvenir kuliner rujukan Jadesta Kemenparekraf, serta hasil kebun TOGA dari kawasan Padukuhan Tegalsari & Sabrang Kidul."
+    badge="UMKM & Olahan Warga · Tegalsari, Purwosari"
+    title="UMKM & Produk Warga"
+    subtitle="Kopi petik merah, teh petani, dan minuman rempah hasil olahan warga di Padukuhan Tegalsari yang terdokumentasi langsung di lapangan."
     bgImage="/images/gelora/persawahan-kulonprogo.jpg"
     variant="forest"
   />
 
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-20 pb-12 space-y-8">
-    <div class="glass-card rounded-3xl p-5 flex items-start gap-3.5 text-sm text-slate-700">
-      <span class="text-xl shrink-0" aria-hidden="true">🧺</span>
-      <div>
-        <strong>Keterangan Pemesanan &amp; Harga UMKM Warga:</strong> Produk UMKM kopi dan teh warga Tegalsari (seperti <strong>Kopi Menoreh Tumpang Sari</strong>, <strong>Kopi Robusta Jebreet</strong>, <strong>Gumilir Tea</strong>, dan <strong>Wedang Uwuh</strong>) saat ini dipasarkan langsung secara luring di etalase/kedai Pendopo Basecamp Tegalsari (melayani pembayaran tunai &amp; QRIS) serta pemesanan WhatsApp tanpa toko lokapasar daring, berdampingan dengan produk kuliner Desa Wisata Purwosari rujukan Jadesta Kemenparekraf.
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-20 pb-12 space-y-7">
+    <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-start gap-3 text-sm text-slate-700">
+      <span class="text-xl shrink-0" aria-hidden="true">☕</span>
+      <div class="leading-relaxed">
+        <strong>Cara Pembelian:</strong> Produk kopi, teh, dan wedang rempah warga Tegalsari saat ini belum dijual lewat aplikasi belanja online seperti Shopee atau Tokopedia. Pengunjung bisa mencicipi dan membeli langsung di kedai Pendopo Basecamp Tegalsari (menerima pembayaran tunai dan QRIS) atau menghubungi nomor WhatsApp pengelola masing-masing produk.
       </div>
     </div>
 
-    <div class="glass-card rounded-full p-2 inline-flex flex-wrap gap-1.5" role="tablist" aria-label="Filter Kategori Hasil Bumi">
+    <div class="filter-bar" role="tablist" aria-label="Filter Kategori Produk">
+      <span class="text-xs font-extrabold text-slate-500 uppercase px-1.5">Jenis:</span>
       {kategoriSet.map((kat, idx) => (
         <button
           type="button"
           data-hb-kat={kat}
-          class={`hb-filter-btn min-h-[42px] px-5 py-2 rounded-full text-sm font-bold transition ${
-            idx === 0
-              ? 'bg-primary text-white shadow-sm'
-              : 'text-slate-700 hover:bg-white/80'
-          }`}
+          class={`hb-filter-btn filter-pill ${idx === 0 ? 'filter-pill-active' : 'filter-pill-inactive'}`}
         >
           {kat}
         </button>
       ))}
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
       {items.map((item) => {
         const urlWa = waLink(
           item.whatsapp_kontak,
-          `Halo ${item.nama_kontak || 'Pengelola Desa Wisata Purwosari'}, saya melihat informasi *${item.nama}* di website Tegalsari & Sabrang Kidul dan ingin menanyakan ketersediaannya.`
+          `Halo ${item.nama_kontak || 'Pengelola UMKM Tegalsari'}, saya melihat produk *${item.nama}* di website Tegalsari & Sabrang Kidul dan ingin bertanya ketersediaannya.`
         );
         return (
           <article
             data-kategori={item.kategori}
-            class="hb-card group editorial-card rounded-[28px] overflow-hidden flex flex-col"
+            class="hb-card group editorial-card rounded-[26px] overflow-hidden flex flex-col"
           >
-            <div class="relative h-52 overflow-hidden">
+            <div class="relative h-56 overflow-hidden">
               <img src={item.foto} alt={item.nama} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
-              <span class="absolute top-3.5 left-3.5 px-3.5 py-1 rounded-full glass-pill text-primary-dark text-xs font-extrabold">
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full glass-pill text-primary-dark text-xs font-extrabold">
                 {item.kategori}
               </span>
             </div>
 
-            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
               <div class="space-y-2.5">
                 <h2 class="font-heading font-extrabold text-xl text-slate-900">{item.nama}</h2>
-                <div class="text-xs font-bold text-primary-dark bg-primary-soft/70 px-3 py-1.5 rounded-xl">
-                  🌱 Musim / Waktu: {item.musim_panen}
+                <div class="text-xs font-bold text-primary-dark bg-primary-soft/75 px-3 py-1.5 rounded-xl">
+                  📌 {item.status_ketersediaan}
                 </div>
-                <p class="text-sm text-slate-600 leading-relaxed pt-1">{item.deskripsi}</p>
+                <p class="text-sm text-slate-700 leading-relaxed pt-1">{item.deskripsi}</p>
                 <p class="text-xs font-medium text-slate-500">
-                  📌 Status: {item.status_ketersediaan}
+                  🌱 Ketersediaan: {item.musim_panen}
                 </p>
               </div>
 
               <div class="pt-3 border-t border-slate-100 space-y-2">
                 <a href={urlWa} target="_blank" rel="noopener noreferrer" class="btn-wa w-full text-sm">
-                  💬 Tanya Ketersediaan via WhatsApp
+                  <span>💬 Hubungi Pengelola via WhatsApp</span>
                 </a>
                 {item.tautan_tanaman && (
-                  <a href={item.tautan_tanaman} class="btn-outline w-full text-xs !py-2">
-                    🌿 Lihat Informasi Botani Tanaman
+                  <a href={item.tautan_tanaman} class="btn-outline w-full text-xs">
+                    <span>🌿 Buka Buku Saku TOGA</span>
                   </a>
                 )}
               </div>
@@ -97,9 +94,9 @@ const kategoriSet = ['Semua', ...Array.from(new Set(items.map((h) => h.kategori)
         btn.addEventListener('click', function () {
           var target = btn.getAttribute('data-hb-kat');
           btns.forEach(function (b) {
-            b.className = 'hb-filter-btn min-h-[42px] px-5 py-2 rounded-full text-sm font-bold transition text-slate-700 hover:bg-white/80';
+            b.className = 'hb-filter-btn filter-pill filter-pill-inactive';
           });
-          btn.className = 'hb-filter-btn min-h-[42px] px-5 py-2 rounded-full text-sm font-bold transition bg-primary text-white shadow-sm';
+          btn.className = 'hb-filter-btn filter-pill filter-pill-active';
           cards.forEach(function (c) {
             if (target === 'Semua' || c.getAttribute('data-kategori') === target) c.classList.remove('hidden');
             else c.classList.add('hidden');

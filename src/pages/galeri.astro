@@ -10,24 +10,21 @@ const kategoriSet = ['Semua', ...Array.from(new Set(fotoList.map((f) => f.katego
 
 <BaseLayout title="Galeri Foto & Dokumentasi" description="Dokumentasi foto keindahan alam Perbukitan Menoreh, wisata, homestay, dan kegiatan masyarakat di Kecamatan Girimulyo.">
   <PageHeader
-    badge="Potret Lanskap & Kegiatan"
-    title="Galeri Dokumentasi"
-    subtitle="Rekaman visual keindahan Perbukitan Menoreh, hamparan hijau Girimulyo, dan kehidupan masyarakat desa. Klik foto untuk tampilan layar penuh."
+    badge="Dokumentasi Lapangan · Girimulyo"
+    title="Galeri Foto"
+    subtitle="Foto hasil dokumentasi kegiatan warga di Tegalsari serta pemandangan kawasan Perbukitan Menoreh di Girimulyo. Ketuk foto untuk melihat ukuran penuh."
     bgImage="/images/gelora/persawahan-kulonprogo.jpg"
     variant="sky"
   />
 
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-20 pb-12 space-y-8">
-    <div class="glass-card rounded-full p-2 inline-flex flex-wrap gap-1.5">
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-20 pb-12 space-y-7">
+    <div class="filter-bar" role="tablist" aria-label="Filter Kategori Galeri">
+      <span class="text-xs font-extrabold text-slate-500 uppercase px-1.5">Kategori:</span>
       {kategoriSet.map((kat, idx) => (
         <button
           type="button"
           data-g-kat={kat}
-          class={`galeri-filter-btn min-h-[42px] px-5 py-2 rounded-full text-sm font-bold transition ${
-            idx === 0
-              ? 'bg-primary text-white shadow-sm'
-              : 'text-slate-700 hover:bg-white/80'
-          }`}
+          class={`galeri-filter-btn filter-pill ${idx === 0 ? 'filter-pill-active' : 'filter-pill-inactive'}`}
         >
           {kat}
         </button>
@@ -177,9 +174,9 @@ const kategoriSet = ['Semua', ...Array.from(new Set(fotoList.map((f) => f.katego
         btn.addEventListener('click', function () {
           var kat = btn.getAttribute('data-g-kat');
           btns.forEach(function (b) {
-            b.className = 'galeri-filter-btn min-h-[42px] px-5 py-2 rounded-full text-sm font-bold transition text-slate-700 hover:bg-white/80';
+            b.className = 'galeri-filter-btn filter-pill filter-pill-inactive';
           });
-          btn.className = 'galeri-filter-btn min-h-[42px] px-5 py-2 rounded-full text-sm font-bold transition bg-primary text-white shadow-sm';
+          btn.className = 'galeri-filter-btn filter-pill filter-pill-active';
           items.forEach(function (it) {
             if (kat === 'Semua' || it.getAttribute('data-kategori') === kat) it.classList.remove('hidden');
             else it.classList.add('hidden');

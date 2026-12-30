@@ -12,7 +12,7 @@
   --gelora-gold: #DFAF5D;
   --gelora-sky: #79B8DE;
 
-  /* Token UI Teduh, Editorial, & Ringan 60/120 FPS */
+  /* Token UI Teduh & Ringan */
   --color-primary: #215746;
   --color-primary-dark: #173F32;
   --color-primary-deep: #112F25;
@@ -31,11 +31,10 @@ html {
   background-color: var(--color-bg);
   color: var(--color-text);
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-size: 16.5px;
+  font-size: 16px;
 }
 
 body {
-  /* TANPA background-attachment: fixed agar GPU hardware-accelerated scrolling aktif 100%! */
   background-color: var(--color-bg);
   background-image: linear-gradient(180deg, #EAF3F7 0%, #F2F7F5 28%, #EFF5F1 70%, #F4F7F4 100%);
   color: var(--color-text);
@@ -50,71 +49,124 @@ h1, h2, h3, h4, h5, h6 {
   color: #0F172A;
 }
 
-/* Tipografi Display Swash khas Postingan @geloragirimulyo */
-.swash-hero {
-  font-family: 'Berkshire Swash', Georgia, serif;
-  letter-spacing: 0.01em;
-  color: #FFFFFF;
-  -webkit-text-stroke: 1px rgba(24, 68, 92, 0.5);
-  text-shadow:
-    0 3px 0 rgba(24, 68, 92, 0.65),
-    0 8px 20px rgba(14, 38, 52, 0.32);
-}
+@layer components {
+  .swash-hero {
+    font-family: 'Berkshire Swash', Georgia, serif;
+    letter-spacing: 0.01em;
+    color: #FFFFFF;
+    -webkit-text-stroke: 1px rgba(24, 68, 92, 0.5);
+    text-shadow:
+      0 3px 0 rgba(24, 68, 92, 0.65),
+      0 8px 20px rgba(14, 38, 52, 0.32);
+  }
 
-.swash-section {
-  font-family: 'Berkshire Swash', Georgia, serif;
-  letter-spacing: 0.01em;
-}
+  .swash-section {
+    font-family: 'Berkshire Swash', Georgia, serif;
+    letter-spacing: 0.01em;
+  }
 
-/* Bayangan teks ringan tanpa CSS filter: drop-shadow() */
-.text-glow-dark {
-  text-shadow: 0 1px 4px rgba(8, 24, 34, 0.52);
-}
+  .text-glow-dark {
+    text-shadow: 0 1px 4px rgba(8, 24, 34, 0.52);
+  }
 
-/*
- * Kartu Frosted Milky-Glass Ringan GPU (Tanpa backdrop-filter berulang yang bikin patah-patah saat scroll!)
- * Menggunakan gradasi kaca susu multi-stop + pantulan tepi putih (specular rim) sehingga visual tetap identik kaca buram di 60/120 FPS.
- */
-.glass-card {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(246, 251, 250, 0.89) 100%);
-  border: 1.5px solid rgba(255, 255, 255, 0.96);
-  box-shadow:
-    0 14px 34px -12px rgba(20, 56, 72, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 1);
-}
+  .glass-card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(246, 251, 250, 0.91) 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.96);
+    box-shadow:
+      0 12px 30px -12px rgba(20, 56, 72, 0.13),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
+  }
 
-.glass-card-dark {
-  background: linear-gradient(145deg, rgba(18, 46, 42, 0.88) 0%, rgba(16, 38, 44, 0.84) 100%);
-  border: 1.5px solid rgba(255, 255, 255, 0.28);
-  box-shadow: 0 16px 36px -12px rgba(8, 24, 24, 0.3);
-}
+  .glass-card-dark {
+    background: linear-gradient(145deg, rgba(18, 46, 42, 0.90) 0%, rgba(16, 38, 44, 0.86) 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 0 16px 36px -12px rgba(8, 24, 24, 0.3);
+  }
 
-.glass-pill {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(244, 250, 252, 0.90) 100%);
-  border: 1.5px solid rgba(255, 255, 255, 0.98);
-  box-shadow: 0 6px 18px -6px rgba(18, 52, 68, 0.16);
-}
+  .glass-pill {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 250, 252, 0.92) 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.98);
+    box-shadow: 0 6px 18px -6px rgba(18, 52, 68, 0.16);
+  }
 
-/* Gelembung Kaca 3D (Glass Orb) Ringan GPU Tanpa Blur Berat */
-.glass-orb {
-  background:
-    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.45) 28%, rgba(230, 244, 248, 0.28) 68%, rgba(255, 255, 255, 0.65) 100%);
-  border: 2px solid rgba(255, 255, 255, 0.9);
-  box-shadow:
-    0 18px 36px -10px rgba(18, 48, 40, 0.24),
-    inset 0 3px 12px rgba(255, 255, 255, 0.9),
-    inset 0 -6px 16px rgba(121, 184, 222, 0.28);
-}
+  .glass-orb {
+    background:
+      radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.45) 28%, rgba(230, 244, 248, 0.28) 68%, rgba(255, 255, 255, 0.65) 100%);
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+      0 18px 36px -10px rgba(18, 48, 40, 0.24),
+      inset 0 3px 12px rgba(255, 255, 255, 0.9),
+      inset 0 -6px 16px rgba(121, 184, 222, 0.28);
+  }
 
-/* Kartu Konten Editorial (hanya menganimasikan transform agar murni di GPU compositor - NFR-AN02) */
-.editorial-card {
-  background: #FFFFFF;
-  border: 1px solid rgba(226, 236, 233, 0.95);
-  box-shadow: 0 10px 26px -10px rgba(24, 58, 70, 0.09);
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.editorial-card:hover {
-  transform: translate3d(0, -3px, 0);
+  .editorial-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(226, 236, 233, 0.95);
+    box-shadow: 0 10px 26px -10px rgba(24, 58, 70, 0.09);
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .editorial-card:hover {
+    transform: translate3d(0, -2px, 0);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full font-bold text-white text-center leading-snug shadow-sm;
+    background: linear-gradient(135deg, #215746 0%, #2E6F59 100%);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    transition: transform 160ms ease, opacity 160ms ease;
+  }
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #173F32 0%, #215746 100%);
+    transform: translate3d(0, -1px, 0);
+  }
+
+  .btn-dark-orange {
+    @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full font-bold text-white text-center leading-snug shadow-sm;
+    background: linear-gradient(135deg, #8C1C38 0%, #A62646 100%);
+    transition: transform 160ms ease, opacity 160ms ease;
+  }
+  .btn-dark-orange:hover {
+    background: linear-gradient(135deg, #6E142B 0%, #8C1C38 100%);
+    transform: translate3d(0, -1px, 0);
+  }
+
+  .btn-wa {
+    @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full font-bold text-white text-center leading-snug shadow-sm;
+    background: linear-gradient(135deg, #1E6B4B 0%, #29855E 100%);
+    transition: transform 160ms ease, opacity 160ms ease;
+  }
+  .btn-wa:hover {
+    background: linear-gradient(135deg, #155238 0%, #1E6B4B 100%);
+    transform: translate3d(0, -1px, 0);
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full font-bold text-center leading-snug;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1.5px solid rgba(33, 87, 70, 0.25);
+    color: var(--color-primary-dark);
+    transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease;
+  }
+  .btn-outline:hover {
+    border-color: var(--color-primary);
+    background: #FFFFFF;
+    transform: translate3d(0, -1px, 0);
+  }
+
+  /* Bar Filter Konsisten di Seluruh Halaman (Rapi di HP & Desktop, tidak membentuk oval raksasa saat turun baris) */
+  .filter-bar {
+    @apply glass-card rounded-2xl p-2.5 flex flex-wrap items-center gap-2;
+  }
+
+  .filter-pill {
+    @apply min-h-[38px] sm:min-h-[40px] px-3.5 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition;
+  }
+  .filter-pill-active {
+    @apply bg-primary text-white border-primary shadow-sm;
+  }
+  .filter-pill-inactive {
+    @apply bg-white/95 text-slate-700 border-slate-200/90 hover:bg-white hover:border-primary hover:text-primary-dark;
+  }
 }
 
 :focus-visible {
@@ -123,56 +175,10 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: 10px;
 }
 
-/* Tombol hanya menganimasikan transform & warna (tanpa transition-all berat) */
-.btn-primary {
-  @apply inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-full font-bold text-white shadow-sm;
-  background: linear-gradient(135deg, #215746 0%, #2E6F59 100%);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  transition: transform 180ms ease, opacity 180ms ease;
-}
-.btn-primary:hover {
-  background: linear-gradient(135deg, #173F32 0%, #215746 100%);
-  transform: translate3d(0, -1px, 0);
-}
-
-.btn-dark-orange {
-  @apply inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-full font-bold text-white shadow-sm;
-  background: linear-gradient(135deg, #8C1C38 0%, #A62646 100%);
-  transition: transform 180ms ease, opacity 180ms ease;
-}
-.btn-dark-orange:hover {
-  background: linear-gradient(135deg, #6E142B 0%, #8C1C38 100%);
-  transform: translate3d(0, -1px, 0);
-}
-
-.btn-wa {
-  @apply inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-full font-bold text-white shadow-sm;
-  background: linear-gradient(135deg, #1E6B4B 0%, #29855E 100%);
-  transition: transform 180ms ease, opacity 180ms ease;
-}
-.btn-wa:hover {
-  background: linear-gradient(135deg, #155238 0%, #1E6B4B 100%);
-  transform: translate3d(0, -1px, 0);
-}
-
-.btn-outline {
-  @apply inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-full font-bold;
-  background: rgba(255, 255, 255, 0.94);
-  border: 1.5px solid rgba(33, 87, 70, 0.25);
-  color: var(--color-primary-dark);
-  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
-}
-.btn-outline:hover {
-  border-color: var(--color-primary);
-  background: #FFFFFF;
-  transform: translate3d(0, -1px, 0);
-}
-
-/* Animasi Masuk Halus Ringan GPU (melepas layer transform setelah tampil agar scroll tetap 120 FPS) */
 .reveal {
   opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 320ms ease-out, transform 320ms ease-out;
+  transform: translateY(10px);
+  transition: opacity 260ms ease-out, transform 260ms ease-out;
 }
 .reveal.is-visible {
   opacity: 1;

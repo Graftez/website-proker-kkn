@@ -60,7 +60,7 @@ const mapPayload = JSON.stringify({
       tipe: 'Homestay',
       nama: h.nama,
       padukuhan: h.padukuhan,
-      ket: `${h.jumlah_kamar} Kamar · Tegalsari`,
+      ket: h.jumlah_kamar > 0 ? `${h.jumlah_kamar} Kamar · Tegalsari` : 'Homestay Warga · Tegalsari',
       url: `/homestay/${h.slug}`,
       gmaps: h.link_maps || '',
       lat: h.koordinat?.lat,
@@ -99,27 +99,27 @@ const mapPayload = JSON.stringify({
   </PageHeader>
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-20 pb-14 space-y-8">
-    <!-- Pemilih Mode Peta -->
-    <div class="glass-card rounded-3xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+    <!-- Pemilih Mode Peta Seragam -->
+    <div class="filter-bar justify-between">
       <div class="flex flex-wrap gap-2" role="tablist" aria-label="Mode Tampilan Peta">
         <button
           id="tab-map-batas"
           type="button"
-          class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold bg-primary text-white shadow-sm transition"
+          class="filter-pill filter-pill-active"
         >
           🗺️ Peta Batas 13 Padukuhan &amp; 7 Homestay
         </button>
         <button
           id="tab-map-webgis"
           type="button"
-          class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/85 text-slate-700 hover:bg-white border border-slate-200 transition"
+          class="filter-pill filter-pill-inactive"
         >
           🌳 WebGIS Pohon (QGIS Rekan)
         </button>
       </div>
 
-      <button id="btn-map-fullscreen" type="button" class="btn-outline !min-h-[38px] !px-4 !py-1.5 text-xs">
-        ⛶ Layar Penuh
+      <button id="btn-map-fullscreen" type="button" class="btn-outline min-h-[38px] px-3.5 py-1.5 text-xs">
+        <span>⛶ Layar Penuh</span>
       </button>
     </div>
 
@@ -509,16 +509,16 @@ const mapPayload = JSON.stringify({
       tabBatas?.addEventListener('click', () => {
         panelBatas?.classList.remove('hidden');
         panelWebgis?.classList.add('hidden');
-        tabBatas.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold bg-primary text-white shadow-sm transition';
-        if (tabWebgis) tabWebgis.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/85 text-slate-700 hover:bg-white border border-slate-200 transition';
+        tabBatas.className = 'filter-pill filter-pill-active';
+        if (tabWebgis) tabWebgis.className = 'filter-pill filter-pill-inactive';
         setTimeout(() => map.invalidateSize(), 60);
       });
 
       tabWebgis?.addEventListener('click', () => {
         panelWebgis?.classList.remove('hidden');
         panelBatas?.classList.add('hidden');
-        tabWebgis.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold bg-primary text-white shadow-sm transition';
-        if (tabBatas) tabBatas.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/85 text-slate-700 hover:bg-white border border-slate-200 transition';
+        tabWebgis.className = 'filter-pill filter-pill-active';
+        if (tabBatas) tabBatas.className = 'filter-pill filter-pill-inactive';
         if (iframe && !iframe.getAttribute('src')) {
           const dataSrc = iframe.getAttribute('data-src');
           if (dataSrc) iframe.setAttribute('src', dataSrc);

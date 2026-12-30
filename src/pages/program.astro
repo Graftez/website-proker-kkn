@@ -2,76 +2,32 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import programList from '../data/program.json';
-import beritaList from '../data/berita.json';
-import publikasiList from '../data/publikasi.json';
-import halamanBebasList from '../data/halaman_bebas.json';
-
-const halamanAktif = halamanBebasList.filter((h) => h.aktif !== false);
 ---
 
-<BaseLayout title="Program & Modul Lanjutan" description="Arsip program kerja warga dan KKN-PPM UGM Gelora Girimulyo beserta halaman informasi tambahan.">
+<BaseLayout title="Program Kegiatan" description="Catatan kegiatan masyarakat Padukuhan Tegalsari dan Sabrang Kidul.">
   <PageHeader
-    badge="Pemberdayaan & Keberlanjutan"
-    title="Arsip Program"
-    subtitle="Dokumentasi program kolaborasi masyarakat bersama KKN-PPM UGM Gelora Girimulyo beserta tautan berita dan publikasi yang dihasilkan."
+    badge="Tegalsari & Sabrang Kidul · Purwosari"
+    title="Program Kegiatan"
+    subtitle="Catatan kegiatan warga dan mahasiswa KKN di Padukuhan Tegalsari serta Sabrang Kidul."
     bgImage="/images/gelora/menoreh.jpg"
     variant="sky"
   />
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-20 pb-12 space-y-12">
-    <section class="grid grid-cols-1 md:grid-cols-2 gap-7">
-      {programList.map((prog) => {
-        const relBerita = beritaList.filter((b) => !b.draf && (prog.tautan_berita || []).includes(b.slug));
-        const relPub = publikasiList.filter((p) => (prog.tautan_publikasi || []).includes(p.slug));
-        return (
-          <article class="editorial-card rounded-[28px] overflow-hidden flex flex-col">
-            <img src={prog.sampul} alt={prog.nama} class="w-full h-56 object-cover" loading="lazy" />
-            <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
-              <div class="space-y-2">
-                <div class="flex items-center gap-2 text-xs font-extrabold">
-                  <span class="px-3 py-1 rounded-full bg-primary-soft text-primary-dark">Tahun {prog.tahun}</span>
-                  <span class="px-3 py-1 rounded-full bg-amber-100/80 text-amber-950">{prog.status}</span>
-                </div>
-                <h2 class="font-heading font-extrabold text-xl text-slate-900">{prog.nama}</h2>
-                <p class="text-sm text-slate-600 leading-relaxed">{prog.deskripsi}</p>
-              </div>
-
-              {(relBerita.length > 0 || relPub.length > 0) && (
-                <div class="pt-4 border-t border-slate-100 space-y-2 text-xs">
-                  <div class="font-extrabold text-slate-900">Luaran &amp; Berita Terkait:</div>
-                  <div class="flex flex-wrap gap-2">
-                    {relBerita.map((b) => (
-                      <a href={`/berita/${b.slug}`} class="px-3 py-1.5 rounded-full bg-primary-soft font-bold text-primary-dark hover:bg-primary hover:text-white transition">
-                        📰 {b.judul}
-                      </a>
-                    ))}
-                    {relPub.map((p) => (
-                      <a href={`/publikasi/${p.slug}`} class="px-3 py-1.5 rounded-full bg-stone-100 font-bold text-slate-800 hover:bg-primary-soft transition">
-                        📖 {p.judul}
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 -mt-6 relative z-20 pb-12">
+    {programList.length === 0 ? (
+      <div class="glass-card rounded-3xl p-8 sm:p-10 text-center space-y-4">
+        <p class="text-slate-700 font-semibold">Kabar kegiatan terbaru warga dan pendokumentasian KKN dapat dibaca melalui halaman Berita.</p>
+        <a href="/berita" class="btn-primary text-sm">Lihat Berita Kegiatan →</a>
+      </div>
+    ) : (
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {programList.map((prog) => (
+          <article class="editorial-card rounded-3xl p-6 space-y-3">
+            <h2 class="font-heading font-extrabold text-lg text-slate-900">{prog.nama}</h2>
+            <p class="text-sm text-slate-600">{prog.deskripsi}</p>
           </article>
-        );
-      })}
-    </section>
-
-    {halamanAktif.length > 0 && (
-      <section class="space-y-4">
-        <h2 class="swash-section text-3xl text-slate-900">Halaman Informasi Tambahan</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {halamanAktif.map((hb) => (
-            <a href={`/p/${hb.slug}`} class="editorial-card rounded-3xl p-6 block">
-              <span class="text-xs font-extrabold text-gelora-maroon uppercase">✦ Informasi Padukuhan</span>
-              <h3 class="font-heading font-extrabold text-lg text-slate-900 mt-1">{hb.judul}</h3>
-              {hb.subjudul && <p class="text-sm text-slate-600 mt-1">{hb.subjudul}</p>}
-            </a>
-          ))}
-        </div>
-      </section>
+        ))}
+      </div>
     )}
   </div>
 </BaseLayout>

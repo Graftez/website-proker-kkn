@@ -8,10 +8,10 @@
     "harga_per_malam": 0,
     "satuan_harga": "",
     "jumlah_kamar": 3,
-    "kapasitas": 6,
-    "alamat_lengkap": "Jl. Tegalsari, RT 007/RW 004, Padukuhan Tegalsari, Purwosari, Girimulyo, Kulon Progo 55674",
-    "ringkasan": "Rumah warga bercat biru muda dengan 3 kamar tidur, ruang salat (mushola), dan teras santai di jalur utama Tegalsari.",
-    "deskripsi": "Homestay Biru berada di tepi Jalan Tegalsari dan mudah dikenali dari dinding terasnya yang berwarna biru muda dengan deretan tanaman hias di halaman depan.\n\nRumah ini menyediakan 3 kamar tidur untuk tamu maupun keluarga yang berkunjung ke Purwosari, dilengkapi ruang salat di dalam rumah serta teras depan yang nyaman untuk duduk santai.",
+    "kapasitas": 0,
+    "alamat_lengkap": "Jl. Tegalsari, Padukuhan Tegalsari, Purwosari, Girimulyo, Kulon Progo 55674",
+    "ringkasan": "Rumah warga bercat biru muda di tepi Jalan Tegalsari dengan 3 kamar tidur, ruang salat (mushola), dan teras santai.",
+    "deskripsi": "Homestay Biru berada di pinggir Jalan Tegalsari dan mudah dikenali dari cat dinding serta keramik terasnya yang berwarna biru muda dengan pot tanaman hias di halaman.\n\nBerdasarkan catatan ulasan tamu di Google Maps, rumah ini memiliki 3 kamar tidur, ruang salat di dalam rumah, serta teras depan yang nyaman untuk duduk beristirahat bersama keluarga.",
     "foto_sampul": "/images/homestay/homestay-biru.jpg",
     "galeri": [
       "/images/homestay/homestay-biru.jpg"
@@ -20,14 +20,9 @@
       "3 Kamar Tidur",
       "Ruang Salat (Mushola)",
       "Teras Duduk Santai",
-      "Kamar Mandi Bersih",
-      "Halaman Parkir"
+      "Halaman Rumah"
     ],
-    "aturan_rumah": [
-      "Hubungi nomor pemilik lebih dulu sebelum datang untuk memastikan kamar kosong.",
-      "Jaga ketenangan lingkungan tetangga terutama pada malam hari.",
-      "Jaga kebersihan kamar dan ruang bersama selama menginap."
-    ],
+    "aturan_rumah": [],
     "koordinat": {
       "lat": -7.7287719,
       "lng": 110.1347226
@@ -43,28 +38,21 @@
     "unggulan": true,
     "harga_per_malam": 0,
     "satuan_harga": "",
-    "jumlah_kamar": 3,
-    "kapasitas": 6,
+    "jumlah_kamar": 0,
+    "kapasitas": 0,
     "alamat_lengkap": "Jl. Tegalsari, RT 006/RW 003, Padukuhan Tegalsari, Purwosari, Girimulyo, Kulon Progo 55674",
-    "ringkasan": "Rumah penginapan warga di RT 006/RW 003 Tegalsari dengan halaman penuh tanaman bunga, kamar rapi, dan sajian masakan rumahan.",
-    "deskripsi": "Arumdalu Homestay terletak di sisi selatan Padukuhan Tegalsari, tidak jauh dari Homestay Biru. Halaman rumahnya ditanami berbagai pot bunga dan anggrek yang terawat rapi.\n\nTamu yang menginap dapat memesan hidangan rumahan buatan pemilik rumah, serta menjangkau lokasi mushola dan titik kegiatan warga dengan berjalan kaki.",
+    "ringkasan": "Rumah penginapan warga di RT 006/RW 003 Tegalsari yang halamannya dipenuhi pot bunga dan anggrek, dekat dengan mushola.",
+    "deskripsi": "Arumdalu Homestay terletak di RT 006/RW 003 Padukuhan Tegalsari, tidak jauh dari Homestay Biru dan pendopo basecamp pengamatan burung. Halaman depannya tampak asri dengan deretan pot bunga dan anggrek yang dirawat pemilik rumah.\n\nMenurut ulasan tamu di Google Maps, kondisi rumahnya bersih dan rapi, letaknya dekat dengan mushola, serta menyediakan masakan rumahan hangat bagi tamu yang menginap.",
     "foto_sampul": "/images/homestay/arumdalu-homestay.jpg",
     "galeri": [
       "/images/homestay/arumdalu-homestay.jpg"
     ],
     "fasilitas": [
-      "3 Kamar Tidur",
-      "Kamar Mandi Bersih",
-      "Teras & Halaman Bunga",
+      "Halaman Bunga & Anggrek",
       "Dekat Mushola",
-      "Opsi Masakan Rumahan",
-      "Area Parkir"
+      "Masakan Rumahan"
     ],
-    "aturan_rumah": [
-      "Konfirmasi jadwal menginap dan jumlah tamu melalui WhatsApp sebelum kedatangan.",
-      "Mohon tidak memetik bunga atau anggrek di halaman rumah tanpa izin pemilik.",
-      "Menghormati tata tertib warga Padukuhan Tegalsari."
-    ],
+    "aturan_rumah": [],
     "koordinat": {
       "lat": -7.7290838,
       "lng": 110.1358639
@@ -76,30 +64,25 @@
     "slug": "homestay-suro",
     "padukuhan": "Tegalsari",
     "nama": "Homestay Suro",
-    "nama_pemilik": "Keluarga Pengelola Homestay Suro",
+    "nama_pemilik": "Pengelola Homestay Suro",
     "unggulan": true,
     "harga_per_malam": 0,
     "satuan_harga": "",
-    "jumlah_kamar": 2,
-    "kapasitas": 4,
+    "jumlah_kamar": 0,
+    "kapasitas": 0,
     "alamat_lengkap": "RT 007/RW 004, Padukuhan Tegalsari, Purwosari, Girimulyo, Kulon Progo 55674",
-    "ringkasan": "Penginapan rumah warga di tengah Padukuhan Tegalsari dengan halaman paving rapi, udara pegunungan sejuk, dan sambutan kekeluargaan.",
-    "deskripsi": "Homestay Suro berada di lingkungan RT 007/RW 004 Padukuhan Tegalsari. Rumahnya memiliki halaman depan berlantai paving dengan pot-pot tanaman gantung di sepanjang teras.\n\nCocok bagi tamu yang mencari tempat istirahat tenang di perbukitan Menoreh sekaligus ingin merasakan suasana keseharian warga desa.",
+    "ringkasan": "Rumah penginapan warga di RT 007/RW 004 Tegalsari dengan halaman paving rapi, pot tanaman gantung, dan suasana tenang.",
+    "deskripsi": "Homestay Suro berada di lingkungan RT 007/RW 004 Padukuhan Tegalsari. Rumahnya memiliki halaman paving yang lega dengan deretan pot tanaman di depan teras.\n\nDalam ulasan Google Maps, tamu yang pernah menginap mencatat sambutan pemilik rumah yang ramah, kamar tidur yang nyaman, serta hidangan masakan rumahan yang segar.",
     "foto_sampul": "/images/homestay/homestay-suro.jpg",
     "galeri": [
       "/images/homestay/homestay-suro.jpg"
     ],
     "fasilitas": [
       "Kamar Tidur Nyaman",
-      "Kamar Mandi Bersih",
-      "Teras & Halaman Paving",
-      "Sajian Masakan Rumahan",
-      "Parkir Kendaraan"
+      "Halaman Paving",
+      "Masakan Rumahan"
     ],
-    "aturan_rumah": [
-      "Kabari pemilik homestay minimal sehari sebelum rencana menginap.",
-      "Menjaga sopan santun dan ketertiban di lingkungan RT setempat."
-    ],
+    "aturan_rumah": [],
     "koordinat": {
       "lat": -7.726058,
       "lng": 110.1340901
@@ -115,26 +98,20 @@
     "unggulan": false,
     "harga_per_malam": 0,
     "satuan_harga": "",
-    "jumlah_kamar": 2,
-    "kapasitas": 4,
+    "jumlah_kamar": 0,
+    "kapasitas": 0,
     "alamat_lengkap": "Padukuhan Tegalsari, Purwosari, Girimulyo, Kulon Progo 55674",
-    "ringkasan": "Rumah warga di sisi utara Tegalsari yang tenang, bersih, dan jauh dari kebisingan jalan raya.",
-    "deskripsi": "Homestay Mawar terletak di bagian utara Padukuhan Tegalsari, dekat jalur menuju pusat Kampung Wisata Tegalsari. Lingkungannya masih dikelilingi pepohonan rimbun sehingga udaranya sejuk sepanjang hari.\n\nTersedia 2 kamar tidur yang bersih dan terawat untuk tamu individu, keluarga kecil, maupun mahasiswa kegiatan lapangan.",
+    "ringkasan": "Penginapan rumah warga di bagian utara Tegalsari yang berudara sejuk, bersih, dan jauh dari bising kendaraan.",
+    "deskripsi": "Homestay Mawar berada di sisi utara Padukuhan Tegalsari dengan papan nama kayu di bagian depan teras dan halaman penuh tanaman pot.\n\nLingkungan sekitarnya masih rimbun oleh pepohonan perbukitan sehingga udaranya bersih, sejuk, dan tenang untuk beristirahat pada malam hari.",
     "foto_sampul": "/images/homestay/homestay-mawar.jpg",
     "galeri": [
       "/images/homestay/homestay-mawar.jpg"
     ],
     "fasilitas": [
-      "2 Kamar Tidur",
-      "Kamar Mandi Bersih",
-      "Teras Rumah Teduh",
-      "Mushola / Ruang Salat",
-      "Parkir Kendaraan"
+      "Teras & Halaman Asri",
+      "Lingkungan Tenang & Sejuk"
     ],
-    "aturan_rumah": [
-      "Konfirmasi ketersediaan kamar terlebih dahulu lewat telepon atau WhatsApp.",
-      "Tidak merokok di dalam kamar tidur dan menjaga kebersihan rumah."
-    ],
+    "aturan_rumah": [],
     "koordinat": {
       "lat": -7.7221695,
       "lng": 110.1342102
@@ -150,24 +127,18 @@
     "unggulan": false,
     "harga_per_malam": 0,
     "satuan_harga": "",
-    "jumlah_kamar": 2,
-    "kapasitas": 4,
+    "jumlah_kamar": 0,
+    "kapasitas": 0,
     "alamat_lengkap": "Jl. Tegalsari, RT 007/RW 004, Padukuhan Tegalsari, Purwosari, Girimulyo, Kulon Progo 55674",
-    "ringkasan": "Rumah penginapan warga di RT 007/RW 004 Tegalsari dengan tanaman teh di kebun belakang serta suguhan teh lokal dan geblek hangat.",
-    "deskripsi": "Homestay Lombok Abang berada di kawasan barat Padukuhan Tegalsari (RT 007/RW 004), berdekatan dengan Homestay Suro. Di halaman belakang rumah masih tumbuh tanaman teh rakyat khas perbukitan Girimulyo.\n\nTamu dapat menikmati suasana pedesaan yang tenang sambil mencicipi seduhan teh lokal dan kudapan geblek hangat saat bersantai.",
+    "ringkasan": "Rumah penginapan warga di RT 007/RW 004 Tegalsari dengan tanaman teh di belakang rumah serta suguhan teh lokal dan geblek.",
+    "deskripsi": "Homestay Lombok Abang terletak di RT 007/RW 004 Padukuhan Tegalsari, tidak jauh dari Homestay Suro. Saat ini belum ada foto tampak bangunan rumah di Google Maps, namun titik lokasi dan nomor kontak pemiliknya tercatat jelas.\n\nDari catatan tamu di Google Maps, di belakang rumah masih tumbuh pohon teh milik keluarga dan tamu biasa disuguhi teh lokal hangat bersama camilan geblek.",
     "foto_sampul": "",
     "galeri": [],
     "fasilitas": [
-      "2 Kamar Tidur",
-      "Kamar Mandi Bersih",
       "Kebun Teh Belakang Rumah",
-      "Suguhan Teh Lokal & Geblek",
-      "Area Parkir"
+      "Suguhan Teh & Geblek"
     ],
-    "aturan_rumah": [
-      "Hubungi pengelola terlebih dahulu untuk menanyakan ketersediaan kamar.",
-      "Menjaga ketertiban dan kebersihan selama berada di lingkungan warga."
-    ],
+    "aturan_rumah": [],
     "koordinat": {
       "lat": -7.7256498,
       "lng": 110.1334942
@@ -183,26 +154,21 @@
     "unggulan": false,
     "harga_per_malam": 0,
     "satuan_harga": "",
-    "jumlah_kamar": 5,
-    "kapasitas": 10,
-    "alamat_lengkap": "RT 006/RW 003, Padukuhan Tegalsari, Purwosari, Girimulyo, Kulon Progo 55674",
-    "ringkasan": "Penginapan berkapasitas 5 kamar di sisi timur Tegalsari yang dilengkapi pendopo/gazebo, kedai teh & kopi lokal, serta area parkir luas.",
-    "deskripsi": "Koppen Homestay berada di sisi timur Padukuhan Tegalsari dengan bangunan dua lantai yang rapi dan halaman parkir cukup lapang untuk rombongan kecil.\n\nSelain kamar menginap, di area ini juga tersedia pendopo/gazebo serta kedai seduhan teh dan kopi kebun perbukitan (Teh Koppen) dengan pemandangan hijau lereng Menoreh.",
+    "jumlah_kamar": 0,
+    "kapasitas": 0,
+    "alamat_lengkap": "Padukuhan Tegalsari, Purwosari, Girimulyo, Kulon Progo 55674",
+    "ringkasan": "Penginapan dua lantai di sisi timur Tegalsari dengan halaman parkir luas, gazebo/pendopo, serta kedai teh dan kopi kebun.",
+    "deskripsi": "Koppen Homestay berada di sisi timur Padukuhan Tegalsari dengan bangunan dua lantai bernuansa putih-abu dan halaman parkir yang cukup luas.\n\nBerdasarkan catatan ulasan di Google Maps, di area ini tersedia pendopo/gazebo, toilet bersih, serta kedai teh dan kopi dengan pemandangan hijau kebun perbukitan.",
     "foto_sampul": "/images/homestay/koppen-homestay.jpg",
     "galeri": [
       "/images/homestay/koppen-homestay.jpg"
     ],
     "fasilitas": [
-      "5 Kamar Tidur",
       "Pendopo & Gazebo",
-      "Kedai Teh & Kopi Lokal",
-      "Toilet & Kamar Mandi Bersih",
-      "Area Parkir Luas"
+      "Kedai Teh & Kopi",
+      "Halaman Parkir Luas"
     ],
-    "aturan_rumah": [
-      "Disarankan memesan lebih awal terutama untuk kunjungan akhir pekan atau rombongan.",
-      "Menjaga kebersihan area pendopo, taman, dan kamar menginap."
-    ],
+    "aturan_rumah": [],
     "koordinat": {
       "lat": -7.7253012,
       "lng": 110.1393667
@@ -219,25 +185,20 @@
     "harga_per_malam": 0,
     "satuan_harga": "",
     "jumlah_kamar": 2,
-    "kapasitas": 4,
+    "kapasitas": 0,
     "alamat_lengkap": "Jl. Tegalsari, Padukuhan Tegalsari, Purwosari, Girimulyo, Kulon Progo 55674",
-    "ringkasan": "Rumah bergaya Jawa dengan pintu kayu ukir, 2 kamar tidur, serta gazebo luar untuk menikmati udara sejuk Tegalsari.",
-    "deskripsi": "Dparasanti Homestay terletak tidak jauh di sebelah barat laut Koppen Homestay, di sepanjang jalur Padukuhan Tegalsari. Bangunan depannya memiliki ciri khas teras Jawa dengan pintu kayu ganda berukir.\n\nPenginapan ini memiliki 2 kamar tidur serta area gazebo di luar rumah yang nyaman dipakai beristirahat sambil melihat pepohonan perbukitan sekitar.",
+    "ringkasan": "Rumah bergaya Jawa berpintu kayu ukir di dekat Koppen Homestay dengan 2 kamar tidur dan gazebo luar.",
+    "deskripsi": "Dparasanti Homestay terletak tidak jauh di sebelah barat laut Koppen Homestay di jalur Padukuhan Tegalsari. Tampilan depannya bergaya rumah Jawa dengan pintu kayu ganda berukir dan lantai teras keramik bersih.\n\nMenurut ulasan tamu di Google Maps, rumah ini menyediakan 2 kamar tidur serta area pendopo/gazebo di luar rumah untuk menikmati suasana perbukitan yang sejuk.",
     "foto_sampul": "/images/homestay/dparasanti-homestay.jpg",
     "galeri": [
       "/images/homestay/dparasanti-homestay.jpg"
     ],
     "fasilitas": [
       "2 Kamar Tidur",
-      "Teras Rumah Jawa & Gazebo",
-      "Kamar Mandi Bersih",
-      "Suasana Tenang & Sejuk",
-      "Area Parkir"
+      "Teras Jawa & Gazebo",
+      "Udara Sejuk Perbukitan"
     ],
-    "aturan_rumah": [
-      "Konfirmasi tanggal kedatangan langsung ke nomor pengelola melalui WhatsApp.",
-      "Menjaga ketenangan dan kebersihan rumah selama menginap."
-    ],
+    "aturan_rumah": [],
     "koordinat": {
       "lat": -7.7247546,
       "lng": 110.1383198

@@ -18,19 +18,19 @@
     "Penggung",
     "Nogosari"
   ],
-  "tagline": "Informasi wilayah, Buku Saku tanaman obat (TOGA), anggrek, dan burung liar di Padukuhan Tegalsari, serta potensi wisata dan homestay warga bersama Padukuhan Sabrang Kidul, Kalurahan Purwosari.",
-  "deskripsi_meta": "Website informasi Padukuhan Tegalsari dan Sabrang Kidul, Kalurahan Purwosari, Girimulyo, Kulon Progo: Buku Saku TOGA, Anggrek, dan Burung, daftar wisata, 7 homestay warga, serta peta batas 13 padukuhan.",
+  "tagline": "Mengenal Padukuhan Tegalsari dan Sabrang Kidul di Kalurahan Purwosari: panduan ringkas tanaman obat (TOGA), anggrek, dan burung liar, kegiatan wisata, UMKM kopi serta teh petani, hingga penginapan rumah warga.",
+  "deskripsi_meta": "Informasi Padukuhan Tegalsari dan Sabrang Kidul, Kalurahan Purwosari, Girimulyo, Kulon Progo: Buku Saku TOGA, Anggrek, dan Burung, wisata alam & budaya, UMKM kopi & teh, 7 homestay warga, serta peta 13 padukuhan.",
   "foto_hero": "/images/gelora/menoreh.jpg",
   "cta_utama_teks": "Buka Buku Saku Tegalsari",
   "cta_utama_link": "/tanaman",
   "cta_kedua_teks": "Daftar Wisata",
   "cta_kedua_link": "/wisata",
-  "sambutan_judul": "Padukuhan Tegalsari & Sabrang Kidul di Kalurahan Purwosari",
-  "sambutan_isi": "Tegalsari dan Sabrang Kidul adalah dua padukuhan yang bertetangga di sisi barat Kalurahan Purwosari, Kapanewon Girimulyo, Kulon Progo. Di Tegalsari, warga mengembangkan dokumentasi tanaman obat keluarga (TOGA), rumah hijau anggrek, pengamatan burung liar, serta deretan homestay warga. Sementara di Sabrang Kidul terdapat kawasan Goa Kidang Kencana, tebing pemandangan Ayunan Langit, kebun salak, dan Sanggar Seni Tirta Laras. Website ini disiapkan untuk dua padukuhan tersebut lebih dulu, dan bisa diperluas untuk seluruh 13 padukuhan di Kalurahan Purwosari.",
+  "sambutan_judul": "Bertetangga di Lereng Barat Purwosari",
+  "sambutan_isi": "Tegalsari dan Sabrang Kidul adalah dua padukuhan yang letaknya berdampingan di sisi barat Kalurahan Purwosari, Kapanewon Girimulyo, Kulon Progo. Di Tegalsari, warga merawat kebun tanaman obat keluarga (TOGA), rumah hijau anggrek, jalur pengamatan burung liar, usaha kopi dan teh kebun sendiri, serta tujuh rumah warga yang membuka penginapan (homestay). Bergeser sedikit ke selatan di Sabrang Kidul, ada Goa Kidang Kencana, bukit pandang bekas wahana Ayunan Langit, kebun salak, dan kegiatan gamelan di Sanggar Seni Tirta Laras. Website ini merangkum informasi kedua padukuhan tersebut sekaligus menyertakan peta batas seluruh 13 padukuhan di Kalurahan Purwosari.",
   "alamat": "Balai Kalurahan Purwosari: Padukuhan Patihombo, Kalurahan Purwosari, Kapanewon Girimulyo, Kabupaten Kulon Progo, DIY 55674",
   "whatsapp_utama": "6281327963350",
   "whatsapp_kalurahan": "6281325553142",
-  "nama_kontak_utama": "Pengelola Desa Wisata Purwosari (Dewi Puri)",
+  "nama_kontak_utama": "Pengelola Desa Wisata Purwosari",
   "email": "kalurahanpurwosari@gmail.com",
   "instagram": "https://www.instagram.com/geloragirimulyo/",
   "instagram_kalurahan": "https://www.instagram.com/kalurahan_purwosari.kp/",
@@ -50,10 +50,10 @@
   },
   "webgis": {
     "url": "https://tianova97-web.github.io/latihan-webgis-pohon/",
-    "judul": "Peta Wilayah, Titik Balai Kalurahan, & Batas 13 Padukuhan Purwosari",
-    "penyusun": "Tim KKN-PPM UGM Gelora Girimulyo · Sumber Spasial BIG & Pemprov DIY",
-    "status": "Batas 13 Padukuhan & 7 Titik Homestay Aktif",
-    "deskripsi": "Peta ringan Kalurahan Purwosari dengan titik Balai Desa Purwosari, batas aktual 13 padukuhan, lokasi 7 homestay warga, serta tab WebGIS pemetaan pohon."
+    "judul": "Peta Wilayah, Balai Kalurahan, & Batas 13 Padukuhan Purwosari",
+    "penyusun": "Tim KKN-PPM UGM Gelora Girimulyo · Data Batas BIG & Pemprov DIY",
+    "status": "Batas 13 Padukuhan & 7 Homestay Aktif",
+    "deskripsi": "Peta Kalurahan Purwosari yang memuat titik Balai Desa di Patihombo, batas 13 padukuhan, lokasi 7 homestay warga Tegalsari, serta tab WebGIS pemetaan pohon."
   },
   "domain_qr": "",
   "tema_palet": "gelora-girimulyo",
@@ -66,10 +66,10 @@
     "text": "#1E293B"
   },
   "statistik": [
-    { "angka": 13, "satuan": " Dukuh", "label": "Se-Kalurahan Purwosari (2 Fokus Awal)" },
+    { "angka": 13, "satuan": " Dukuh", "label": "Se-Kalurahan Purwosari" },
     { "angka": 3, "satuan": " Bab", "label": "Buku Saku (TOGA, Anggrek, Burung)" },
-    { "angka": 7, "satuan": "", "label": "Homestay Warga Terpetakan" },
-    { "angka": 1947, "satuan": "", "label": "Tahun Berdiri Kalurahan (1 Jan)" }
+    { "angka": 7, "satuan": "", "label": "Homestay Warga Tegalsari" },
+    { "angka": 1947, "satuan": "", "label": "Tahun Berdiri Purwosari (1 Jan)" }
   ],
   "pin_admin_demo": "tegalsari2026"
 }

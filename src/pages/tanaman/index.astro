@@ -12,29 +12,29 @@ const babInfo = [
     id: 'Semua',
     icon: '📗',
     label: 'Semua Isi Buku Saku',
-    sub: `${tanamanList.length} Entri Lengkap`,
+    sub: `${tanamanList.length} Spesies`,
     desc: 'Menampilkan seluruh isi Buku Saku Padukuhan Tegalsari (TOGA, Anggrek, dan Burung).'
   },
   {
     id: 'TOGA',
     icon: '🌿',
     label: 'Bab 1 · TOGA',
-    sub: `${countToga} Tanaman Berkhasiat`,
-    desc: 'Seluruh tanaman obat keluarga & rempah berkhasiat beserta takaran pengolahan aman sesuai FROTI Kemenkes.'
+    sub: `${countToga} Tanaman`,
+    desc: 'Tanaman obat keluarga & rempah di Tegalsari beserta manfaat dan takaran pengolahan aman.'
   },
   {
     id: 'Anggrek',
     icon: '🌸',
     label: 'Bab 2 · Anggrek',
-    sub: `${countAnggrek} Jenis Anggrek Terverifikasi`,
-    desc: 'Dokumentasi anggrek Green House & pekarangan Tegalsari (UGM–BRIN–UNY–UNE ACIAR) berbasis nama ilmiah Latin.'
+    sub: `${countAnggrek} Spesies`,
+    desc: 'Koleksi anggrek di Green House & pekarangan Tegalsari yang dicatat dengan nama ilmiah Latin.'
   },
   {
     id: 'Burung',
     icon: '🐦',
     label: 'Bab 3 · Burung',
-    sub: `${countBurung} Spesies Terverifikasi`,
-    desc: ' Burung liar Tegalsari & Purwosari dari Poster PKK RT 006, Survei Biodiversitas 2025 (56 spesies), & Lestari Purwosari.'
+    sub: `${countBurung} Spesies`,
+    desc: 'Burung liar di Tegalsari & Purwosari dari Poster PKK RT 006, Survei 2025, dan catatan Lestari Purwosari.'
   }
 ];
 
@@ -100,7 +100,7 @@ function badgeLabel(kat) {
     <div class="glass-card p-4 sm:p-5 rounded-3xl flex flex-col md:flex-row gap-4 md:items-center md:justify-between no-print">
       <div class="text-sm text-slate-700">
         <strong id="bab-active-heading" class="text-primary-dark font-extrabold">📗 Menampilkan Semua Bab Buku Saku</strong>
-        <span class="hidden sm:inline"> — Klik kartu spesies untuk membaca lembar lengkap atau pindai QR di lapangan.</span>
+        <span class="hidden sm:inline"> · Ketuk salah satu kartu untuk membaca penjelasan lengkapnya.</span>
       </div>
 
       <div class="relative w-full md:w-88">
@@ -189,14 +189,9 @@ function badgeLabel(kat) {
                 decoding="async"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></div>
-              <span class="absolute top-3.5 left-3.5 px-3.5 py-1 rounded-full glass-pill text-primary-dark text-xs font-extrabold">
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full glass-pill text-primary-dark text-xs font-extrabold">
                 {badgeLabel(t.kategori)}
               </span>
-              {kodeUtama && (
-                <span class="absolute bottom-3 right-3.5 px-2.5 py-0.5 rounded-full bg-slate-950/80 text-amber-200 font-mono text-[11px] font-bold">
-                  {kodeUtama}
-                </span>
-              )}
             </a>
 
             <div class="p-6 flex-1 flex flex-col justify-between space-y-4">

@@ -21,44 +21,54 @@
     "tautan": "/tanaman",
     "urutan": 3,
     "aktif": true,
-    "submenu": [
-      { "label": "📗 Semua Isi Buku Saku", "tautan": "/tanaman", "aktif": true },
-      { "label": "🌿 Bab 1: TOGA (Tanaman Berkhasiat)", "tautan": "/tanaman?bab=TOGA", "aktif": true },
-      { "label": "🌸 Bab 2: Anggrek Lokal", "tautan": "/tanaman?bab=Anggrek", "aktif": true },
-      { "label": "🐦 Bab 3: Burung Liar", "tautan": "/tanaman?bab=Burung", "aktif": true }
-    ]
+    "submenu": []
   },
   {
-    "id": "jelajah",
-    "label": "Wisata & Peta",
+    "id": "wisata",
+    "label": "Wisata",
     "tautan": "/wisata",
     "urutan": 4,
     "aktif": true,
-    "submenu": [
-      { "label": "Wisata & Pricelist Paket", "tautan": "/wisata", "aktif": true },
-      { "label": "Peta Wilayah & Batas Padukuhan", "tautan": "/peta", "aktif": true },
-      { "label": "Produk Lokal & Kuliner", "tautan": "/hasil-bumi", "aktif": true }
-    ]
+    "submenu": []
   },
   {
-    "id": "homestay",
-    "label": "Homestay",
-    "tautan": "/homestay",
+    "id": "peta",
+    "label": "Peta Wilayah",
+    "tautan": "/peta",
     "urutan": 5,
     "aktif": true,
     "submenu": []
   },
   {
-    "id": "kabar",
-    "label": "Kabar & Publikasi",
-    "tautan": "/berita",
+    "id": "produk",
+    "label": "UMKM & Produk",
+    "tautan": "/hasil-bumi",
     "urutan": 6,
     "aktif": true,
-    "submenu": [
-      { "label": "Berita Kegiatan Warga", "tautan": "/berita", "aktif": true },
-      { "label": "Publikasi & Flipbook", "tautan": "/publikasi", "aktif": true },
-      { "label": "Galeri Dokumentasi", "tautan": "/galeri", "aktif": true },
-      { "label": "Program & Arsip", "tautan": "/program", "aktif": true }
-    ]
+    "submenu": []
+  },
+  {
+    "id": "homestay",
+    "label": "Homestay",
+    "tautan": "/homestay",
+    "urutan": 7,
+    "aktif": true,
+    "submenu": []
+  },
+  {
+    "id": "berita",
+    "label": "Berita",
+    "tautan": "/berita",
+    "urutan": 8,
+    "aktif": true,
+    "submenu": []
+  },
+  {
+    "id": "galeri",
+    "label": "Galeri",
+    "tautan": "/galeri",
+    "urutan": 9,
+    "aktif": true,
+    "submenu": []
   }
 ]
