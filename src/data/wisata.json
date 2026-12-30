@@ -71,36 +71,39 @@
   {
     "slug": "jalur-birdwatching-bukit-tegalsari",
     "padukuhan": "Tegalsari",
-    "nama": "Bird Watching & Fotografi Alam Tegalsari",
+    "nama": "Bird Watching, Fotografi Alam, & Adopsi Sarang 'Mupu Susuh'",
     "kategori": "Alam",
     "unggulan": true,
-    "sumber_referensi": "Lestari Purwosari Biodiversity Tourism – Guidebook Desa Wisata Purwosari",
-    "ringkasan": "Pengamatan burung liar dan fotografi satwa di kebun pepohonan serta aliran sungai kecil Padukuhan Tegalsari.",
-    "deskripsi": "Kebun campuran yang rimbun dan komitmen warga melarang perburuan burung membuat Padukuhan Tegalsari menjadi habitat penting berbagai burung liar. Mengacu pada Poster Keanekaragaman Burung PKK RT 006 Tegalsari (2026), terdapat 9 jenis yang tercatat di berbagai blok seperti Gondang, Nongko, Bandol, Bedatan, Serungge, dan Nggayam — mulai dari raja-udang meninting, takur tulung tumpuk (endemik Jawa dilindungi), burung madu jawa, cucak delima, cabai bunga api, pelanduk semak, cipoh kacat, burung madu sriganti, hingga delimukan zamrud.\n\nKegiatan Bird Watching dan fotografi alam ini dikelola bersama warga dan pemandu lokal Lestari Purwosari Biodiversity Tourism di Tegalsari.",
-    "foto_sampul": "/images/spesies/raja-udang-meninting.jpg",
+    "sumber_referensi": "Lestari Purwosari Biodiversity Tourism · Survei Burung Indonesia & Kanopi Indonesia 2025 · Perkal No. 9/2022",
+    "ringkasan": "Pengamatan ratusan spesies burung liar, fasilitas feeding spot & hiding spot fotografi alam, serta program konservasi adopsi sarang 'Mupu Susuh' di Tegalsari.",
+    "deskripsi": "Berlandaskan Peraturan Kalurahan (Perkal) Purwosari No. 9 Tahun 2022 tentang Pelestarian Lingkungan Hidup, kebun agroforestri warga Tegalsari yang ditanami kopi, cengkeh, kapulaga, dan pohon buah kini menjadi habitat aman bagi satwa liar. Survei sistematis 'amatiDesa' 2025 (Burung Indonesia, Yayasan Kanopi Indonesia, Pemkal Purwosari, & Lestari Purwosari) pada 28 grid mencatat 56 spesies burung (termasuk spesies Genting empuloh janggut serta spesies Rentan kacamata biasa dan cucak delima), sementara inventarisasi lapangan lintas musim komunitas Lestari Purwosari mencatat sekitar 120 jenis burung residen maupun migran (termasuk takur tulung tumpuk, burung madu jawa, cekakak jawa, dan elang-alap jambul), berdampingan dengan bioindikator mata air bersih capung jarum endemik Jawa (Drepanosticta sundana).\n\nDi pendopo basecamp Tegalsari—yang menyatu dengan kedai Kopi Menoreh Tumpang Sari—tersedia titik pakan alami terbuka (feeding spot 'sedekah alam') serta bilik pengamatan permanen berparanet hitam (hiding spot) agar fotografer dapat memotret satwa tanpa membuat burung terganggu. Warga juga menjalankan inovasi konservasi 'Mupu Susuh' (adopsi sarang burung liar hingga anakan berhasil terbang mandiri, telah berjalan 27 kali) yang manfaat ekonominya ikut menghidupkan homestay warga serta membantu renovasi mushola dusun.",
+    "foto_sampul": "/images/kkn/burung-feeding-spot-tegalsari.jpg",
     "galeri": [
-      "/images/spesies/raja-udang-meninting.jpg",
+      "/images/kkn/burung-feeding-spot-tegalsari.jpg",
+      "/images/kkn/burung-hiding-spot-tegalsari.jpg",
+      "/images/kkn/poster-burung-purwosari-2025.jpg",
       "/images/kkn/poster-burung-tegalsari.jpg",
-      "/images/spesies/takur-tulung-tumpuk.jpg",
-      "/images/spesies/burung-madu-jawa.jpg"
+      "/images/spesies/cekakak-jawa.jpg",
+      "/images/spesies/takur-tulung-tumpuk.jpg"
     ],
-    "jam_operasional": "Pagi 05.30 – 09.30 WIB & Sore 15.30 – 17.30 WIB",
-    "harga": "Mulai Rp 50.000 / orang (Konfirmasi jadwal pendampingan pemandu lokal)",
+    "jam_operasional": "Pagi 05.30 – 09.30 WIB & Sore 15.30 – 17.30 WIB (Hiding spot tersedia seharian sesuai reservasi)",
+    "harga": "Mulai Rp 50.000 / orang · Donasi Adopsi Sarang 'Mupu Susuh' mulai Rp 200.000 – Rp 1.500.000 (Konfirmasi ke pengelola)",
     "fasilitas": [
-      "Jalur Pengamatan Kebun & Bukit",
-      "Pemandu Bird Watching Lokal",
-      "Buku Saku Bab Burung",
-      "Dekat Homestay Tegalsari"
+      "Hiding Spot Fotografi Permanen",
+      "Feeding Spot 'Sedekah Alam'",
+      "Pemandu Lokal Lestari Purwosari",
+      "Kedai Kopi Menoreh Tumpang Sari",
+      "Buku Saku Bab Burung & Dekat Homestay"
     ],
-    "waktu_terbaik": "Pagi hari pukul 06.00 – 08.30 WIB saat burung aktif mencari makan.",
-    "tips": "Gunakan pakaian berwarna gelap atau kalem (hijau tua, cokelat, abu-abu), bawa teropong atau kamera lensa jauh, dan hindari berbicara keras.",
+    "waktu_terbaik": "Pagi hari pukul 05.30 – 08.30 WIB saat burung aktif mencari makan di sekitar kanopi dan feeding spot.",
+    "tips": "Gunakan pakaian berwarna gelap atau kalem (hijau tua, cokelat, hitam), manfaatkan hiding spot agar burung tidak stres, dan dilarang memutar suara pikat berlebihan.",
     "koordinat": {
       "lat": -7.7245,
       "lng": 110.1345
     },
     "link_maps": "https://www.google.com/maps/search/?api=1&query=-7.7245,110.1345",
     "whatsapp_pengelola": "6281376983531",
-    "nama_pengelola": "Tegar (Lestari Purwosari Biodiversity Tourism – Tegalsari)"
+    "nama_pengelola": "Mas Tegar (Lestari Purwosari Biodiversity Tourism – Tegalsari)"
   },
   {
     "slug": "susur-goa-kidang-kencono-sabrang-kidul",

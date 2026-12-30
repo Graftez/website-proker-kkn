@@ -3833,37 +3833,38 @@
     "foto_utama": "/images/spesies/raja-udang-meninting.jpg",
     "galeri": [
       "/images/spesies/raja-udang-meninting.jpg",
-      "/images/kkn/poster-burung-tegalsari.jpg"
+      "/images/kkn/poster-burung-tegalsari.jpg",
+      "/images/kkn/poster-burung-purwosari-2025.jpg"
     ],
-    "kredit_foto": "Wikimedia Commons (Blue-eared_Kingfisher_0A2A2569.jpg) · Data: Poster Burung PKK RT 006 Tegalsari (2026)",
-    "manfaat_utama": "Burung perairan berukuran kecil (± 15 cm) berbulu biru kobalt dan dada jingga yang tercatat di wilayah Gondang, Tegalsari — berperan mengendalikan serangga dan menjadi indikator perairan bersih.",
-    "deskripsi": "Raja-udang berukuran mungil (± 15–16 cm) berparuh lurus runcing dengan punggung biru kobalt mengilap, penutup telinga (pipi) biru tua, serta dada dan perut jingga pekat. Pada Poster Keanekaragaman Burung PKK RT 006 Tegalsari (2026), spesies ini menjadi ikon utama dan tercatat ditemukan di area kebun dan hutan wilayah Gondang.",
+    "kredit_foto": "Wikimedia Commons (Blue-eared_Kingfisher_0A2A2569.jpg) · Data: Poster PKK RT 006 (2026) & Survei Burung Purwosari (2025)",
+    "manfaat_utama": "Burung perairan berukuran kecil (± 15 cm) berbulu biru kobalt dan dada jingga yang tercatat di Gondang & aliran sungai Purwosari — pengendali serangga air dan indikator perairan bersih.",
+    "deskripsi": "Raja-udang berukuran mungil (± 15–16 cm) berparuh lurus runcing dengan punggung biru kobalt mengilap, penutup telinga (pipi) biru tua, serta dada dan perut jingga pekat. Tercatat sekaligus pada Poster Keanekaragaman Burung PKK RT 006 Tegalsari (2026) di wilayah Gondang dan pada Poster Survei Burung Kalurahan Purwosari 2025 (Kanopi Indonesia & Burung Indonesia).",
     "bagian_dimanfaatkan": [
-      "Makanan: Serangga, ikan kecil",
-      "Habitat: Kebun, hutan (ditemukan di Gondang)",
-      "Sarang: Lubang pada tebing tanah",
-      "Status IUCN: Least Concern (LC)"
+      "Makanan: Serangga air, udang & ikan kecil",
+      "Habitat: Aliran sungai bersih, kebun & hutan (Gondang & Kali Cebong)",
+      "Sarang: Lubang galian pada tebing tanah",
+      "Status: IUCN Least Concern (LC) · Dilindungi Perkal Purwosari No. 9/2022"
     ],
-    "manfaat": "Berperan sebagai pengendali populasi serangga dan predator alami ikan kecil di perairan perbukitan, sekaligus menjadi bioindikator alami sungai kecil dan sumber air yang masih bersih. (Catatan: rincian hasil survei lapangan tambahan akan diperbarui setelah pendataan burung selesai.)",
-    "cara_pengolahan": "Tips pengamatan: amati secara tenang dari jarak aman di sekitar aliran air dan tebing tanah teduh area Gondang pada pagi hari (06.00 – 08.30 WIB).",
-    "peringatan": "Jangan berburu burung liar, jangan mengganggu lubang sarangnya di tebing tanah, lestarikan pepohonan dan kebersihan aliran air sesuai ajakan konservasi PKK RT 006 Tegalsari.",
+    "manfaat": "Berperan sebagai pengendali populasi serangga air dan predator alami ikan kecil di sungai perbukitan, sekaligus menjadi bioindikator alami aliran air pegunungan yang masih jernih bebas pencemaran bersama capung jarum endemik Jawa (Drepanosticta sundana).",
+    "cara_pengolahan": "Tips pengamatan: amati secara tenang menggunakan pakaian warna gelap dari jarak aman di sekitar aliran sungai kecil dan tebing tanah teduh area Gondang atau Kali Cebong pada pagi hari (06.00 – 08.30 WIB).",
+    "peringatan": "Dilindungi Peraturan Kalurahan Purwosari No. 9 Tahun 2022 tentang Pelestarian Lingkungan Hidup. Dilarang berburu, menjerat, atau mengganggu lubang sarangnya di tebing tanah sungai.",
     "sumber_rujukan": [
       "Poster \"Merayakan Keanekaragaman Burung di Sekitar Kita\" – PKK RT 006 Tegalsari (2026).",
-      "MacKinnon, J., Phillipps, K., & van Balen, B. (2010). Burung-Burung di Sumatera, Jawa, Bali, dan Kalimantan. Burung Indonesia.",
-      "BirdLife International / IUCN Red List – Alcedo meninting."
+      "Poster \"Burung-Burung di Kalurahan Purwosari\" – Kanopi Indonesia, Burung Indonesia, Pemkal Purwosari, & Lestari Purwosari (2025).",
+      "MacKinnon, J., Phillipps, K., & van Balen, B. (2010). Burung-Burung di Sumatera, Jawa, Bali, dan Kalimantan. Burung Indonesia."
     ],
-    "info_musim": "Burung menetap (residen) sepanjang tahun; catatan detail hasil survei lapangan menyusul.",
+    "info_musim": "Burung menetap (residen) sepanjang tahun di aliran sungai perbukitan Tegalsari & Purwosari.",
     "lokasi_tanam": [
       {
         "kode_label": "BRG-001",
         "area_slug": "jalur-birdwatching",
         "zona_kode": "bab-burung",
-        "nama_area": "Kebun, Hutan & Aliran Air Gondang, Tegalsari",
+        "nama_area": "Aliran Air, Kebun & Hutan Gondang – Kali Cebong, Tegalsari",
         "posisi_x": 20,
         "posisi_y": 20,
         "jumlah": 1,
         "aktif": true,
-        "catatan": "Tercatat pada Poster Keanekaragaman Burung PKK RT 006 Tegalsari (2026)"
+        "catatan": "Terverifikasi pada Poster PKK RT 006 Tegalsari (2026) & Survei Burung Purwosari (2025)"
       }
     ]
   },
@@ -3881,37 +3882,38 @@
     "foto_utama": "/images/spesies/takur-tulung-tumpuk.jpg",
     "galeri": [
       "/images/spesies/takur-tulung-tumpuk.jpg",
+      "/images/kkn/poster-burung-purwosari-2025.jpg",
       "/images/kkn/poster-burung-tegalsari.jpg"
     ],
-    "kredit_foto": "Wikimedia Commons (Black-banded_Barbet_0A2A0973.jpg) · Data: Poster Burung PKK RT 006 Tegalsari (2026)",
-    "manfaat_utama": "Burung endemik Pulau Jawa yang dilindungi undang-undang, tercatat di kawasan Nongko, Tegalsari — berperan penting sebagai penyebar biji pepohonan kebun dan hutan.",
-    "deskripsi": "Burung pemakan buah bertubuh gempal (± 26 cm) berbulu dominan hijau cerah dengan mahkota kuning, tenggorokan merah mencolok, pita hitam di bawah dada, serta paruh hitam tebal kuat. Pada Poster Keanekaragaman Burung PKK RT 006 Tegalsari (2026), takur tulung tumpuk tercatat menghuni kebun dan hutan di wilayah Nongko.",
+    "kredit_foto": "Wikimedia Commons (Black-banded_Barbet_0A2A0973.jpg) · Data: Poster PKK RT 006 (2026) & Survei Burung Purwosari (2025)",
+    "manfaat_utama": "Burung pemakan buah endemik Pulau Jawa yang dilindungi undang-undang, tercatat di kawasan Nongko, Tegalsari — penyebar biji utama pepohonan hutan rakyat.",
+    "deskripsi": "Burung pemakan buah bertubuh gempal (± 26 cm) berbulu dominan hijau cerah menyerupai dedaunan dengan mahkota kuning, tenggorokan merah mencolok, pita hitam di bawah dada, serta paruh hitam tebal berbulu kejur di pangkalnya. Tercatat baik pada Poster PKK RT 006 Tegalsari (wilayah Nongko) maupun sebagai salah satu dari 8 burung endemik unggulan pada Poster Survei Burung Kalurahan Purwosari 2025.",
     "bagian_dimanfaatkan": [
-      "Makanan: Buah pepaya, melinjo, & buah pohon kebun",
-      "Habitat: Kebun, hutan (ditemukan di Nongko)",
-      "Sarang: Lubang pada pohon kayu lapuk",
-      "Status: Endemik Jawa · Dilindungi UU (P.106/2018) · IUCN Near Threatened (NT)"
+      "Makanan: Buah pepaya, beringin/ara, melinjo, & buah pohon kebun",
+      "Habitat: Hutan tanaman campuran & kebun agroforestri (Nongko / Nangka)",
+      "Sarang: Lubang pahatan pada batang pohon kayu lapuk",
+      "Status: Endemik Jawa · Dilindungi UU (P.106/2018) & Perkal 9/2022 · IUCN Near Threatened (NT)"
     ],
-    "manfaat": "Sebagai burung pemakan buah (frugivora), takur tulung tumpuk berperan besar menyebarkan biji berbagai pohon buah dan menjaga regenerasi serta keseimbangan ekosistem hutan rakyat Perbukitan Menoreh.",
-    "cara_pengolahan": "Tips pengamatan: sering terdeteksi lebih dulu dari suaranya yang berulang keras seperti \"tulung-tumpuk... tulung-tumpuk\" dari tajuk atas pohon berbuah di area Nongko pada pagi hari.",
-    "peringatan": "SATWA ENDEMIK PULAU JAWA & DILINDUNGI UNDANG-UNDANG (Permen LHK No. P.106/2018). Dilarang keras memburu, menangkap, memelihara, maupun menebang pohon kayu lapuk tempat bersarangnya.",
+    "manfaat": "Sebagai burung frugivora berukuran sedang, takur tulung tumpuk berperan vital memencarkan biji pohon buah dan pohon hutan berkanopi tinggi sehingga regenerasi alami hutan rakyat Menoreh terus berlangsung.",
+    "cara_pengolahan": "Tips pengamatan: sering terdeteksi lebih dulu dari suaranya yang nyaring berulang \"tulung-tumpuk... tulung-tumpuk\" dari tajuk atas pohon berbuah di area Nongko pada pagi hari, atau saat menyambangi pohon pakan alami.",
+    "peringatan": "SATWA ENDEMIK PULAU JAWA & DILINDUNGI UNDANG-UNDANG (Permen LHK No. P.106/2018 & Perkal Purwosari No. 9/2022). Dilarang keras memburu, menangkap, maupun menebang pohon kayu lapuk tempat bersarangnya; warga turut menjaga pohon kayu mati sebagai rumah alami burung pelatuk dan takur.",
     "sumber_rujukan": [
       "Poster \"Merayakan Keanekaragaman Burung di Sekitar Kita\" – PKK RT 006 Tegalsari (2026).",
-      "Peraturan Menteri LHK No. P.106/MENLHK/SETJEN/KUM.1/12/2018 tentang Jenis Tumbuhan dan Satwa yang Dilindungi.",
-      "BirdLife International / IUCN Red List – Psilopogon javensis (Near Threatened)."
+      "Poster \"Burung-Burung di Kalurahan Purwosari\" – Kanopi Indonesia, Burung Indonesia, Pemkal Purwosari, & Lestari Purwosari (2025).",
+      "Peraturan Menteri LHK No. P.106/MENLHK/SETJEN/KUM.1/12/2018 & BirdLife International (Near Threatened)."
     ],
-    "info_musim": "Burung menetap (endemik Jawa); rincian survei lapangan Tegalsari akan dilengkapi.",
+    "info_musim": "Burung menetap (endemik Jawa) sepanjang tahun di kebun agroforestri dan hutan tanaman campuran.",
     "lokasi_tanam": [
       {
         "kode_label": "BRG-002",
         "area_slug": "jalur-birdwatching",
         "zona_kode": "bab-burung",
-        "nama_area": "Kebun & Hutan Wilayah Nongko, Tegalsari",
+        "nama_area": "Kebun & Hutan Wilayah Nongko (Area Nangka), Tegalsari",
         "posisi_x": 28,
         "posisi_y": 22,
         "jumlah": 1,
         "aktif": true,
-        "catatan": "Tercatat pada Poster Keanekaragaman Burung PKK RT 006 Tegalsari (2026)"
+        "catatan": "Terverifikasi pada Poster PKK RT 006 (2026) & Poster Survei Burung Purwosari (2025)"
       }
     ]
   },
@@ -3929,20 +3931,21 @@
     "foto_utama": "/images/spesies/cabai-bunga-api.jpg",
     "galeri": [
       "/images/spesies/cabai-bunga-api.jpg",
+      "/images/kkn/burung-feeding-spot-tegalsari.jpg",
       "/images/kkn/poster-burung-tegalsari.jpg"
     ],
     "kredit_foto": "Wikimedia Commons (Orang-bellied Flowerpecker.jpg) · Data: Poster Burung PKK RT 006 Tegalsari (2026)",
-    "manfaat_utama": "Burung mungil (± 9 cm) lincah berdada jingga menyala yang menghuni hutan, kebun, dan pekarangan Tegalsari — berperan membantu penyerbukan dan pemencaran biji.",
-    "deskripsi": "Burung berukuran sangat kecil (± 9 cm) berparuh pendek ramping dan bergerak sangat lincah di tajuk pohon. Burung jantan mudah dikenali dari punggung dan sayap abu-abu kebiruan yang kontras dengan bercak punggung bawah serta dada-perut berwarna jingga menyala seperti bunga api; betina berwarna hijau zaitun lebih lembut dengan tunggir kekuningan.",
+    "manfaat_utama": "Burung mungil (± 9 cm) lincah berdada jingga menyala yang menghuni hutan, kebun, dan pekarangan Tegalsari — membantu penyerbukan bunga serta pemencaran biji.",
+    "deskripsi": "Burung berukuran sangat kecil (± 9 cm) berparuh pendek ramping agak melengkung dan bergerak sangat gesit di tajuk pohon. Burung jantan mudah dikenali dari punggung dan sayap abu-abu kebiruan tua yang kontras dengan punggung bawah serta dada-perut jingga menyala; betina berwarna hijau zaitun lembut dengan tunggir kekuningan.",
     "bagian_dimanfaatkan": [
-      "Makanan: Kersen/talok, pepaya, pisang, buah benalu, serangga, kroto, ngengat, & belalang",
-      "Habitat: Hutan, kebun, & area pemukiman",
+      "Makanan: Kersen/talok, pisang, pepaya, buah benalu, nektar, & serangga kecil",
+      "Habitat: Hutan, kebun agroforestri, & area pemukiman Tegalsari",
       "Sarang: Kantong menggantung dari serat tumbuhan, lumut, & jaring laba-laba",
-      "Status IUCN: Least Concern (LC)"
+      "Status: IUCN Least Concern (LC) · Dilindungi Perkal Purwosari No. 9/2022"
     ],
-    "manfaat": "Membantu penyerbukan bunga serta pemencaran biji tumbuhan kebun dan hutan (seperti kersen dan buah-buahan kecil), sekaligus ikut memangsa serangga kecil di sekitar tajuk pohon.",
-    "cara_pengolahan": "Tips pengamatan: sering terlihat menyambangi pohon kersen (talok), pisang, atau pepohonan berbunga di sekitar pemukiman dan kebun pada pagi hingga menjelang siang.",
-    "peringatan": "Jangan berburu atau mengganggu sarang kantong halusnya yang menggantung di ujung ranting pohon.",
+    "manfaat": "Membantu penyerbukan bunga serta pemencaran biji buah-buahan kecil di kebun warga, sekaligus memangsa serangga kecil dan laba-laba di sela ranting.",
+    "cara_pengolahan": "Tips pengamatan: sering tampak menyambangi pohon kersen (talok), pepohonan berbunga, maupun pisang kupas di titik feeding spot pendopo basecamp Tegalsari pada pagi hari.",
+    "peringatan": "Dilindungi Perkal Purwosari No. 9 Tahun 2022. Jangan berburu atau mengganggu sarang kantong halusnya yang menggantung di ujung ranting pohon.",
     "sumber_rujukan": [
       "Poster \"Merayakan Keanekaragaman Burung di Sekitar Kita\" – PKK RT 006 Tegalsari (2026).",
       "MacKinnon, J., Phillipps, K., & van Balen, B. (2010). Burung-Burung di Sumatera, Jawa, Bali, dan Kalimantan. Burung Indonesia.",
@@ -3954,7 +3957,7 @@
         "kode_label": "BRG-003",
         "area_slug": "jalur-birdwatching",
         "zona_kode": "bab-burung",
-        "nama_area": "Hutan, Kebun & Pemukiman Tegalsari",
+        "nama_area": "Hutan, Kebun & Feeding Spot Pendopo Tegalsari",
         "posisi_x": 34,
         "posisi_y": 25,
         "jumlah": 1,
@@ -3980,17 +3983,17 @@
       "/images/kkn/poster-burung-tegalsari.jpg"
     ],
     "kredit_foto": "Wikimedia Commons (Olive-backed_Sunbird_male.jpg) · Data: Poster Burung PKK RT 006 Tegalsari (2026)",
-    "manfaat_utama": "Burung kecil pemakan nektar (± 11 cm) yang tercatat di wilayah Bandol — berperan penting membantu penyerbukan bunga sehingga tanaman kebun menghasilkan buah secara maksimal.",
-    "deskripsi": "Burung mungil (± 11 cm) berparuh ramping melengkung ke bawah khusus untuk mengisap nektar bunga. Tubuh bagian atas cokelat zaitun dan perut kuning cerah; jantan dewasa memiliki bercak biru-hitam metalik mengilap dari dagu hingga dada. Tercatat pada Poster PKK RT 006 Tegalsari di kawasan taman, kebun, dan hutan wilayah Bandol.",
+    "manfaat_utama": "Burung kecil pemakan nektar (± 11 cm) yang tercatat di wilayah Bandol — penyerbuk alami yang membantu tanaman buah dan bunga kebun menghasilkan buah optimal.",
+    "deskripsi": "Burung mungil (± 11 cm) berparuh ramping melengkung ke bawah khusus untuk mengisap nektar bunga. Tubuh bagian atas cokelat zaitun dan perut kuning cerah; jantan dewasa memiliki bercak biru-hitam metalik mengilap dari dagu hingga dada. Tercatat pada Poster PKK RT 006 Tegalsari di kawasan taman, kebun, dan hutan wilayah Bandol (salah satu dari kelompok 7 burung pemakan nektar di Purwosari).",
     "bagian_dimanfaatkan": [
-      "Makanan: Nektar bunga sepatu, bunga pisang, & serangga kecil",
+      "Makanan: Nektar bunga sepatu, bunga pisang, bunga kopi, & serangga kecil",
       "Habitat: Taman, kebun, hutan (ditemukan di Bandol)",
       "Sarang: Kantung menggantung (tercatat di pohon mahoni)",
-      "Status IUCN: Least Concern (LC)"
+      "Status: IUCN Least Concern (LC) · Dilindungi Perkal Purwosari No. 9/2022"
     ],
-    "manfaat": "Saat berpindah dari satu bunga ke bunga lain untuk mengisap nektar, serbuk sari menempel pada paruh dan bulu kepalanya sehingga membantu penyerbukan alami tanaman buah serta bunga pekarangan warga.",
-    "cara_pengolahan": "Tips pengamatan: mudah diamati pada pukul 06.30 – 10.00 WIB di sekitar bunga pisang, kembang sepatu, dan tajuk pohon mahoni.",
-    "peringatan": "Sarangnya berbentuk kantung lonjong yang menggantung di ranting pohon mahoni dan pepohonan kebun; jangan disentuh, diambil, atau dipotret memakai lampu kilat.",
+    "manfaat": "Saat berpindah dari satu bunga ke bunga lain untuk mengisap nektar, serbuk sari menempel pada paruh dan kepalanya sehingga membantu penyerbukan alami tanaman kebun serta pekarangan warga.",
+    "cara_pengolahan": "Tips pengamatan: mudah diamati pada pukul 06.30 – 10.00 WIB di sekitar jantung pisang, kembang sepatu, tanaman kopi berbunga, dan tajuk pohon mahoni.",
+    "peringatan": "Dilindungi Perkal Purwosari No. 9 Tahun 2022. Sarangnya berbentuk kantung lonjong menggantung di ranting pohon; jangan disentuh, diambil, atau dipotret memakai lampu kilat.",
     "sumber_rujukan": [
       "Poster \"Merayakan Keanekaragaman Burung di Sekitar Kita\" – PKK RT 006 Tegalsari (2026).",
       "MacKinnon, J., Phillipps, K., & van Balen, B. (2010). Burung-Burung di Sumatera, Jawa, Bali, dan Kalimantan. Burung Indonesia.",
@@ -4028,17 +4031,17 @@
       "/images/kkn/poster-burung-tegalsari.jpg"
     ],
     "kredit_foto": "Wikimedia Commons (Horsfield's_Babbler_0A2A2603.jpg) · Data: Poster Burung PKK RT 006 Tegalsari (2026)",
-    "manfaat_utama": "Burung pemakan serangga penghuni semak bawah dan kebun salak di wilayah Gondang, Tegalsari — berperan mengendalikan hama tanaman agar kebun warga tetap sehat.",
-    "deskripsi": "Burung berukuran sedang-kecil (± 14 cm) bertubuh bulat berekor pendek dengan bulu cokelat zaitun hangat di punggung, mahkota kelabu kecokelatan, tenggorokan keputihan, serta kaki agak panjang untuk melompat di semak rendah. Pada Poster PKK RT 006 Tegalsari tercatat ditemukan di wilayah Gondang dan bersarang di pohon salak.",
+    "manfaat_utama": "Burung pemakan serangga penghuni semak bawah dan kebun salak di wilayah Gondang, Tegalsari — mengendalikan hama serangga agar kebun warga tetap sehat.",
+    "deskripsi": "Burung berukuran sedang-kecil (± 14 cm) bertubuh bulat berekor pendek dengan bulu cokelat zaitun hangat di punggung, mahkota kelabu kecokelatan, tenggorokan keputihan, serta tungkai kuat untuk melompat di lantai dan semak rendah. Pada Poster PKK RT 006 Tegalsari tercatat ditemukan di wilayah Gondang dan bersarang di pohon salak.",
     "bagian_dimanfaatkan": [
-      "Makanan: Serangga di pohon jeruk, jambu, & kebun warga",
-      "Habitat: Taman, kebun, hutan (ditemukan di Gondang)",
-      "Sarang: Berbentuk mangkok di pohon salak",
-      "Status IUCN: Least Concern (LC)"
+      "Makanan: Serangga di pohon jeruk, jambu, salak, & serasah kebun",
+      "Habitat: Lapisan semak bawah kebun & hutan (ditemukan di Gondang)",
+      "Sarang: Berbentuk mangkok terselip di pelepah pohon salak",
+      "Status: IUCN Least Concern (LC) · Dilindungi Perkal Purwosari No. 9/2022"
     ],
-    "manfaat": "Aktif berburu ulat, kumbang kecil, dan berbagai serangga hama pada pohon jeruk, jambu, dan lapisan semak bawah sehingga membantu menjaga kesehatan kebun buah warga secara alami.",
-    "cara_pengolahan": "Tips pengamatan: sering bersembunyi di lapisan bawah kebun salak dan semak rimbun Gondang; kenali dari kicauan nyaring pendek berulang dari balik rumpun di pagi hari.",
-    "peringatan": "Berhati-hati saat membersihkan pelepah kebun salak agar tidak merusak sarang berbentuk mangkok milik burung ini; dilarang menangkap atau menjerat.",
+    "manfaat": "Termasuk kelompok burung pemakan serangga (insektivora — kelompok pakan terbesar dengan 31 spesies di Purwosari) yang aktif memburu ulat, kumbang, dan serangga hama pada kebun buah warga.",
+    "cara_pengolahan": "Tips pengamatan: sering bersembunyi di lapisan bawah kebun salak dan semak rimbun Gondang; kenali dari siulan pendek berulang yang bersahutan di pagi hari.",
+    "peringatan": "Dilindungi Perkal Purwosari No. 9 Tahun 2022. Berhati-hati saat merapikan pelepah salak agar tidak merusak sarang aktifnya; laporkan temuan sarang ke program Mupu Susuh warga.",
     "sumber_rujukan": [
       "Poster \"Merayakan Keanekaragaman Burung di Sekitar Kita\" – PKK RT 006 Tegalsari (2026).",
       "MacKinnon, J., Phillipps, K., & van Balen, B. (2010). Burung-Burung di Sumatera, Jawa, Bali, dan Kalimantan. Burung Indonesia.",
@@ -4073,23 +4076,24 @@
     "foto_utama": "/images/spesies/cipoh-kacat.jpg",
     "galeri": [
       "/images/spesies/cipoh-kacat.jpg",
+      "/images/kkn/poster-burung-purwosari-2025.jpg",
       "/images/kkn/poster-burung-tegalsari.jpg"
     ],
-    "kredit_foto": "Wikimedia Commons (Common-ioraM-Sandeep.jpg) · Data: Poster Burung PKK RT 006 Tegalsari (2026)",
-    "manfaat_utama": "Burung pengicau kecil berwarna kuning-hijau zaitun dengan dua garis sayap putih yang tercatat di Bedatan dan Serungge — pengendali alami ulat dan serangga hama.",
-    "deskripsi": "Burung berukuran sekitar 14 cm berbulu kuning terang di dada dan perut, punggung hijau kekuningan hingga kehitaman (pada jantan musim berbiak), serta dua garis putih tegas melintang pada sayap gelapnya. Pada Poster PKK RT 006 Tegalsari tercatat ditemukan di wilayah Bedatan dan Serungge.",
+    "kredit_foto": "Wikimedia Commons (Common-ioraM-Sandeep.jpg) · Data: Poster PKK RT 006 (2026) & Survei Burung Purwosari (2025)",
+    "manfaat_utama": "Burung pengicau kecil berwarna kuning-hijau zaitun dengan dua garis sayap putih yang tercatat di Bedatan dan Serungge — pengendali alami ulat dedaunan.",
+    "deskripsi": "Burung berukuran sekitar 14 cm berbulu kuning terang di dada dan perut, punggung hijau kekuningan hingga kehitaman (pada jantan musim berbiak), serta dua garis putih tegas melintang pada sayap gelapnya. Tercatat pada Poster PKK RT 006 Tegalsari (Bedatan & Serungge) sekaligus ditampilkan pada Poster Survei Burung Kalurahan Purwosari 2025.",
     "bagian_dimanfaatkan": [
-      "Makanan: Serangga kecil & ulat dedaunan",
-      "Habitat: Taman, kebun, hutan (ditemukan di Bedatan & Serungge)",
-      "Sarang: Berbentuk mangkok di pohon sengon & mahoni",
-      "Status IUCN: Least Concern (LC)"
+      "Makanan: Ulat daun, kutu pohon, & serangga kecil kanopi",
+      "Habitat: Kebun campuran, pohon penaung kopi, & hutan (Bedatan & Serungge)",
+      "Sarang: Berbentuk mangkok rapi direkatkan jaring laba-laba di pohon sengon & mahoni",
+      "Status: IUCN Least Concern (LC) · Dilindungi Perkal Purwosari No. 9/2022"
     ],
-    "manfaat": "Rajin menyisir ranting dan balik daun pepohonan untuk memangsa ulat serta serangga kecil pengganggu tanaman, sehingga membantu menekan hama kebun rakyat secara alami.",
+    "manfaat": "Rajin menyisir ranting dan balik daun pepohonan penaung kopi serta tanaman kebun untuk memangsa ulat pemakan daun sehingga menekan hama secara alami tanpa pestisida.",
     "cara_pengolahan": "Tips pengamatan: sering bergerak berpasangan di tajuk pohon sengon, mahoni, dan kebun pekarangan sambil bersiul merdu panjang (\"ciii-pooh\") pada pagi hari.",
-    "peringatan": "Burung ini sering diburu untuk sangkar di luar desa; warga Tegalsari menjaga kelestariannya di alam bebas tanpa perburuan.",
+    "peringatan": "Dilindungi Perkal Purwosari No. 9 Tahun 2022. Dilarang memikat atau menangkap burung ini untuk perdagangan sangkar.",
     "sumber_rujukan": [
       "Poster \"Merayakan Keanekaragaman Burung di Sekitar Kita\" – PKK RT 006 Tegalsari (2026).",
-      "MacKinnon, J., Phillipps, K., & van Balen, B. (2010). Burung-Burung di Sumatera, Jawa, Bali, dan Kalimantan. Burung Indonesia.",
+      "Poster \"Burung-Burung di Kalurahan Purwosari\" – Kanopi Indonesia, Burung Indonesia, Pemkal Purwosari, & Lestari Purwosari (2025).",
       "BirdLife International / IUCN Red List – Aegithina tiphia."
     ],
     "info_musim": "Menetap sepanjang tahun di kebun campuran, sengon, dan pekarangan warga.",
@@ -4098,12 +4102,12 @@
         "kode_label": "BRG-006",
         "area_slug": "jalur-birdwatching",
         "zona_kode": "bab-burung",
-        "nama_area": "Taman, Kebun & Hutan Wilayah Bedatan & Serungge, Tegalsari",
+        "nama_area": "Kebun & Hutan Wilayah Bedatan & Serungge, Tegalsari",
         "posisi_x": 54,
         "posisi_y": 35,
         "jumlah": 1,
         "aktif": true,
-        "catatan": "Tercatat pada Poster Keanekaragaman Burung PKK RT 006 Tegalsari (2026)"
+        "catatan": "Terverifikasi pada Poster PKK RT 006 (2026) & Poster Survei Burung Purwosari (2025)"
       }
     ]
   },
@@ -4125,16 +4129,16 @@
     ],
     "kredit_foto": "Wikimedia Commons (Common_Emerald_Dove.jpg) · Data: Poster Burung PKK RT 006 Tegalsari (2026)",
     "manfaat_utama": "Merpati hutan berbulu sayap hijau zamrud metalik dan paruh merah yang tercatat di kawasan Nongko — berperan menyebarkan biji di lantai kebun dan hutan.",
-    "deskripsi": "Anggota keluarga merpati berukuran sedang (± 25 cm) yang mudah dikenali dari bulu punggung dan sayap berwarna hijau zamrud berkilau metalik, kepala serta dada merah kecokelatan lembut (dengan dahi putih keabuan pada jantan), dan paruh berwarna merah terang. Pada Poster PKK RT 006 Tegalsari tercatat ditemukan di wilayah Nongko.",
+    "deskripsi": "Anggota keluarga merpati berukuran sedang (± 25 cm) yang mudah dikenali dari bulu punggung dan sayap berwarna hijau zamrud berkilau metalik, kepala serta dada merah kecokelatan lembut (dengan dahi dan alis putih keabuan pada jantan), serta paruh merah terang. Pada Poster PKK RT 006 Tegalsari tercatat ditemukan di wilayah Nongko.",
     "bagian_dimanfaatkan": [
-      "Makanan: Biji-bijian, buah pepaya, & umbi-umbian",
-      "Habitat: Kebun, hutan (ditemukan di Nongko)",
+      "Makanan: Biji-bijian jatuh, buah pepaya matang, & buah lantai hutan",
+      "Habitat: Lantai kebun agroforestri teduh & hutan (ditemukan di Nongko)",
       "Sarang: Ranting tipis di pohon nangka & pohon salak",
-      "Status IUCN: Least Concern (LC)"
+      "Status: IUCN Least Concern (LC) · Dilindungi Perkal Purwosari No. 9/2022"
     ],
     "manfaat": "Berperan sebagai pemencar biji tumbuhan lantai hutan dan kebun campuran, sekaligus membantu menjaga keseimbangan rantai makanan ekosistem perbukitan Tegalsari.",
-    "cara_pengolahan": "Tips pengamatan: kerap mencari makan dengan berjalan tenang di tanah bawah tajuk kebun yang teduh dan terbang cepat menyusur rendah di sela pepohonan saat merasa terganggu.",
-    "peringatan": "Jangan menembak, menjerat, atau mengganggu sarangnya di pohon nangka dan salak. Amati perlahan dari jarak aman.",
+    "cara_pengolahan": "Tips pengamatan: kerap mencari makan dengan berjalan tenang di tanah bawah tajuk kebun kopi dan salak yang teduh; gunakan hiding spot atau diam tak bergerak agar burung tidak terbang menjauh.",
+    "peringatan": "Dilindungi Perkal Purwosari No. 9 Tahun 2022. Dilarang keras menembak, menjerat di lantai kebun, atau mengganggu sarangnya di pohon nangka dan salak.",
     "sumber_rujukan": [
       "Poster \"Merayakan Keanekaragaman Burung di Sekitar Kita\" – PKK RT 006 Tegalsari (2026).",
       "MacKinnon, J., Phillipps, K., & van Balen, B. (2010). Burung-Burung di Sumatera, Jawa, Bali, dan Kalimantan. Burung Indonesia.",
@@ -4169,24 +4173,25 @@
     "foto_utama": "/images/spesies/burung-madu-jawa.jpg",
     "galeri": [
       "/images/spesies/burung-madu-jawa.jpg",
-      "/images/kkn/poster-burung-tegalsari.jpg"
+      "/images/kkn/poster-burung-purwosari-2025.jpg",
+      "/images/kkn/umkm-kopi-tumpang-sari-menu.jpg"
     ],
-    "kredit_foto": "Wikimedia Commons (Scarlet_Javan_Sunbird_Carita.jpg) · Data: Poster Burung PKK RT 006 Tegalsari (2026)",
-    "manfaat_utama": "Burung madu endemik Pulau Jawa yang dilindungi undang-undang, tercatat di kawasan Nggayam, Tegalsari — penyerbuk alami tumbuhan berbunga.",
-    "deskripsi": "Burung pemakan nektar berukuran kecil (± 11–12 cm) yang hanya hidup alami di Pulau Jawa. Jantannya tampak amat mencolok dengan bulu kepala, tenggorokan, dada, dan punggung merah tua menyala, mahkota serta ekor panjang berwarna ungu-biru metalik, dan perut abu-abu keputihan; betina berwarna hijau zaitun lembut. Tercatat pada Poster PKK RT 006 Tegalsari ditemukan di wilayah Nggayam.",
+    "kredit_foto": "Wikimedia Commons (Scarlet_Javan_Sunbird_Carita.jpg) · Data: Poster PKK RT 006 (2026) & Survei Burung Purwosari (2025)",
+    "manfaat_utama": "Burung madu endemik Pulau Jawa yang dilindungi undang-undang, tercatat di kawasan Nggayam, Tegalsari — penyerbuk alami sekaligus maskot ekowisata Kopi Tumpang Sari.",
+    "deskripsi": "Burung pemakan nektar berukuran kecil (± 11–12 cm) yang hanya hidup alami di Pulau Jawa. Jantannya tampak amat mencolok dengan bulu kepala, tenggorokan, dada, dan punggung merah tua menyala, mahkota serta ekor panjang berwarna ungu-biru metalik, dan perut abu-abu keputihan; betina berwarna hijau zaitun lembut. Tercatat pada Poster PKK RT 006 (wilayah Nggayam), Poster Survei Burung Purwosari 2025, hingga diabadikan sebagai ilustrasi papan menu \"Brew · Protect · Conserve\" dan nama minuman Berry Sunbird di kedai Kopi Menoreh Tumpang Sari.",
     "bagian_dimanfaatkan": [
-      "Makanan: Nektar bunga sepatu, bunga blerek, & serangga kecil",
-      "Habitat: Taman, kebun, hutan (ditemukan di Nggayam)",
-      "Sarang: Bentuk kantung menggantung di pucuk pohon",
-      "Status: Endemik Jawa · Dilindungi UU (P.106/2018) · IUCN Least Concern (LC)"
+      "Makanan: Nektar bunga sepatu, bunga blerek, dadap, kopi, & serangga kecil",
+      "Habitat: Kebun agroforestri perbukitan & tepi hutan (ditemukan di Nggayam)",
+      "Sarang: Bentuk kantung menggantung di pucuk ranting pohon",
+      "Status: Endemik Jawa · Dilindungi UU (P.106/2018) & Perkal 9/2022 · IUCN LC"
     ],
-    "manfaat": "Berperan sebagai penyerbuk alami (ornitofili) bagi berbagai tanaman berbunga di kebun dan perbukitan Menoreh, serta menjadi kekayaan hayati endemik kebanggaan Pulau Jawa.",
-    "cara_pengolahan": "Tips pengamatan: amati di sekitar bunga sepatu, semak berbunga, dan tajuk kebun wilayah Nggayam pada pagi hari ketika matahari mulai menghangatkan perbukitan.",
-    "peringatan": "SATWA ENDEMIK PULAU JAWA & DILINDUNGI UNDANG-UNDANG (Permen LHK No. P.106/2018). Dilarang keras memburu, menjerat, memperdagangkan, atau mengganggu sarangnya.",
+    "manfaat": "Berperan sebagai penyerbuk alami (ornitofili) bagi berbagai tanaman berbunga di kebun agroforestri Menoreh, serta menjadi ikon kebanggaan sinergi konservasi burung dan UMKM kopi warga Tegalsari.",
+    "cara_pengolahan": "Tips pengamatan: amati di sekitar bunga sepatu, semak berbunga, dan tajuk kebun wilayah Nggayam atau sekitar pendopo basecamp pada pagi hari pukul 06.00 – 09.00 WIB.",
+    "peringatan": "SATWA ENDEMIK PULAU JAWA & DILINDUNGI UNDANG-UNDANG (Permen LHK No. P.106/2018 & Perkal Purwosari No. 9/2022). Dilarang keras memburu, menjerat, memperdagangkan, atau mengganggu sarangnya.",
     "sumber_rujukan": [
       "Poster \"Merayakan Keanekaragaman Burung di Sekitar Kita\" – PKK RT 006 Tegalsari (2026).",
-      "Peraturan Menteri LHK No. P.106/MENLHK/SETJEN/KUM.1/12/2018 tentang Jenis Tumbuhan dan Satwa yang Dilindungi.",
-      "BirdLife International / IUCN Red List – Aethopyga mystacalis."
+      "Poster \"Burung-Burung di Kalurahan Purwosari\" – Kanopi Indonesia, Burung Indonesia, Pemkal Purwosari, & Lestari Purwosari (2025).",
+      "Peraturan Menteri LHK No. P.106/MENLHK/SETJEN/KUM.1/12/2018 tentang Jenis Tumbuhan dan Satwa yang Dilindungi."
     ],
     "info_musim": "Menetap sepanjang tahun di perbukitan dan hutan rakyat Pulau Jawa.",
     "lokasi_tanam": [
@@ -4194,12 +4199,12 @@
         "kode_label": "BRG-008",
         "area_slug": "jalur-birdwatching",
         "zona_kode": "bab-burung",
-        "nama_area": "Taman, Kebun & Hutan Wilayah Nggayam, Tegalsari",
+        "nama_area": "Kebun & Hutan Wilayah Nggayam – Tegalsari",
         "posisi_x": 66,
         "posisi_y": 40,
         "jumlah": 1,
         "aktif": true,
-        "catatan": "Tercatat pada Poster Keanekaragaman Burung PKK RT 006 Tegalsari (2026)"
+        "catatan": "Terverifikasi pada Poster PKK RT 006 (2026) & Poster Survei Burung Purwosari (2025)"
       }
     ]
   },
@@ -4217,37 +4222,283 @@
     "foto_utama": "/images/spesies/cucak-delima.jpg",
     "galeri": [
       "/images/spesies/cucak-delima.jpg",
+      "/images/kkn/poster-burung-purwosari-2025.jpg",
       "/images/kkn/poster-burung-tegalsari.jpg"
     ],
-    "kredit_foto": "Wikimedia Commons (Ruby-throated_Bulbul_Meru_Bethiri_East_Java.jpg) · Data: Poster Burung PKK RT 006 Tegalsari (2026)",
-    "manfaat_utama": "Burung pemakan buah berstatus Rentan (IUCN Vulnerable) yang masih bertahan di wilayah Nongko, Tegalsari — berperan penting menyebarkan biji tumbuhan kebun dan hutan.",
-    "deskripsi": "Burung merbah berukuran sekitar 18–20 cm dengan kepala hitam tanpa jambul tegas, mata kuning pucat mencolok, bercak merah delima pada tenggorokan, punggung kuning zaitun, dan dada-perut kuning cerah. Sebelum pembaruan taksonomi sering disebut Pycnonotus dispar. Tercatat pada Poster PKK RT 006 Tegalsari ditemukan di kawasan Nongko.",
+    "kredit_foto": "Wikimedia Commons (Ruby-throated_Bulbul_Meru_Bethiri_East_Java.jpg) · Data: Poster PKK RT 006 (2026) & Survei Purwosari (2025)",
+    "manfaat_utama": "Burung merbah berstatus Rentan (IUCN Vulnerable) berleher merah delima yang masih bertahan di Nongko, Tegalsari — penyebar biji pohon buah kebun dan hutan.",
+    "deskripsi": "Burung merbah berukuran sekitar 18–20 cm dengan kepala hitam mengilap tanpa jambul tinggi, iris mata merah-oranye hingga kuning mencolok, bercak bulu merah delima mengilap di tenggorokan, punggung hijau zaitun kekuningan, dan dada-perut kuning cerah (sinonim lama Pycnonotus dispar). Tercatat pada Poster PKK RT 006 Tegalsari (wilayah Nongko) dan dikukuhkan sebagai salah satu dari 2 spesies berstatus Rentan (Vulnerable) pada Poster Survei Burung Kalurahan Purwosari 2025.",
     "bagian_dimanfaatkan": [
-      "Makanan: Buah pepaya, pisang, & jambu",
-      "Habitat: Taman, kebun, hutan (ditemukan di Nongko)",
-      "Sarang: Bentuk mangkok di pucuk pohon",
-      "Status IUCN: Vulnerable / Rentan (VU)"
+      "Makanan: Buah pepaya, pisang, beringin/ara, jambu, & serangga kecil",
+      "Habitat: Hutan tanaman campuran & kebun buah (ditemukan di Nongko)",
+      "Sarang: Bentuk mangkok dari ranting halus di percabangan tajuk pohon",
+      "Status: IUCN Vulnerable / Rentan (VU) · Dilindungi Perkal Purwosari No. 9/2022"
     ],
-    "manfaat": "Sebagai burung pemakan buah, cucak delima membantu menyebarkan biji pepohonan kebun dan hutan. Kehadirannya di Nongko, Tegalsari bernilai konservasi tinggi karena populasinya di alam liar Sumatra, Jawa, dan Bali menyusut tajam akibat perburuan.",
-    "cara_pengolahan": "Tips pengamatan: amati secara tenang di tajuk pohon buah (pepaya, pisang, jambu) kawasan Nongko pada pagi hari tanpa suara keras atau pemutaran suara panggilan.",
-    "peringatan": "STATUS IUCN RENTAN (VULNERABLE / VU). Dilarang keras memburu, memikat, atau menangkap burung ini agar populasinya di perbukitan Tegalsari tetap lestari.",
+    "manfaat": "Sebagai pemakan buah (frugivora), cucak delima membantu memencarkan biji pepohonan kebun dan hutan. Keberadaannya di Nongko menunjukkan kualitas perlindungan habitat warga Tegalsari di tengah menyusutnya populasi liar di Jawa dan Sumatra akibat perburuan.",
+    "cara_pengolahan": "Tips pengamatan: amati secara tenang dari hiding spot atau jarak aman di sekitar pohon buah (pisang, pepaya, beringin) kawasan Nongko pada pagi hari tanpa memutar suara pikat.",
+    "peringatan": "STATUS IUCN RENTAN (VULNERABLE / VU) & DILINDUNGI PERKAL PURWOSARI NO. 9 TAHUN 2022. Dilarang keras memburu, memikat, atau memperdagangkan burung ini; sarangnya termasuk prioritas perlindungan Mupu Susuh.",
     "sumber_rujukan": [
       "Poster \"Merayakan Keanekaragaman Burung di Sekitar Kita\" – PKK RT 006 Tegalsari (2026).",
-      "BirdLife International / IUCN Red List – Rubigula dispar (Vulnerable).",
-      "MacKinnon, J., Phillipps, K., & van Balen, B. (2010). Burung-Burung di Sumatera, Jawa, Bali, dan Kalimantan. Burung Indonesia."
+      "Poster \"Burung-Burung di Kalurahan Purwosari\" – Kanopi Indonesia, Burung Indonesia, Pemkal Purwosari, & Lestari Purwosari (2025).",
+      "BirdLife International / IUCN Red List – Rubigula dispar (Vulnerable)."
     ],
-    "info_musim": "Burung menetap di hutan perbukitan dan kebun buah; rincian survei lapangan menyusul.",
+    "info_musim": "Burung menetap sepanjang tahun di hutan rakyat dan kebun agroforestri perbukitan.",
     "lokasi_tanam": [
       {
         "kode_label": "BRG-009",
         "area_slug": "jalur-birdwatching",
         "zona_kode": "bab-burung",
-        "nama_area": "Taman, Kebun & Hutan Wilayah Nongko, Tegalsari",
+        "nama_area": "Kebun & Hutan Wilayah Nongko (Area Nangka), Tegalsari",
         "posisi_x": 72,
         "posisi_y": 42,
         "jumlah": 1,
         "aktif": true,
-        "catatan": "Tercatat pada Poster Keanekaragaman Burung PKK RT 006 Tegalsari (2026)"
+        "catatan": "Terverifikasi pada Poster PKK RT 006 (2026) & Poster Survei Burung Purwosari (2025)"
+      }
+    ]
+  },
+  {
+    "slug": "empuloh-janggut",
+    "padukuhan": "Tegalsari",
+    "nama_lokal": "Burung Empuloh Janggut",
+    "nama_lain": [
+      "Cucak Jenggot",
+      "Brown-cheeked Bulbul"
+    ],
+    "nama_ilmiah": "Alophoixus bres (Lesson, 1832)",
+    "famili": "Pycnonotidae",
+    "kategori": "Burung",
+    "foto_utama": "/images/spesies/empuloh-janggut.jpg",
+    "galeri": [
+      "/images/spesies/empuloh-janggut.jpg",
+      "/images/kkn/poster-burung-purwosari-2025.jpg",
+      "/images/kkn/poster-biodiversitas-menoreh-2025.jpg"
+    ],
+    "kredit_foto": "Wikimedia Commons (Alophoixus_bres_-_Seth_Wollney.jpeg) · Data: Survei Burung Purwosari & Biodiversitas Menoreh (2025)",
+    "manfaat_utama": "Burung pengicau endemik Jawa–Bali berstatus Genting (IUCN Endangered) yang masih ditemukan di hutan campuran Purwosari — spesies bernilai konservasi sangat tinggi.",
+    "deskripsi": "Burung merbah berukuran cukup besar (± 21–23 cm) dengan jambul pendek kecokelatan di kepala, pipi abu-abu kecokelatan, punggung cokelat zaitun, perut kuning kehijauan, serta ciri paling khas berupa bulu tenggorokan putih bersih yang kerap menggembung menyerupai janggut saat berkicau. Setelah kajian taksonomi memisahkan populasi Jawa–Bali dari kerabatnya di Sumatra–Kalimantan (A. tephrogenys), spesies ini berstatus endemik Jawa–Bali dan tercatat sebagai satu-satunya spesies kategori Genting (Endangered / EN) pada survei 56 burung Kalurahan Purwosari tahun 2025.",
+    "bagian_dimanfaatkan": [
+      "Makanan: Buah hutan, buah ara/beringin, beri kebun, & serangga besar",
+      "Habitat: Hutan tanaman campuran & kebun agroforestri rapat (Purwosari)",
+      "Sarang: Mangkok anyaman ranting & akar halus di tajuk bawah–tengah pohon",
+      "Status: Endemik Jawa–Bali · IUCN Endangered / Genting (EN) · Dilindungi Perkal 9/2022"
+    ],
+    "manfaat": "Membantu pemencaran biji pepohonan hutan perbukitan sekaligus mengendalikan serangga kanopi. Kehadiran empuloh janggut di Purwosari menjadikan perbukitan Menoreh sebagai benteng perlindungan penting bagi burung kicau Jawa yang kian langka di alam.",
+    "cara_pengolahan": "Tips pengamatan: bergerak dalam kelompok kecil di tajuk tengah hutan campuran yang teduh; amati dengan tenang dari hiding spot atau jalur kebun tanpa memutar rekaman suara pancingan.",
+    "peringatan": "STATUS KONSERVASI GENTING (IUCN ENDANGERED / EN) & DILINDUNGI PERKAL PURWOSARI NO. 9 TAHUN 2022. Populasi liarnya anjlok tajam akibat perburuan burung sangkar; dilarang keras memburu, menjerat, atau membocorkan titik sarangnya.",
+    "sumber_rujukan": [
+      "Poster \"Burung-Burung di Kalurahan Purwosari\" & \"Biodiversitas Menoreh 2025\" – Burung Indonesia, Kanopi Indonesia, Pemkal Purwosari, & Lestari Purwosari.",
+      "Junaid, A.R. (2025). Status Burung di Indonesia 2025. Burung Indonesia.",
+      "BirdLife International / IUCN Red List – Alophoixus bres (Endangered)."
+    ],
+    "info_musim": "Burung menetap (endemik Jawa–Bali) di hutan tanaman campuran dan kebun agroforestri rapat.",
+    "lokasi_tanam": [
+      {
+        "kode_label": "BRG-010",
+        "area_slug": "jalur-birdwatching",
+        "zona_kode": "bab-burung",
+        "nama_area": "Hutan Tanaman Campuran & Kebun Agroforestri Tegalsari – Purwosari",
+        "posisi_x": 24,
+        "posisi_y": 48,
+        "jumlah": 1,
+        "aktif": true,
+        "catatan": "Tercatat sebagai spesies Genting (EN) pada Survei Burung Kalurahan Purwosari 2025"
+      }
+    ]
+  },
+  {
+    "slug": "kacamata-biasa",
+    "padukuhan": "Tegalsari",
+    "nama_lokal": "Burung Kacamata Biasa",
+    "nama_lain": [
+      "Pleci Jawa",
+      "Sangkar White-eye"
+    ],
+    "nama_ilmiah": "Zosterops melanurus Hartlaub, 1865",
+    "famili": "Zosteropidae",
+    "kategori": "Burung",
+    "foto_utama": "/images/spesies/kacamata-biasa.jpg",
+    "galeri": [
+      "/images/spesies/kacamata-biasa.jpg",
+      "/images/kkn/poster-burung-purwosari-2025.jpg",
+      "/images/kkn/poster-biodiversitas-menoreh-2025.jpg"
+    ],
+    "kredit_foto": "Wikimedia Commons (Zosterops complex – Wikipedia Sangkar white-eye) · Data: Survei Burung Purwosari (2025)",
+    "manfaat_utama": "Burung mungil bercincin mata putih endemik Jawa–Bali berstatus Rentan (IUCN Vulnerable) — penyerbuk bunga dan pemangsa ulat kecil di kebun kopi agroforestri.",
+    "deskripsi": "Burung pengicau berukuran sangat kecil (± 10–11 cm) dengan bulu punggung hijau zaitun kekuningan dan lingkaran bulu putih bersih mengelilingi mata menyerupai kacamata. Kajian filogenetik molekuler tahun 2018 memisahkan takson endemik Jawa–Bali ini dari kacamata oriental (Zosterops palpebrosus) menjadi spesies tersendiri (Zosterops melanurus, memiliki anak jenis berperut kuning merata Z. m. melanurus di Jawa bagian tengah–timur & Bali serta berperut keabuan bergaris kuning Z. m. buxtoni di Jawa Barat). Tercatat sebagai salah satu dari 2 spesies Rentan (Vulnerable) pada Survei Burung Purwosari 2025.",
+    "bagian_dimanfaatkan": [
+      "Makanan: Serangga kecil, kutu daun, ulat pucuk, nektar bunga, & buah kecil",
+      "Habitat: Tajuk kebun kopi agroforestri, hutan campuran, & pepohonan berbunga",
+      "Sarang: Mangkok kecil rapi menggantung pada garpu ranting tipis",
+      "Status: Endemik Jawa–Bali · IUCN Vulnerable / Rentan (VU) · Dilindungi Perkal 9/2022"
+    ],
+    "manfaat": "Bergerak aktif dalam kelompok kecil menyisir pucuk daun dan bunga tanaman kopi, dadap, serta pohon buah untuk memangsa kutu daun dan ulat kecil sekaligus membantu penyerbukan bunga.",
+    "cara_pengolahan": "Tips pengamatan: mudah dijumpai pada pagi hari pukul 06.00 – 09.00 WIB saat berpindah lincah sambil berdecit halus di tajuk pohon penaung kebun kopi dan feeding spot pendopo.",
+    "peringatan": "STATUS IUCN RENTAN (VULNERABLE / VU) & DILINDUNGI PERKAL PURWOSARI NO. 9 TAHUN 2022. Penangkapan masif untuk burung sangkar membuat populasinya menurun tajam di Pulau Jawa; dilarang keras memikat atau menjerat di seluruh wilayah Purwosari.",
+    "sumber_rujukan": [
+      "Poster \"Burung-Burung di Kalurahan Purwosari\" & \"Biodiversitas Menoreh 2025\" – Burung Indonesia, Kanopi Indonesia, Pemkal Purwosari, & Lestari Purwosari.",
+      "Lim, B.T.M. et al. (2019) & BirdLife International / IUCN Red List – Zosterops melanurus (Vulnerable).",
+      "Junaid, A.R. (2025). Status Burung di Indonesia 2025. Burung Indonesia."
+    ],
+    "info_musim": "Menetap sepanjang tahun di kebun campuran dan hutan perbukitan (200–1.600 mdpl).",
+    "lokasi_tanam": [
+      {
+        "kode_label": "BRG-011",
+        "area_slug": "jalur-birdwatching",
+        "zona_kode": "bab-burung",
+        "nama_area": "Kebun Kopi Agroforestri & Hutan Campuran Tegalsari – Purwosari",
+        "posisi_x": 38,
+        "posisi_y": 50,
+        "jumlah": 1,
+        "aktif": true,
+        "catatan": "Tercatat sebagai spesies Rentan (VU) pada Survei Burung Kalurahan Purwosari 2025"
+      }
+    ]
+  },
+  {
+    "slug": "elang-alap-jambul",
+    "padukuhan": "Tegalsari",
+    "nama_lokal": "Burung Elang-Alap Jambul",
+    "nama_lain": [
+      "Alap-Alap Jambul",
+      "Crested Goshawk"
+    ],
+    "nama_ilmiah": "Accipiter trivirgatus (Temminck, 1824)",
+    "famili": "Accipitridae",
+    "kategori": "Burung",
+    "foto_utama": "/images/spesies/elang-alap-jambul.jpg",
+    "galeri": [
+      "/images/spesies/elang-alap-jambul.jpg",
+      "/images/kkn/burung-hiding-spot-tegalsari.jpg",
+      "/images/kkn/poster-biodiversitas-menoreh-2025.jpg"
+    ],
+    "kredit_foto": "Wikimedia Commons (C-Goshawk-Sandeep.jpg) · Data: Wawancara Konservasi Mupu Susuh Lestari Purwosari (2026)",
+    "manfaat_utama": "Burung pemangsa (raptor) berjambul yang dilindungi undang-undang — sarang aktifnya di perbukitan Tegalsari dijaga warga lewat program adopsi sarang \"Mupu Susuh\".",
+    "deskripsi": "Burung pemangsa berukuran sedang (± 30–46 cm) dengan sayap membulat pendek dan ekor cukup panjang untuk bermanuver lincah di sela tajuk hutan. Ciri khasnya berupa jambul pendek yang tampak jelas di belakang mahkota kepala, mata kuning-jingga tajam, tenggorokan putih dengan satu garis hitam vertikal tegas di tengahnya, dada bercorak cokelat karat, serta perut bergaris-garis melintang cokelat tua dan putih. Dalam dokumentasi wawancara lapangan bersama Lestari Purwosari (Desember 2026), tercatat adanya sarang aktif elang-alap jambul yang sedang dipantau dan dilindungi bersama warga melalui program Mupu Susuh.",
+    "bagian_dimanfaatkan": [
+      "Makanan: Tikus kebun, tupai, kadal, katak, & serangga besar (karnivora puncak)",
+      "Habitat: Kanopi pohon tinggi di hutan tanaman campuran & lereng perbukitan",
+      "Sarang: Tumpukan ranting kokoh di percabangan pohon tinggi (dipantau Mupu Susuh)",
+      "Status: Dilindungi UU (Permen LHK P.106/2018) & Perkal 9/2022 · CITES App. II · IUCN LC"
+    ],
+    "manfaat": "Sebagai predator puncak (salah satu dari kelompok 6 burung karnivora di Purwosari), elang-alap jambul mengendalikan populasi pengerat dan hewan kecil di kebun serta menjadi penanda bahwa rantai makanan ekosistem hutan rakyat Tegalsari masih utuh dan sehat.",
+    "cara_pengolahan": "Tips pengamatan: sering tampak bertengger diam mengintai dari dahan pohon tinggi yang teduh atau melayang berputar (soaring) di atas lembah perbukitan pada pukul 08.30 – 11.00 WIB saat udara mulai hangat.",
+    "peringatan": "SATWA DILINDUNGI UNDANG-UNDANG NASIONAL (Permen LHK No. P.106/2018, seluruh suku Accipitridae) & CITES APPENDIX II. Dilarang keras mengganggu pohon sarang, memotret sarang dari jarak dekat, maupun mempublikasikan koordinat pohon sarang aktif.",
+    "sumber_rujukan": [
+      "Dokumentasi Wawancara Lapangan Lestari Purwosari (Mas Tegar) – Program Adopsi Sarang \"Mupu Susuh\", Tegalsari (29 Desember 2026).",
+      "Peraturan Menteri LHK No. P.106/MENLHK/SETJEN/KUM.1/12/2018 tentang Jenis Tumbuhan dan Satwa yang Dilindungi.",
+      "MacKinnon, J., Phillipps, K., & van Balen, B. (2010) & BirdLife International – Accipiter trivirgatus."
+    ],
+    "info_musim": "Raptor menetap sepanjang tahun dan berbiak di tajuk pepohonan tinggi perbukitan Menoreh.",
+    "lokasi_tanam": [
+      {
+        "kode_label": "BRG-012",
+        "area_slug": "jalur-birdwatching",
+        "zona_kode": "bab-burung",
+        "nama_area": "Kanopi Hutan Rakyat & Lereng Perbukitan Tegalsari – Purwosari",
+        "posisi_x": 52,
+        "posisi_y": 52,
+        "jumlah": 1,
+        "aktif": true,
+        "catatan": "Sarang aktif dipantau dalam program konservasi adopsi sarang \"Mupu Susuh\" Lestari Purwosari (2026)"
+      }
+    ]
+  },
+  {
+    "slug": "cekakak-jawa",
+    "padukuhan": "Tegalsari",
+    "nama_lokal": "Burung Cekakak Jawa",
+    "nama_lain": [
+      "Tengkek Jawa",
+      "Javan Kingfisher"
+    ],
+    "nama_ilmiah": "Halcyon cyanoventris (Vieillot, 1818)",
+    "famili": "Alcedinidae",
+    "kategori": "Burung",
+    "foto_utama": "/images/spesies/cekakak-jawa.jpg",
+    "galeri": [
+      "/images/spesies/cekakak-jawa.jpg",
+      "/images/kkn/burung-hiding-spot-tegalsari.jpg",
+      "/images/kkn/poster-burung-purwosari-2025.jpg"
+    ],
+    "kredit_foto": "Wikimedia Commons (Javan_Kingfisher_0A2A9853.jpg) · Data: Wawancara Bird Watching Lestari Purwosari (2026)",
+    "manfaat_utama": "Burung cekakak endemik Jawa–Bali berbulu biru-ungu berkilau dan paruh merah terang — salah satu primadona fotografer alam di Tegalsari & Purwosari.",
+    "deskripsi": "Burung raja-udang kebun berukuran sedang (± 25–27 cm) yang hanya ditemukan alami di Pulau Jawa dan Bali. Sosoknya sangat mencolok dengan paruh besar dan kaki berwarna merah terang, kepala hingga leher cokelat tua pekat, perut dan punggung biru keunguan tua, sayap biru kobalt mengilap dengan penutup hitam, serta bercak putih lebar pada sayap yang tampak kontras saat terbang. Dalam wawancara pendamping lapangan Lestari Purwosari (Desember 2026), cekakak jawa disebut sebagai salah satu burung endemik primadona yang paling dicari pengamat burung dan fotografer tamu di kawasan Tegalsari.",
+    "bagian_dimanfaatkan": [
+      "Makanan: Belalang, kumbang besar, katak, kadal kecil, kepiting sungai, & ikan kecil",
+      "Habitat: Kebun terbuka dekat mata air, tepi sungai, sawah terasering, & tegalan",
+      "Sarang: Terowongan galian pada tebing tanah di sekitar lembah & aliran air",
+      "Status: Endemik Jawa–Bali · IUCN Least Concern (LC) · Dilindungi Perkal 9/2022"
+    ],
+    "manfaat": "Mengendalikan populasi serangga besar (belalang, kumbang) di lahan pertanian dan kebun warga, sekaligus menjadi daya tarik ekowisata fotografi satwa liar endemik Jawa yang memberi nilai ekonomi bagi warga.",
+    "cara_pengolahan": "Tips pengamatan: sering bertengger tegak di dahan terbuka dekat lembah basah atau terasering sambil mengeluarkan suara tawa keras berderai saat terbang di pagi hari (06.00 – 09.00 WIB).",
+    "peringatan": "SATWA ENDEMIK JAWA–BALI & DILINDUNGI PERKAL PURWOSARI NO. 9 TAHUN 2022. Dilarang menangkap, menjerat, atau merusak tebing tanah tempat lubang sarangnya.",
+    "sumber_rujukan": [
+      "Dokumentasi Wawancara Lapangan Lestari Purwosari (Mas Tegar) – Bird Watching Tegalsari (29 Desember 2026).",
+      "MacKinnon, J., Phillipps, K., & van Balen, B. (2010). Burung-Burung di Sumatera, Jawa, Bali, dan Kalimantan. Burung Indonesia.",
+      "BirdLife International / IUCN Red List – Halcyon cyanoventris."
+    ],
+    "info_musim": "Menetap sepanjang tahun di kebun terbuka, lembah sungai, dan persawahan perbukitan.",
+    "lokasi_tanam": [
+      {
+        "kode_label": "BRG-013",
+        "area_slug": "jalur-birdwatching",
+        "zona_kode": "bab-burung",
+        "nama_area": "Lembah Kebun, Tepian Aliran Air & Terasering Tegalsari – Purwosari",
+        "posisi_x": 64,
+        "posisi_y": 54,
+        "jumlah": 1,
+        "aktif": true,
+        "catatan": "Terverifikasi dari wawancara lapangan Lestari Purwosari sebagai spesies endemik unggulan birdwatching"
+      }
+    ]
+  },
+  {
+    "slug": "ayam-hutan-hijau",
+    "padukuhan": "Tegalsari",
+    "nama_lokal": "Ayam-Hutan Hijau",
+    "nama_lain": [
+      "Ayam Alas Ijo (Jawa)",
+      "Green Junglefowl"
+    ],
+    "nama_ilmiah": "Gallus varius (Shaw, 1798)",
+    "famili": "Phasianidae",
+    "kategori": "Burung",
+    "foto_utama": "/images/spesies/ayam-hutan-hijau.jpg",
+    "galeri": [
+      "/images/spesies/ayam-hutan-hijau.jpg",
+      "/images/kkn/poster-burung-purwosari-2025.jpg",
+      "/images/kkn/poster-biodiversitas-menoreh-2025.jpg"
+    ],
+    "kredit_foto": "Wikimedia Commons (Green_Junglefowl_0A2A8437.jpg) · Data: Poster Survei Burung Kalurahan Purwosari (2025)",
+    "manfaat_utama": "Unggas liar endemik Indonesia berbulu hijau metalik dan jengger bulat biru-merah yang masih menghuni perbukitan Purwosari — pemencar biji dan pengendali serangga lantai hutan.",
+    "deskripsi": "Kerabat liar ayam yang endemik di kepulauan Indonesia (Jawa, Bali, Madura, dan Nusa Tenggara). Ayam jantan dewasa tampak sangat gagah (± 60–75 cm termasuk ekor melengkung hitam berkilau hijau) dengan bulu leher pendek membulat menyerupai sisik hijau-kebiruan metalik bertepi keemasan, jengger tegak bertepi rata (tanpa gerigi) bergradasi biru-ungu ke merah, serta pial tunggal berwarna merah-kuning-biru; betina berukuran lebih kecil berbulu cokelat berbintik kamuflase. Tercatat dan diilustrasikan secara resmi pada Poster Survei Burung Kalurahan Purwosari 2025.",
+    "bagian_dimanfaatkan": [
+      "Makanan: Biji-bijian semak, buah jatuh, pucuk rumput, rayap, cacing, & serangga tanah",
+      "Habitat: Semak tepi hutan tanaman campuran, rumpun bambu, & lereng kebun sepi",
+      "Sarang: Cekungan serasah daun kering tersembunyi di bawah semak rapat atau rumpun bambu",
+      "Status: Endemik Indonesia · IUCN Least Concern (LC) · Dilindungi Perkal Purwosari No. 9/2022"
+    ],
+    "manfaat": "Mengais serasah lantai kebun dan hutan untuk memangsa rayap, tempayak kumbang, serta serangga tanah sekaligus membantu penyebaran biji tumbuhan bawah perbukitan Menoreh.",
+    "cara_pengolahan": "Tips pengamatan: sangat waspada terhadap kehadiran manusia; lebih sering terdengar suara kokoknya yang pendek nyaring (\"cek-kreh\" bersuku tiga) pada dini hari hingga pukul 07.00 WIB dari lereng bersemak dan rumpun bambu.",
+    "peringatan": "SATWA ENDEMIK INDONESIA & DILINDUNGI PERKAL PURWOSARI NO. 9 TAHUN 2022. Dilarang keras memasang jerat ayam hutan, mengambil telur dari sarang semak, maupun memburu untuk persilangan ayam bekisar.",
+    "sumber_rujukan": [
+      "Poster \"Burung-Burung di Kalurahan Purwosari\" – Kanopi Indonesia, Burung Indonesia, Pemkal Purwosari, & Lestari Purwosari (2025).",
+      "MacKinnon, J., Phillipps, K., & van Balen, B. (2010). Burung-Burung di Sumatera, Jawa, Bali, dan Kalimantan. Burung Indonesia.",
+      "BirdLife International / IUCN Red List – Gallus varius."
+    ],
+    "info_musim": "Menetap sepanjang tahun di lereng hutan campuran, kebun jauh dari jalan ramai, dan rumpun bambu.",
+    "lokasi_tanam": [
+      {
+        "kode_label": "BRG-014",
+        "area_slug": "jalur-birdwatching",
+        "zona_kode": "bab-burung",
+        "nama_area": "Lereng Hutan Tanaman Campuran & Rumpun Bambu Purwosari",
+        "posisi_x": 76,
+        "posisi_y": 56,
+        "jumlah": 1,
+        "aktif": true,
+        "catatan": "Terverifikasi pada Poster Survei Burung Kalurahan Purwosari 2025 (Kanopi Indonesia & Burung Indonesia)"
       }
     ]
   }

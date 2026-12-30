@@ -33,8 +33,8 @@ const babInfo = [
     id: 'Burung',
     icon: '🐦',
     label: 'Bab 3 · Burung',
-    sub: `${countBurung} Jenis Burung (Poster RT 006)`,
-    desc: 'Daftar sementara 9 jenis burung liar Tegalsari sesuai Poster PKK RT 006 (2026) — akan dilengkapi lanjutan hasil survei lapangan.'
+    sub: `${countBurung} Spesies Terverifikasi`,
+    desc: ' Burung liar Tegalsari & Purwosari dari Poster PKK RT 006, Survei Biodiversitas 2025 (56 spesies), & Lestari Purwosari.'
   }
 ];
 
@@ -115,39 +115,53 @@ function badgeLabel(kat) {
       </div>
     </div>
 
-    <!-- Kartu Referensi Poster Burung PKK RT 006 (Tampil saat Bab Burung dipilih) -->
-    <div id="poster-burung-banner" class="hidden glass-card rounded-3xl p-5 sm:p-6 border border-sky-200/90 bg-white/95">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-        <div class="md:col-span-4">
-          <a href="/images/kkn/poster-burung-tegalsari.jpg" target="_blank" rel="noopener noreferrer" class="block rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:opacity-95 transition">
-            <img
-              src="/images/kkn/poster-burung-tegalsari.jpg"
-              alt="Poster Merayakan Keanekaragaman Burung di Sekitar Kita – PKK RT 006 Tegalsari (2026)"
-              class="w-full h-56 sm:h-64 object-cover object-center"
-              loading="lazy"
-              decoding="async"
-            />
-          </a>
-          <p class="text-[11px] text-slate-500 text-center mt-1.5">Klik gambar untuk melihat poster ukuran penuh ↗</p>
+    <!-- Kartu Referensi Dokumentasi Burung Tegalsari & Survei Purwosari 2025 (Tampil saat Bab Burung dipilih) -->
+    <div id="poster-burung-banner" class="hidden glass-card rounded-3xl p-5 sm:p-6 border border-sky-200/90 bg-white/95 space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+          <div>
+            <a href="/images/kkn/poster-burung-tegalsari.jpg" target="_blank" rel="noopener noreferrer" class="block rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:opacity-95 transition">
+              <img
+                src="/images/kkn/poster-burung-tegalsari.jpg"
+                alt="Poster Merayakan Keanekaragaman Burung di Sekitar Kita – PKK RT 006 Tegalsari (2026)"
+                class="w-full h-44 sm:h-52 object-cover object-center"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <p class="text-[11px] text-slate-500 text-center mt-1">Poster PKK RT 006 (9 jenis) ↗</p>
+          </div>
+          <div>
+            <a href="/images/kkn/poster-burung-purwosari-2025.jpg" target="_blank" rel="noopener noreferrer" class="block rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:opacity-95 transition">
+              <img
+                src="/images/kkn/poster-burung-purwosari-2025.jpg"
+                alt="Poster Burung-Burung di Kalurahan Purwosari – Survei 2025 Kanopi Indonesia, Burung Indonesia, Pemkal & Lestari Purwosari"
+                class="w-full h-44 sm:h-52 object-cover object-center"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <p class="text-[11px] text-slate-500 text-center mt-1">Poster Survei 2025 (56 spesies) ↗</p>
+          </div>
         </div>
-        <div class="md:col-span-8 space-y-3">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-900 text-xs font-extrabold">
-            <span>📌 Acuan Sementara · Poster PKK RT 006 Tegalsari (2026)</span>
+        <div class="lg:col-span-7 space-y-3">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-900 text-xs font-extrabold">
+            <span>📌 Terverifikasi · Perkal Purwosari No. 9 Tahun 2022 &amp; Survei 2025–2026</span>
           </div>
           <h2 class="font-heading font-extrabold text-xl sm:text-2xl text-slate-900">
-            Merayakan Keanekaragaman Burung di Sekitar Kita
+            Konservasi Burung Liar Tegalsari &amp; Kalurahan Purwosari
           </h2>
           <p class="text-sm text-slate-700 leading-relaxed">
-            Daftar 9 jenis burung pada Bab 3 ini disusun mengikuti <strong>Poster Keanekaragaman Burung PKK RT 006 Tegalsari (2026)</strong> beserta lokasi temuannya (<em>Gondang, Nongko, Bandol, Bedatan, Serungge, dan Nggayam</em>). Konfirmasi lanjutan serta deskripsi tambahan akan diperbarui setelah survei lapangan burung selesai dilakukan.
+            Bab 3 ini merangkum <strong>{countBurung} spesies burung terverifikasi</strong> yang terdokumentasi pada <strong>Poster PKK RT 006 Tegalsari (2026)</strong>, <strong>Poster Survei <em>amatiDesa</em> Kalurahan Purwosari 2025</strong> (Burung Indonesia, Yayasan Kanopi Indonesia, Pemkal Purwosari, &amp; Lestari Purwosari: <strong>56 spesies</strong> pada 28 grid/73 titik dengan laju jumpa 14,8 ind./jam), serta wawancara pendamping lapangan <strong>Lestari Purwosari</strong> (inventarisasi kumulatif lintas musim mencapai <strong>±120 jenis</strong>).
           </p>
           <blockquote class="text-sm italic font-semibold text-primary-dark bg-primary-soft/60 border-l-4 border-primary px-4 py-2.5 rounded-r-xl">
-            “Burung bukan hanya penghias langit, tapi juga penjaga keseimbangan kehidupan kita. Mari kita jaga, lindungi, dan rawat burung di sekitar kita, agar alam tetap seimbang.”
+            “Seluruh burung liar dilindungi melalui Perkal Purwosari No. 9 Tahun 2022 dan dijaga warga lewat program adopsi sarang <strong>‘Mupu Susuh’</strong> (27 sarang terjaga hingga anakan terbang mandiri), fasilitas <em>feeding spot</em> sedekah alam, serta <em>hiding spot</em> fotografi ramah satwa.”
           </blockquote>
           <div class="flex flex-wrap gap-2 pt-1 text-xs font-bold text-slate-700">
-            <span class="px-3 py-1 rounded-full bg-stone-100 border border-stone-200">🚫 Jangan berburu burung liar</span>
-            <span class="px-3 py-1 rounded-full bg-stone-100 border border-stone-200">🌳 Lestarikan pohon &amp; habitatnya</span>
-            <span class="px-3 py-1 rounded-full bg-stone-100 border border-stone-200">💧 Sediakan pakan &amp; air bersih</span>
-            <span class="px-3 py-1 rounded-full bg-stone-100 border border-stone-200">♻️ Jaga kebersihan lingkungan</span>
+            <span class="px-3 py-1 rounded-full bg-stone-100 border border-stone-200">🚫 Dilarang berburu (Perkal No. 9/2022)</span>
+            <span class="px-3 py-1 rounded-full bg-stone-100 border border-stone-200">🪺 Program Adopsi Sarang “Mupu Susuh”</span>
+            <span class="px-3 py-1 rounded-full bg-stone-100 border border-stone-200">🍌 Feeding Spot &amp; Hiding Spot Fotografi</span>
+            <span class="px-3 py-1 rounded-full bg-stone-100 border border-stone-200">🌳 Kebun Agroforestri Ramah Satwa</span>
           </div>
         </div>
       </div>

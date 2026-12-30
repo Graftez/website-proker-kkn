@@ -1,14 +1,86 @@
 [
   {
+    "slug": "umkm-kopi-tumpang-sari-jebreet-dan-teh-gumilir-tegalsari",
+    "padukuhan": "Tegalsari",
+    "judul": "Dari Kebun Agroforestri ke Seduhan Barista Desa: Geliat UMKM Kopi Tumpang Sari, Kopi Jebreet, dan Teh Gumilir",
+    "tanggal": "2026-12-29",
+    "penulis": "Tim KKN Gelora Girimulyo & Muda Tumpang Sari",
+    "kategori": "UMKM & Produk Lokal",
+    "foto_sampul": "/images/kkn/umkm-kopi-tumpang-sari-bar.jpg",
+    "ringkasan": "Pemuda dan petani Tegalsari mengangkat nilai jual kopi petik merah lewat UPH Gapoktan Argo Makmur, melahirkan kedai Kopi Menoreh Tumpang Sari dengan 8 barista berlisensi, Kopi Robusta Jebreet, hingga Teh Hijau Gumilir.",
+    "isi": "Di sela rimbunnya pepohonan Perbukitan Menoreh, tanaman kopi warga Padukuhan Tegalsari dan Kalurahan Purwosari tumbuh berdampingan secara agroforestri bersama kapulaga, cengkeh, kayu manis, dan kakao. Pola tanam campuran itulah yang kemudian diabadikan menjadi nama Kopi Menoreh Tumpang Sari—sebuah gerakan UMKM kolektif petani dan pemuda desa untuk meningkatkan mutu serta nilai ekonomi hasil kebun sendiri.\n\nSebelumnya, sebagian petani masih memetik buah kopi secara campur antara biji hijau dan merah lalu menjualnya dalam bentuk mentah ke tengkulak dengan harga rendah. Titik balik terjadi ketika warga menerapkan standar petik merah dan mengolah hasil panen di Unit Pengolahan Hasil (UPH) Gapoktan Argo Makmur Purwosari yang telah didukung mesin pengupas kulit basah (pulper), pengupas kulit tanduk (huller), dan mesin sangrai (roaster), bahkan dilengkapi stasiun pemantau cuaca mikro di atap area penjemuran.\n\nKonsistensi menjaga mutu pascapanen tersebut membuahkan prestasi membanggakan. Produk Robusta Honey Process olahan warga berhasil meraih Juara 2 kontes kopi tingkat Nusantara pada tahun 2023, disusul raihan piala Menoreh Coffee Festival serta Juara 3 Lomba Produk Kopi tahun 2024. Selain merek kolektif Kopi Menoreh Tumpang Sari, petani keluarga di Tegalsari juga menghadirkan Kopi Robusta Menoreh \"Jebreet\" dalam kemasan 100 gram dengan pilihan proses Natural, Honey, Full Wash, hingga Wine.\n\nAgar rantai nilai kopi tidak berhenti di kebun, generasi muda membentuk kelompok Muda Tumpang Sari yang kini diperkuat 8 orang barista berlisensi. Di pendopo basecamp Tegalsari—tak jauh dari Homestay Koppen dan Arumdalu—mereka mengelola kedai seduh manual sekaligus wisata edukasi kopi (coffee edutourism) dari hulu ke hilir. Pengunjung dapat mencicipi seduhan Tubruk Robusta, Arabika, dan Liberika, V60, Japanese Iced Coffee, aneka minuman berbasis espresso, hingga mocktail khas Berry Sunbird yang terinspirasi dari burung madu jawa dengan harga ramah di kantong mulai Rp 5.000 hingga Rp 25.000.\n\nTidak hanya kopi, etalase UMKM di pendopo ini juga menjadi ruang promosi bagi produk olahan warga lainnya, terutama Gumilir Tea (Teh Hijau Petani kemasan 100 gram bersertifikat Halal), seduhan Teh Putih (White Tea) dan Teh Hitam kebun rakyat, kombucha, serta kemasan Wedang Uwuh dan Wedang Rempah. Mengusung semangat \"Brew · Protect · Conserve\", kegiatan ngopi di Tegalsari berjalan seiring dengan pelestarian habitat burung liar di kebun warga. Karena penjualan saat ini masih difokuskan secara luring di kedai pendopo (melayani pembayaran tunai maupun QRIS) dan pemesanan langsung lewat WhatsApp, wisatawan yang berkunjung ke Girimulyo sangat disarankan mampir mencicipi langsung seduhan hangat dari tangan barista desa.",
+    "galeri": [
+      {
+        "file": "/images/kkn/umkm-kopi-tumpang-sari-bar.jpg",
+        "keterangan": "Bar seduh Kopi Menoreh Tumpang Sari dengan poster Ecoedutourism & Coffee and Bird Diversity."
+      },
+      {
+        "file": "/images/kkn/umkm-kopi-jebreet-gumilir-tea.jpg",
+        "keterangan": "Kemasan Kopi Robusta Menoreh 'Jebreet', Kopi Menoreh Tumpang Sari, dan Teh Hijau Petani Gumilir Tea (100 g)."
+      },
+      {
+        "file": "/images/kkn/umkm-kopi-tumpang-sari-menu.jpg",
+        "keterangan": "Papan menu kedai Kopi Menoreh Tumpang Sari ('Brew · Protect · Conserve') dari kopi seduh manual hingga teh petani."
+      },
+      {
+        "file": "/images/kkn/umkm-kopi-prestasi-piala.jpg",
+        "keterangan": "Etalase piala Menoreh Coffee Festival, Juara 3 Lomba Produk Kopi 2024, dan plakat KPH Yogyakarta."
+      },
+      {
+        "file": "/images/kkn/umkm-kopi-uph-mesin.jpg",
+        "keterangan": "Rumah produksi dan mesin pengolah kopi pascapanen di UPH Gapoktan Argo Makmur."
+      },
+      {
+        "file": "/images/kkn/umkm-wedang-uwuh-etalase.jpg",
+        "keterangan": "Etalase produk Wedang Uwuh khas Kulon Progo yang turut dipasarkan bersama kopi dan teh warga."
+      }
+    ],
+    "draf": false
+  },
+  {
+    "slug": "konservasi-burung-mupu-susuh-dan-ekowisata-tegalsari",
+    "padukuhan": "Tegalsari",
+    "judul": "Menjaga Sayap Menoreh Lewat 'Mupu Susuh': Konservasi Burung, Hiding Spot, dan Sedekah Alam di Tegalsari",
+    "tanggal": "2026-12-29",
+    "penulis": "Tim KKN Gelora Girimulyo & Lestari Purwosari",
+    "kategori": "Konservasi & Ekowisata",
+    "foto_sampul": "/images/kkn/burung-feeding-spot-tegalsari.jpg",
+    "ringkasan": "Implementasi Perkal Purwosari No. 9 Tahun 2022 melalui program adopsi sarang 'Mupu Susuh', fasilitas hiding spot fotografi, serta pemantauan 56 hingga ratusan spesies burung di kebun agroforestri.",
+    "isi": "Sejak lahirnya Peraturan Kalurahan (Perkal) Purwosari Nomor 9 Tahun 2022 tentang Pelestarian Lingkungan Hidup, warga Padukuhan Tegalsari bersama komunitas Lestari Purwosari terus membuktikan bahwa pelestarian burung liar dapat berjalan selaras dengan kesejahteraan masyarakat. Didampingi oleh Burung Indonesia, Yayasan Kanopi Indonesia, dan Endemic Indonesia Society sejak 2023, kawasan kebun campuran yang dulunya rawan perburuan kini bertransformasi menjadi salah satu titik pengamatan burung (bird watching) unggulan di Perbukitan Menoreh.\n\nBerdasarkan poster hasil pemantauan sistematis 'amatiDesa' Tahun 2025 pada 28 grid (73 titik pengamatan) di Kalurahan Purwosari, tercatat sedikitnya 56 spesies burung dengan laju perjumpaan 14,8 individu per jam—termasuk 8 spesies endemik, 2 spesies berstatus Rentan (Vulnerable) yakni kacamata biasa dan cucak delima, serta 1 spesies berstatus Genting (Endangered) yakni empuloh janggut. Secara kumulatif lintas musim (termasuk burung migran dan raptor seperti elang-alap jambul serta cekakak jawa), inventarisasi lapangan komunitas Lestari Purwosari bahkan telah mencatat sekitar 120 jenis burung, berdampingan dengan bioindikator air bersih capung jarum endemik Jawa (Drepanosticta sundana).\n\nDi sekitar pendopo basecamp Tegalsari, pengelola menyiapkan dua fasilitas ramah satwa bagi tamu dan fotografer alam. Pertama adalah feeding spot berupa tunggul kayu alami tempat meletakkan pisang kupas sebagai 'sedekah alam' bagi burung pemakan buah di ruang terbuka tanpa sangkar. Kedua adalah hiding spot permanen berpenutup paranet hitam di lereng bawah pendopo, tempat fotografer dapat menunggu burung seharian tanpa membuat satwa terganggu atau stres.\n\nInovasi konservasi warga yang paling menarik perhatian adalah program 'Mupu Susuh' atau adopsi sarang burung liar yang hingga akhir 2026 telah berjalan 27 kali—termasuk penjagaan sarang aktif elang-alap jambul (Accipiter trivirgatus). Setiap warga yang menemukan sarang burung di kebunnya tidak lagi memanen anakan untuk dijual, melainkan melaporkannya untuk dijaga bersama hingga anakan berhasil terbang mandiri (fledging). Dana adopsi sarang (mulai Rp 200.000 untuk burung umum hingga Rp 1.500.000 untuk spesies prioritas utama) dibagi secara transparan bagi penemu sarang, pemilik pohon/lahan, kas RT, dan tim pemantau dengan laporan dokumentasi video.\n\nDampak ekonomi dan sosial dari ekowisata minat khusus ini dirasakan langsung oleh warga sekitar. Kedatangan pengamat burung, mahasiswa kuliah lapangan dari berbagai kampus (UGM, UNS, UIN), hingga wisatawan mancanegara dari sekitar 20 negara turut mengisi kamar-kamar homestay warga serta meramaikan kedai Kopi Tumpang Sari. Bahkan, sebagian kas kegiatan konservasi dan kunjungan tamu telah berhasil disalurkan lebih dari Rp 16 juta untuk membantu renovasi serta penerangan Mushola RT 06 dan RT 08 di Padukuhan Tegalsari.",
+    "galeri": [
+      {
+        "file": "/images/kkn/poster-burung-purwosari-2025.jpg",
+        "keterangan": "Poster resmi Burung-Burung di Kalurahan Purwosari (56 spesies survei 2025 & Perkal No. 9 Tahun 2022)."
+      },
+      {
+        "file": "/images/kkn/poster-biodiversitas-menoreh-2025.jpg",
+        "keterangan": "Infografik Biodiversitas Menoreh 2025 hasil pemantauan 28 grid / 73 titik di Kalurahan Purwosari."
+      },
+      {
+        "file": "/images/kkn/burung-feeding-spot-tegalsari.jpg",
+        "keterangan": "Feeding spot 'sedekah alam' menghadap kanopi hutan rakyat di balkon pendopo basecamp Tegalsari."
+      },
+      {
+        "file": "/images/kkn/burung-hiding-spot-tegalsari.jpg",
+        "keterangan": "Fasilitas hiding spot permanen berparanet hitam bagi pengamat dan fotografer burung liar."
+      },
+      {
+        "file": "/images/kkn/poster-capung-drepanosticta.jpg",
+        "keterangan": "Poster penelitian capung jarum endemik Jawa (Drepanosticta sundana) penanda mata air bersih Purwosari."
+      }
+    ],
+    "draf": false
+  },
+  {
     "slug": "penyusunan-buku-saku-biodiversitas-tegalsari",
     "padukuhan": "Tegalsari",
     "judul": "Warga Tegalsari Sepakati Pembuatan Buku Saku TOGA, Anggrek, dan Burung",
     "tanggal": "2026-12-24",
     "penulis": "Tim KKN & Warga Tegalsari",
     "kategori": "Kegiatan Warga",
-    "foto_sampul": "/images/gelora/crop-kanopi-hutan.jpg",
-    "ringkasan": "Hasil pertemuan warga Padukuhan Tegalsari memfokuskan informasi potensi dusun pada Buku Saku 3 Bab: tanaman berkhasiat (TOGA), anggrek, dan burung liar.",
-    "isi": "Dalam pertemuan bersama warga Padukuhan Tegalsari, disepakati bahwa kebutuhan utama yang ingin ditampilkan dari Tegalsari adalah sebuah Buku Saku ringkas yang merangkum tiga potensi hayati dusun: Tanaman Obat Keluarga (TOGA), koleksi anggrek, dan jenis-jenis burung liar.\n\nKetiga topik tersebut dipilih karena berkaitan langsung dengan kegiatan warga sehari-hari di Tegalsari, mulai dari pemanfaatan tanaman obat di pekarangan, perawatan Green House Anggrek, hingga kegiatan pengamatan burung (bird watching). Buku Saku ini kini bisa dibaca langsung lewat ponsel maupun dicetak ke PDF dari menu Buku Saku.",
+    "foto_sampul": "/images/kkn/greenhouse-anggrek-plakat.jpg",
+    "ringkasan": "Hasil pertemuan warga Padukuhan Tegalsari memfokuskan informasi potensi hayati dusun pada Buku Saku 3 Bab: tanaman berkhasiat (TOGA), anggrek, dan burung liar.",
+    "isi": "Dalam pertemuan bersama warga Padukuhan Tegalsari, disepakati bahwa panduan hayati utama yang ingin ditampilkan dari Tegalsari adalah sebuah Buku Saku ringkas yang merangkum tiga potensi unggulan dusun: Tanaman Obat Keluarga (TOGA), koleksi anggrek lokal, dan jenis-jenis burung liar.\n\nKetiga bab tersebut dipilih karena berkaitan langsung dengan aktivitas pelestarian warga sehari-hari di Tegalsari, mulai dari perawatan TOGA oleh Ibu-ibu PKK/Dasawisma dan kebun warga, pengelolaan Green House Anggrek, hingga kegiatan pengamatan burung (bird watching) bersama Lestari Purwosari. Buku Saku 3 Bab ini dapat dibaca langsung lewat ponsel maupun dicetak ke PDF dari menu Buku Saku.",
     "draf": false
   },
   {
@@ -20,19 +92,19 @@
     "kategori": "KKN",
     "foto_sampul": "/images/gelora/menoreh.jpg",
     "ringkasan": "Website dirancang mewadahi potensi Padukuhan Tegalsari dan Sabrang Kidul sekaligus memuat peta batas 13 padukuhan di Kalurahan Purwosari.",
-    "isi": "Padukuhan Tegalsari dan Padukuhan Sabrang Kidul berada berdampingan di bagian barat Kalurahan Purwosari, Kapanewon Girimulyo. Agar informasi wisata, budaya, dan lokasi 7 homestay warga lebih mudah ditemukan pengunjung, kedua padukuhan tersebut disatukan dalam satu website.\n\nSelain menampilkan data kedua padukuhan, halaman peta juga sudah dilengkapi garis batas seluruh 13 padukuhan di Kalurahan Purwosari beserta titik Balai Kalurahan Purwosari di Patihombo, sehingga ke depannya mudah dikembangkan untuk seluruh wilayah kalurahan.",
+    "isi": "Padukuhan Tegalsari dan Padukuhan Sabrang Kidul berada berdampingan di bagian barat Kalurahan Purwosari, Kapanewon Girimulyo. Agar informasi wisata, budaya, produk UMKM kopi dan teh, serta lokasi 7 homestay warga lebih mudah ditemukan pengunjung, kedua padukuhan tersebut disatukan dalam satu website.\n\nSelain menampilkan data kedua padukuhan, halaman peta juga sudah dilengkapi garis batas seluruh 13 padukuhan di Kalurahan Purwosari beserta titik Balai Kalurahan Purwosari di Patihombo, sehingga ke depannya mudah dikembangkan untuk seluruh wilayah kalurahan.",
     "draf": false
   },
   {
     "slug": "pengamatan-burung-pagi-bersama-komunitas",
     "padukuhan": "Tegalsari",
-    "judul": "Catatan Pagi dari Jalur Pengamatan Burung di Perbukitan Tegalsari",
+    "judul": "Catatan Pagi dari Poster Keanekaragaman Burung PKK RT 006 Tegalsari",
     "tanggal": "2026-12-15",
-    "penulis": "Pemandu Alam Tegalsari",
+    "penulis": "PKK RT 006 & Pemandu Alam Tegalsari",
     "kategori": "Kegiatan Warga",
-    "foto_sampul": "/images/gelora/crop-puncak-kabut.jpg",
-    "ringkasan": "Mulai dari raja-udang meninting di Gondang hingga takur tulung tumpuk dan cucak delima di Nongko tercatat pada poster keanekaragaman burung warga Tegalsari.",
-    "isi": "Setiap pagi sekitar pukul 06.00 WIB, pepohonan kebun campuran dan aliran air di Padukuhan Tegalsari ramai oleh suara burung liar. Berdasarkan Poster Keanekaragaman Burung PKK RT 006 Tegalsari (2026), tercatat 9 jenis burung di sekitar padukuhan seperti raja-udang meninting, takur tulung tumpuk, cabai bunga api, burung madu sriganti, pelanduk semak, cipoh kacat, delimukan zamrud, burung madu jawa, dan cucak delima.\n\nWarga setempat mengajak semua pihak untuk tidak berburu burung liar, melestarikan pohon dan habitatnya, serta menjaga kebersihan lingkungan agar ekosistem perbukitan Tegalsari tetap seimbang.",
+    "foto_sampul": "/images/kkn/poster-burung-tegalsari.jpg",
+    "ringkasan": "Mulai dari raja-udang meninting di Gondang hingga takur tulung tumpuk dan cucak delima di Nongko tercatat pada poster edukasi burung warga RT 006 Tegalsari.",
+    "isi": "Setiap pagi sekitar pukul 06.00 WIB, pepohonan kebun campuran dan aliran air di Padukuhan Tegalsari ramai oleh kicauan burung liar. Berdasarkan Poster Keanekaragaman Burung PKK RT 006 Tegalsari (2026), warga merangkum 9 jenis burung yang akrab dijumpai di sekitar blok Gondang, Nongko, Bandol, Bedatan, Serungge, dan Nggayam—mulai dari raja-udang meninting, takur tulung tumpuk, cabai bunga api, burung madu sriganti, pelanduk semak, cipoh kacat, delimukan zamrud, burung madu jawa, hingga cucak delima.\n\nMelalui poster edukasi dan pendataan lanjutan bersama Lestari Purwosari, warga setempat mengajak seluruh pengunjung untuk tidak berburu burung liar, melestarikan pohon sarang, serta menjaga kebersihan sumber air perbukitan Tegalsari.",
     "draf": false
   }
 ]

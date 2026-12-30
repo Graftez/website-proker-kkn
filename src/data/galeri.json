@@ -1,6 +1,42 @@
 {
   "foto": [
     {
+      "id": "gal-umkm-1",
+      "judul": "Bar Seduh & Edukasi Kopi Menoreh Tumpang Sari di Tegalsari",
+      "kategori": "UMKM & Kopi",
+      "file": "/images/kkn/umkm-kopi-tumpang-sari-bar.jpg",
+      "alt": "Meja seduh Kopi Menoreh Tumpang Sari dengan alat V60, grinder, mesin espresso, dan bingkai Ecoedutourism",
+      "fotografer": "Dokumentasi Lapangan KKN-PPM UGM Gelora Girimulyo",
+      "tanggal": "2026-12-29"
+    },
+    {
+      "id": "gal-burung-1",
+      "judul": "Feeding Spot 'Sedekah Alam' Pengamatan Burung Liar Tegalsari",
+      "kategori": "Konservasi",
+      "file": "/images/kkn/burung-feeding-spot-tegalsari.jpg",
+      "alt": "Titik pakan pisang alami bagi burung liar berlatar kanopi kebun agroforestri Perbukitan Menoreh",
+      "fotografer": "Dokumentasi Lapangan KKN-PPM UGM Gelora Girimulyo",
+      "tanggal": "2026-12-29"
+    },
+    {
+      "id": "gal-umkm-2",
+      "judul": "Kemasan Kopi Robusta Jebreet, Kopi Tumpang Sari, & Gumilir Green Tea",
+      "kategori": "UMKM & Kopi",
+      "file": "/images/kkn/umkm-kopi-jebreet-gumilir-tea.jpg",
+      "alt": "Kemasan produk UMKM Tegalsari: Menoreh Robusta Jebreet, Kopi Tumpang Sari, dan Teh Hijau Gumilir Tea",
+      "fotografer": "Dokumentasi Lapangan KKN-PPM UGM Gelora Girimulyo",
+      "tanggal": "2026-12-29"
+    },
+    {
+      "id": "gal-burung-2",
+      "judul": "Hiding Spot Fotografi Burung Liar di Bawah Pendopo Basecamp",
+      "kategori": "Konservasi",
+      "file": "/images/kkn/burung-hiding-spot-tegalsari.jpg",
+      "alt": "Bangunan hiding spot berparanet hitam tempat fotografer mengamati burung liar tanpa mengganggu satwa",
+      "fotografer": "Dokumentasi Lapangan KKN-PPM UGM Gelora Girimulyo",
+      "tanggal": "2026-12-29"
+    },
+    {
       "id": "gal-1",
       "judul": "Kabut Pagi di Gugusan Perbukitan Menoreh, Girimulyo",
       "kategori": "Alam",
@@ -8,6 +44,42 @@
       "alt": "Gugusan Perbukitan Menoreh berselimut kabut biru di Girimulyo Kulon Progo",
       "fotografer": "Dokumentasi KKN-PPM UGM Gelora Girimulyo",
       "tanggal": "2026-12-20"
+    },
+    {
+      "id": "gal-umkm-3",
+      "judul": "Prestasi Kopi Warga & Rumah Pengolahan UPH Gapoktan Argo Makmur",
+      "kategori": "UMKM & Kopi",
+      "file": "/images/kkn/umkm-kopi-prestasi-piala.jpg",
+      "alt": "Piala Menoreh Coffee Festival dan Juara 3 Lomba Produk Kopi 2024 beserta produk kopi warga Tegalsari",
+      "fotografer": "Dokumentasi Lapangan KKN-PPM UGM Gelora Girimulyo",
+      "tanggal": "2026-12-29"
+    },
+    {
+      "id": "gal-umkm-4",
+      "judul": "Mesin Pengolah Pascapanen Kopi di UPH Gapoktan Argo Makmur",
+      "kategori": "UMKM & Kopi",
+      "file": "/images/kkn/umkm-kopi-uph-mesin.jpg",
+      "alt": "Bangunan pengolahan kopi dengan mesin pulper/huller biru dan pot tanaman daur ulang di Tegalsari",
+      "fotografer": "Dokumentasi Lapangan KKN-PPM UGM Gelora Girimulyo",
+      "tanggal": "2026-12-29"
+    },
+    {
+      "id": "gal-burung-3",
+      "judul": "Poster Survei 56 Spesies Burung Kalurahan Purwosari (2025)",
+      "kategori": "Konservasi",
+      "file": "/images/kkn/poster-burung-purwosari-2025.jpg",
+      "alt": "Poster Burung-Burung di Kalurahan Purwosari hasil kolaborasi Kanopi Indonesia, Burung Indonesia, Pemkal, dan Lestari Purwosari",
+      "fotografer": "Dokumentasi Lapangan KKN-PPM UGM Gelora Girimulyo",
+      "tanggal": "2026-12-29"
+    },
+    {
+      "id": "gal-anggrek-1",
+      "judul": "Green House Konservasi Anggrek Lokal Padukuhan Tegalsari",
+      "kategori": "Konservasi",
+      "file": "/images/kkn/greenhouse-anggrek-plakat.jpg",
+      "alt": "Plakat dan koleksi Green House Anggrek Tegalsari kerja sama UGM, BRIN, UNY, dan UNE ACIAR",
+      "fotografer": "Dokumentasi Lapangan KKN-PPM UGM Gelora Girimulyo",
+      "tanggal": "2026-12-28"
     },
     {
       "id": "gal-2",
@@ -28,29 +100,11 @@
       "tanggal": "2026-12-20"
     },
     {
-      "id": "gal-4",
-      "judul": "Kanopi Hutan Rakyat & Habitat Burung Liar Girimulyo",
-      "kategori": "Wisata",
-      "file": "/images/gelora/crop-kanopi-hutan.jpg",
-      "alt": "Kanopi pepohonan hijau lebat habitat burung liar di perbukitan Girimulyo",
-      "fotografer": "Dokumentasi KKN-PPM UGM Gelora Girimulyo",
-      "tanggal": "2026-12-20"
-    },
-    {
       "id": "gal-5",
       "judul": "Suasana Permukiman Asri di Lereng Perbukitan",
       "kategori": "Homestay",
       "file": "/images/gelora/crop-dusun-lereng.jpg",
       "alt": "Rumah-rumah warga asri di kaki bukit hijau Kulon Progo",
-      "fotografer": "Dokumentasi KKN-PPM UGM Gelora Girimulyo",
-      "tanggal": "2026-12-20"
-    },
-    {
-      "id": "gal-6",
-      "judul": "Jalur Pedesaan Menuju Kawasan Agrowisata Warga",
-      "kategori": "Kegiatan",
-      "file": "/images/gelora/crop-jalan-sawah.jpg",
-      "alt": "Jalan pedesaan membelah hamparan hijau menuju lereng bukit",
       "fotografer": "Dokumentasi KKN-PPM UGM Gelora Girimulyo",
       "tanggal": "2026-12-20"
     }
