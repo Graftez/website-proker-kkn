@@ -1,5 +1,43 @@
 [
   {
+    "slug": "susur-goa-kidang-kencana-sabrang-kidul",
+    "padukuhan": "Sabrang Kidul",
+    "judul": "Menyusuri Lorong Berair dan Batuan Kapur di Goa Kidang Kencana Sabrang Kidul",
+    "tanggal": "2026-12-30",
+    "penulis": "Tim KKN Gelora Girimulyo",
+    "kategori": "Wisata Alam",
+    "foto_sampul": "/images/kkn/goa-kidang-jelajah-lorong.jpg",
+    "ringkasan": "Dokumentasi lapangan di Goa Kidang Kencana, Padukuhan Sabrang Kidul, merekam jalur sungai bawah tanah jernih serta formasi stalaktit dan tirai batuan kapur yang masih aktif tumbuh.",
+    "isi": "Di balik rimbunnya tanaman pakis dan tebing batu kapur di Padukuhan Sabrang Kidul, terdapat mulut goa alami dengan plang kawat bertuliskan 'Goa Kidang Kencono'. Sebelum masuk ke dalam lorong, pengunjung diwajibkan memakai perlengkapan keselamatan berupa helm pelindung kepala, lampu senter kepala (headlamp), dan alas kaki anti-licin atau sepatu bot karet bersama pemandu lokal.\n\nBegitu melangkah melewati mulut goa, lantai lorong langsung disambut aliran sungai bawah tanah yang jernih di sela bebatuan. Bentuk ruang di sepanjang jalur sekitar 350 meter ini cukup bervariasi. Pada beberapa bagian terdapat ruang kubah berlangit-langit tinggi tempat penelusur bisa berdiri leluasa mengamati dinding batu dan kelelawar goa, sedangkan di bagian lain atap kapurnya merendah sehingga pengunjung perlu berjalan merunduk menyusuri aliran air.\n\nKeunikan utama Goa Kidang Kencana terletak pada ornamen batuan kapurnya (speleothem) yang masih hidup dan basah oleh tetesan air mineral. Di langit-langit lorong menggantung gugusan stalaktit rapat, sementara di dindingnya terbentuk endapan batu alir (flowstone) putih kekuningan yang ujungnya mulai menyatu dengan stalagmit di lantai goa. Beberapa celah atap juga membentuk lempeng tirai kalsit tipis (cave drapery) yang tampak berpendar keemasan ketika disorot senter dari samping.\n\nKarena pembentukan batuan kapur seperti ini membutuhkan waktu sangat panjang dan mudah terhambat bila sering tersentuh minyak dari tangan manusia, pemandu selalu mengingatkan tamu untuk berjalan hati-hati mengikuti jalur air tanpa memegang maupun mematahkan ujung stalaktit. Tidak jauh dari kawasan goa di Sabrang Kidul ini, pengunjung juga bisa mampir melihat pemandangan lembah hutan pinus Perbukitan Menoreh dari area tebing bukit Ayunan Langit Watu Jaran.",
+    "galeri": [
+      {
+        "file": "/images/kkn/goa-kidang-mulut-pemandu.jpg",
+        "keterangan": "Mulut Goa Kidang Kencana (Goa Kidang Kencono) bersama pemandu lokal berhelm pelindung dan tim KKN."
+      },
+      {
+        "file": "/images/kkn/goa-kidang-ruang-utama.jpg",
+        "keterangan": "Salah satu ruang kubah berlangit-langit tinggi di bagian dalam Goa Kidang Kencana."
+      },
+      {
+        "file": "/images/kkn/goa-kidang-lorong-air.jpg",
+        "keterangan": "Menyusuri lorong beratap rendah dengan aliran air jernih di dasar goa."
+      },
+      {
+        "file": "/images/kkn/goa-kidang-stalaktit-aktif.jpg",
+        "keterangan": "Gugusan stalaktit rapat di langit-langit goa yang masih basah meneteskan air kapur."
+      },
+      {
+        "file": "/images/kkn/goa-kidang-tirai-kalsit.jpg",
+        "keterangan": "Endapan batu alir dan tirai kapur putih-krem yang bertemu dengan stalagmit kecil di bawahnya."
+      },
+      {
+        "file": "/images/kkn/goa-kidang-drapery-cahaya.jpg",
+        "keterangan": "Lempeng tirai batuan tipis (cave drapery) yang tembus cahaya ketika disorot lampu senter."
+      }
+    ],
+    "draf": false
+  },
+  {
     "slug": "umkm-kopi-tumpang-sari-jebreet-dan-teh-gumilir-tegalsari",
     "padukuhan": "Tegalsari",
     "judul": "Cerita Kopi Tumpang Sari, Kopi Jebreet, dan Teh Gumilir dari Kebun Warga Tegalsari",

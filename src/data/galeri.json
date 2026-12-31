@@ -1,6 +1,15 @@
 {
   "foto": [
     {
+      "id": "gal-goa-1",
+      "judul": "Penelusuran Lorong Stalaktit Goa Kidang Kencana, Sabrang Kidul",
+      "kategori": "Wisata Alam",
+      "file": "/images/kkn/goa-kidang-jelajah-lorong.jpg",
+      "alt": "Penelusur menggunakan helm dan senter kepala di bawah deretan stalaktit Goa Kidang Kencana Sabrang Kidul",
+      "fotografer": "Dokumentasi KKN-PPM UGM Gelora Girimulyo",
+      "tanggal": "2026-12-29"
+    },
+    {
       "id": "gal-umkm-1",
       "judul": "Meja Seduh Kopi Menoreh Tumpang Sari di Pendopo Tegalsari",
       "kategori": "UMKM Warga",
@@ -19,11 +28,47 @@
       "tanggal": "2026-12-29"
     },
     {
+      "id": "gal-ayunan-1",
+      "judul": "Pemandangan Lembah Hutan Pinus dari Tebing Ayunan Langit, Sabrang Kidul",
+      "kategori": "Wisata Alam",
+      "file": "/images/kkn/ayunan-langit-panorama-pinus.jpg",
+      "alt": "Hamparan hutan pinus hijau dan barisan Perbukitan Menoreh dilihat dari kawasan tebing Ayunan Langit Sabrang Kidul",
+      "fotografer": "Dokumentasi KKN-PPM UGM Gelora Girimulyo",
+      "tanggal": "2026-12-29"
+    },
+    {
+      "id": "gal-goa-2",
+      "judul": "Pemandu Lokal di Mulut Goa Kidang Kencana, Sabrang Kidul",
+      "kategori": "Wisata Alam",
+      "file": "/images/kkn/goa-kidang-mulut-pemandu.jpg",
+      "alt": "Pemandu lokal berhelm pelindung di depan mulut plang Goa Kidang Kencono bersama mahasiswa KKN",
+      "fotografer": "Dokumentasi KKN-PPM UGM Gelora Girimulyo",
+      "tanggal": "2026-12-29"
+    },
+    {
       "id": "gal-umkm-2",
       "judul": "Kemasan Kopi Robusta Jebreet, Kopi Tumpang Sari, dan Teh Hijau Gumilir",
       "kategori": "UMKM Warga",
       "file": "/images/kkn/umkm-kopi-jebreet-gumilir-tea.jpg",
       "alt": "Kemasan produk warga Tegalsari: Menoreh Robusta Jebreet, Kopi Tumpang Sari, dan Teh Hijau Gumilir",
+      "fotografer": "Dokumentasi KKN-PPM UGM Gelora Girimulyo",
+      "tanggal": "2026-12-29"
+    },
+    {
+      "id": "gal-goa-3",
+      "judul": "Ornamen Tirai Kapur dan Batu Alir Aktif di Dalam Goa Kidang Kencana",
+      "kategori": "Wisata Alam",
+      "file": "/images/kkn/goa-kidang-tirai-kalsit.jpg",
+      "alt": "Endapan tirai kalsit putih-krem yang menyatu dengan stalagmit di dinding Goa Kidang Kencana",
+      "fotografer": "Dokumentasi KKN-PPM UGM Gelora Girimulyo",
+      "tanggal": "2026-12-29"
+    },
+    {
+      "id": "gal-goa-4",
+      "judul": "Lorong Berair Sungai Bawah Tanah Goa Kidang Kencana",
+      "kategori": "Wisata Alam",
+      "file": "/images/kkn/goa-kidang-lorong-air.jpg",
+      "alt": "Penelusur melewati lorong rendah berair jernih dengan stalaktit menggantung di Goa Kidang Kencana",
       "fotografer": "Dokumentasi KKN-PPM UGM Gelora Girimulyo",
       "tanggal": "2026-12-29"
     },
@@ -35,15 +80,6 @@
       "alt": "Bilik pengamatan berlapis paranet hitam tempat fotografer memotret burung liar",
       "fotografer": "Dokumentasi KKN-PPM UGM Gelora Girimulyo",
       "tanggal": "2026-12-29"
-    },
-    {
-      "id": "gal-1",
-      "judul": "Kabut Pagi di Perbukitan Menoreh, Girimulyo",
-      "kategori": "Alam",
-      "file": "/images/gelora/menoreh.jpg",
-      "alt": "Perbukitan Menoreh berselimut kabut pagi di Girimulyo Kulon Progo",
-      "fotografer": "Dokumentasi KKN-PPM UGM Gelora Girimulyo",
-      "tanggal": "2026-12-20"
     },
     {
       "id": "gal-umkm-3",
@@ -64,15 +100,6 @@
       "tanggal": "2026-12-29"
     },
     {
-      "id": "gal-burung-3",
-      "judul": "Poster Pendataan 56 Spesies Burung Kalurahan Purwosari (2025)",
-      "kategori": "Konservasi",
-      "file": "/images/kkn/poster-burung-purwosari-2025.jpg",
-      "alt": "Poster Burung-Burung di Kalurahan Purwosari tahun 2025",
-      "fotografer": "Dokumentasi KKN-PPM UGM Gelora Girimulyo",
-      "tanggal": "2026-12-29"
-    },
-    {
       "id": "gal-anggrek-1",
       "judul": "Green House Anggrek Lokal di Padukuhan Tegalsari",
       "kategori": "Konservasi",
@@ -82,20 +109,20 @@
       "tanggal": "2026-12-28"
     },
     {
-      "id": "gal-2",
-      "judul": "Persawahan dan Perbukitan di Kaki Menoreh",
-      "kategori": "Alam",
-      "file": "/images/gelora/persawahan-kulonprogo.jpg",
-      "alt": "Persawahan hijau dengan latar Perbukitan Menoreh",
+      "id": "gal-burung-3",
+      "judul": "Poster Pendataan 56 Spesies Burung Kalurahan Purwosari (2025)",
+      "kategori": "Konservasi",
+      "file": "/images/kkn/poster-burung-purwosari-2025.jpg",
+      "alt": "Poster Burung-Burung di Kalurahan Purwosari tahun 2025",
       "fotografer": "Dokumentasi KKN-PPM UGM Gelora Girimulyo",
-      "tanggal": "2026-12-20"
+      "tanggal": "2026-12-29"
     },
     {
-      "id": "gal-3",
-      "judul": "Lembah Hijau di Kawasan Girimulyo",
+      "id": "gal-1",
+      "judul": "Kabut Pagi di Perbukitan Menoreh, Girimulyo",
       "kategori": "Alam",
-      "file": "/images/gelora/sawah-bukit-menoreh.jpg",
-      "alt": "Hamparan hijau di kaki perbukitan Menoreh Girimulyo",
+      "file": "/images/gelora/menoreh.jpg",
+      "alt": "Perbukitan Menoreh berselimut kabut pagi di Girimulyo Kulon Progo",
       "fotografer": "Dokumentasi KKN-PPM UGM Gelora Girimulyo",
       "tanggal": "2026-12-20"
     }

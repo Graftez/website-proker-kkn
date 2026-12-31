@@ -111,31 +111,36 @@
     "nama": "Goa Kidang Kencana",
     "kategori": "Alam",
     "unggulan": true,
-    "sumber_referensi": "Jadesta Kemenparekraf & Data Desa Wisata Purwosari",
-    "ringkasan": "Menelusuri lorong goa kapur alami sepanjang sekitar 350 meter dengan batuan stalaktit dan stalagmit di Padukuhan Sabrang Kidul.",
-    "deskripsi": "Goa Kidang Kencana (warga sering menyebutnya juga Goa Kidang Kencono) berada di wilayah Padukuhan Sabrang Kidul. Lorong goanya cenderung mendatar sepanjang kurang lebih 350 meter dengan lekukan batu kapur, stalaktit, dan stalagmit alami khas perbukitan Menoreh.\n\nSupaya aman dan batuan di dalam goa tidak rusak terinjak atau tersentuh sembarangan, pengunjung masuk didampingi pemandu warga dengan mengenakan helm dan senter kepala.",
-    "foto_sampul": "/images/gelora/crop-lembah-hijau.jpg",
+    "sumber_referensi": "Dokumentasi Lapangan KKN-PPM UGM & Data Desa Wisata Purwosari",
+    "ringkasan": "Susur goa kapur alami sepanjang sekitar 350 meter di Padukuhan Sabrang Kidul dengan aliran sungai bawah tanah jernih serta batuan stalaktit dan tirai kalsit yang masih aktif.",
+    "deskripsi": "Goa Kidang Kencana (di plang mulut goanya tertulis Goa Kidang Kencono) terletak di Padukuhan Sabrang Kidul, Kalurahan Purwosari. Lorong goa kapur sepanjang kurang lebih 350 meter ini memiliki aliran air jernih setinggi mata kaki hingga betis di lantai batunya. Di beberapa titik ruangannya berlangit-langit tinggi dan lega untuk berdiri, sementara di bagian lorong lain atap batunya merendah sehingga pengunjung perlu berjalan merunduk.\n\nDi sepanjang dinding dan langit-langit goa masih tampak tetesan air kapur pada stalaktit aktif, endapan batu alir (flowstone) berwarna putih-krem yang menyatu dengan stalagmit di bawahnya, hingga lempeng tirai batuan tipis yang tembus cahaya ketika disorot lampu senter. Supaya aman dari batu licin dan atap rendah sekaligus menjaga ornamen goa tidak rusak tersentuh, pengunjung masuk bersama pemandu lokal dengan memakai helm pelindung, senter kepala (headlamp), dan sepatu bot karet.",
+    "foto_sampul": "/images/kkn/goa-kidang-jelajah-lorong.jpg",
     "galeri": [
-      "/images/gelora/crop-lembah-hijau.jpg",
-      "/images/gelora/menoreh.jpg"
+      "/images/kkn/goa-kidang-jelajah-lorong.jpg",
+      "/images/kkn/goa-kidang-mulut-pemandu.jpg",
+      "/images/kkn/goa-kidang-ruang-utama.jpg",
+      "/images/kkn/goa-kidang-lorong-air.jpg",
+      "/images/kkn/goa-kidang-stalaktit-aktif.jpg",
+      "/images/kkn/goa-kidang-tirai-kalsit.jpg",
+      "/images/kkn/goa-kidang-drapery-cahaya.jpg"
     ],
     "jam_operasional": "08.00 – 16.00 WIB (Hubungi pengelola lebih dulu sebelum datang)",
     "harga": "Kisaran Rp 30.000 – Rp 50.000 / orang termasuk pemandu (Konfirmasi ke pengelola)",
     "fasilitas": [
-      "Pemandu Lokal",
-      "Helm & Lampu Senter",
-      "Tempat Bilas / Toilet",
-      "Area Parkir"
+      "Pemandu Susur Goa Lokal",
+      "Helm Pelindung & Senter Kepala",
+      "Sepatu Bot / Perlengkapan Susur",
+      "Tempat Bilas & Parkir"
     ],
-    "waktu_terbaik": "Pagi hingga siang hari saat cuaca terang dan tidak sedang hujan lebat.",
-    "tips": "Gunakan sepatu atau sandal gunung yang alasnya tidak licin serta pakaian yang tidak masalah bila terkena tanah lembap.",
+    "waktu_terbaik": "Pagi hingga siang hari saat cuaca cerah dan tidak sedang turun hujan deras.",
+    "tips": "Bawa pakaian ganti karena kaki dan celana akan basah melewati aliran air di dasar goa, serta ikuti arahan pemandu ketika melewati lorong beratap rendah.",
     "koordinat": {
       "lat": -7.7372,
       "lng": 110.1318
     },
     "link_maps": "https://www.google.com/maps/place/Sebrangkidul,+Purwosari,+Girimulyo,+Kulon+Progo+Regency,+Special+Region+of+Yogyakarta/@-7.7390956,110.1301815,1913m/data=!3m1!1e3!4m10!1m2!2m1!1ssabrang+kidul+purwosari!3m6!1s0x2e7aee1c7247b799:0xa6ed8bab0cc8b4f4!8m2!3d-7.7340754!4d110.1357922!15sChdzYWJyYW5nIGtpZHVsIHB1cndvc2FyaZIBFGFkbWluaXN0cmF0aXZlX2FyZWE14AEA!16s%2Fg%2F11ghndjbh3?entry=ttu",
     "whatsapp_pengelola": "6281327963350",
-    "nama_pengelola": "Pengelola Wisata Sabrang Kidul & Desa Wisata Purwosari"
+    "nama_pengelola": "Pemandu Goa Kidang Kencana & Pengelola Wisata Sabrang Kidul"
   },
   {
     "slug": "ayunan-langit-watu-jaran-sabrang-kidul",
@@ -143,18 +148,18 @@
     "nama": "Bukit Pandang Ayunan Langit Watu Jaran",
     "kategori": "Alam",
     "unggulan": true,
-    "sumber_referensi": "Jadesta Kemenparekraf & Data Desa Wisata Purwosari",
-    "ringkasan": "Area tebing pandang pada ketinggian sekitar 800 mdpl di Sabrang Kidul untuk melihat hamparan lembah hijau Perbukitan Menoreh.",
-    "deskripsi": "Bukit tebing Ayunan Langit Watu Jaran terletak di Padukuhan Sabrang Kidul dan menjadi salah satu lokasi yang tercatat di halaman Jadesta Desa Wisata Purwosari.\n\nPerlu diketahui bahwa wahana permainan ayunannya sendiri saat ini sudah tidak beroperasi lagi. Meski begitu, kawasan tebing dan bukitnya tetap bisa didatangi pengunjung yang ingin beristirahat menikmati angin sejuk serta pemandangan lembah Menoreh dari ketinggian.",
-    "foto_sampul": "/images/gelora/menoreh.jpg",
+    "sumber_referensi": "Dokumentasi Lapangan KKN-PPM UGM & Jadesta Kemenparekraf",
+    "ringkasan": "Area tebing pandang pada ketinggian sekitar 800 mdpl di Sabrang Kidul yang menghadap hamparan hutan pinus dan perbukitan hijau Menoreh.",
+    "deskripsi": "Bukit tebing Ayunan Langit Watu Jaran terletak di Padukuhan Sabrang Kidul dan termasuk lokasi yang tercatat di halaman Jadesta Desa Wisata Purwosari. Dari tepi tebingnya tampak jelas lereng hutan pinus yang rimbun, jalan lembah yang berkelok di bawah, serta barisan perbukitan Menoreh di kejauhan.\n\nPerlu diketahui bahwa wahana permainan ayunannya sendiri saat ini sudah tidak beroperasi lagi. Meski begitu, area tebing dan bukit pandangnya tetap bisa didatangi pengunjung yang ingin menikmati angin sejuk dan pemandangan terbuka dari ketinggian.",
+    "foto_sampul": "/images/kkn/ayunan-langit-panorama-pinus.jpg",
     "galeri": [
-      "/images/gelora/menoreh.jpg",
-      "/images/gelora/sawah-bukit-menoreh.jpg"
+      "/images/kkn/ayunan-langit-panorama-pinus.jpg",
+      "/images/kkn/ayunan-langit-tebing-pandang.jpg"
     ],
     "jam_operasional": "08.00 – 17.00 WIB",
     "harga": "Parkir / retribusi lingkungan setempat (Wahana ayunan sudah tidak beroperasi)",
     "fasilitas": [
-      "Tebing Pandang Menoreh",
+      "Tebing Pandang Hutan Pinus & Menoreh",
       "Warung Warga di Sekitar Jalur",
       "Area Parkir"
     ],
